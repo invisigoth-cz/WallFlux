@@ -7,8 +7,15 @@
 #include <LayerShellQt/Window>
 
 #include <QLoggingCategory>
+#include <QOpenGLContext>
+#include <QOpenGLFunctions>
+#include <QPointer>
 #include <QQuickWindow>
+#include <QRunnable>
+#include <QTimer>
 #include <QScreen>
+
+#include <malloc.h>
 
 Q_LOGGING_CATEGORY(lcDesktop, "wallflux.desktop")
 
@@ -62,4 +69,59 @@ bool Desktop::asWallpaper(QQuickWindow *window)
     qCInfo(lcDesktop) << "wallpaper surface asked for on"
                       << (window->screen() ? window->screen()->name() : QStringLiteral("no screen"));
     return true;
+}
+
+namespace {
+
+/// One small texture, made and deleted: something for the driver to see
+/// after the buffers it is holding have expired. See `letGo`.
+class NudgeTheDriver : public QRunnable
+{
+    void run() override
+    {
+        QOpenGLContext *context = QOpenGLContext::currentContext();
+        if (!context)
+            return;
+        QOpenGLFunctions *gl = context->functions();
+        GLint bound = 0;
+        gl->glGetIntegerv(GL_TEXTURE_BINDING_2D, &bound);
+        GLuint texture = 0;
+        gl->glGenTextures(1, &texture);
+        gl->glBindTexture(GL_TEXTURE_2D, texture);
+        gl->glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 512, 512, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+        gl->glBindTexture(GL_TEXTURE_2D, GLuint(bound));
+        gl->glDeleteTextures(1, &texture);
+        // The driver keeps its cache in a bucket per kind of memory and
+        // looks only into the bucket of what was just allocated, so one of
+        // each kind a buffer can ask for: a page's buffers are not a
+        // scene's textures.
+        gl->glGetIntegerv(GL_ARRAY_BUFFER_BINDING, &bound);
+        for (GLenum usage : {GL_STATIC_DRAW, GL_DYNAMIC_DRAW, GL_STREAM_DRAW}) {
+            GLuint buffer = 0;
+            gl->glGenBuffers(1, &buffer);
+            gl->glBindBuffer(GL_ARRAY_BUFFER, buffer);
+            gl->glBufferData(GL_ARRAY_BUFFER, 1 << 20, nullptr, usage);
+            gl->glBindBuffer(GL_ARRAY_BUFFER, GLuint(bound));
+            gl->glDeleteBuffers(1, &buffer);
+        }
+        gl->glFinish();
+    }
+};
+
+} // namespace
+
+void Desktop::letGo(QQuickWindow *window)
+{
+    if (!window)
+        return;
+    // Long enough for the scene graph to have dropped what left -- the
+    // renderer of a scene goes at the next sync -- and for Mesa's half
+    // second to be over.
+    QTimer::singleShot(2000, window, [window = QPointer<QQuickWindow>(window)] {
+        malloc_trim(0);
+        if (!window)
+            return;
+        window->scheduleRenderJob(new NudgeTheDriver, QQuickWindow::NoStage);
+        window->update();
+    });
 }

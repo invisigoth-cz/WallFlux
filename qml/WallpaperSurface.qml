@@ -239,6 +239,11 @@ Window {
         }
     }
 
+    // Whatever left, what it used goes back to the system: see `letGo`.
+    onShowingSceneChanged: if (!surface.showingScene) Desktop.letGo(surface)
+    onShowingWebChanged: if (!surface.showingWeb) Desktop.letGo(surface)
+    onShowingVideoChanged: if (!surface.showingVideo) Desktop.letGo(surface)
+
     // What a video's letterbox edges sit on in the moment before the first
     // frame arrives -- under everything, the other screens' copies too.
     Rectangle {
@@ -259,137 +264,147 @@ Window {
         visible: surface.primary
         layer.enabled: surface.cloned
 
-        WebEngineView {
-            id: web
-
+        // Made only while a page is on show -- not while it is merely covered,
+        // when it is frozen below -- and gone with its Chromium processes the
+        // moment it is not. Kept from the start, it ran four of them with
+        // nothing to show, and after a page it kept what the page had used
+        // (30 November).
+        Loader {
             anchors.fill: parent
-            visible: surface.showingWeb && !surface.covered
-            // A web wallpaper is a page and can make noise of its own, so the
-            // switch has to reach this one too, not just the video.
-            audioMuted: surface.silent
-            // Already a file:// URL. The path was turned into one in C++, where
-            // the spaces, brackets and Chinese characters these file names carry
-            // get escaped properly; pasting "file://" onto the front of a plain
-            // path here would break exactly those.
-            url: surface.showingWeb ? surface.showing.current.source : "about:blank"
+            active: surface.showingWeb
 
-            /// Whether the page asked to hear the speakers.
-            property bool listens: false
+            sourceComponent: WebEngineView {
+                id: web
 
-            settings.playbackRequiresUserGesture: false
+                anchors.fill: parent
+                visible: surface.showingWeb && !surface.covered
+                // A web wallpaper is a page and can make noise of its own, so the
+                // switch has to reach this one too, not just the video.
+                audioMuted: surface.silent
+                // Already a file:// URL. The path was turned into one in C++, where
+                // the spaces, brackets and Chinese characters these file names carry
+                // get escaped properly; pasting "file://" onto the front of a plain
+                // path here would break exactly those.
+                url: surface.showingWeb ? surface.showing.current.source : "about:blank"
 
-            // A page may go to another page and to files of its own, and
-            // nowhere else: `steam://`, `mailto:` and the rest are handed to
-            // other programs, which a wallpaper has no business starting.
-            onNavigationRequested: (request) => {
-                const scheme = request.url.toString().split(":")[0].toLowerCase();
-                if (["file", "http", "https", "data", "blob", "about"].indexOf(scheme) < 0) {
-                    console.warn("wallflux: a web wallpaper tried to open", request.url, "-- refused");
-                    request.reject();
-                }
-            }
+                /// Whether the page asked to hear the speakers.
+                property bool listens: false
 
-            // What Wallpaper Engine gives every page. It has to be there before
-            // the page's own scripts run, which call it while they load.
-            userScripts.collection: [{
-                name: "wallpaper-engine",
-                injectionPoint: WebEngineScript.DocumentCreation,
-                worldId: WebEngineScript.MainWorld,
-                sourceCode: "window.wallpaperRegisterAudioListener = function (listener) { window.wallfluxHear = listener; };"
-            }, {
-                // A page draws as often as it asks for a frame, which Chromium
-                // grants at the screen's 144 a second. As often as a scene, by the
-                // Settings tab: frames that come sooner are passed over. A change
-                // reaches the next page loaded, not the one on show.
-                // Not a timer -- Chromium runs a frame's callbacks well after the
-                // time it hands them, and a timer counted from that time ran at
-                // sixty. CSS animations and video are not held.
-                name: "frame-rate",
-                injectionPoint: WebEngineScript.DocumentCreation,
-                worldId: WebEngineScript.MainWorld,
-                sourceCode: `(function () {
-                    const frame = window.requestAnimationFrame.bind(window);
-                    let waiting = new Map(), next = 1, asked = false, last = -Infinity;
-                    function tick(now) {
-                        if (now - last < 1000 / ${surface.fps} - 2) {
-                            frame(tick);
-                            return;
-                        }
-                        asked = false;
-                        last = now;
-                        const due = waiting;
-                        waiting = new Map();
-                        due.forEach(callback => callback(now));
+                settings.playbackRequiresUserGesture: false
+
+                // A page may go to another page and to files of its own, and
+                // nowhere else: `steam://`, `mailto:` and the rest are handed to
+                // other programs, which a wallpaper has no business starting.
+                onNavigationRequested: (request) => {
+                    const scheme = request.url.toString().split(":")[0].toLowerCase();
+                    if (["file", "http", "https", "data", "blob", "about"].indexOf(scheme) < 0) {
+                        console.warn("wallflux: a web wallpaper tried to open", request.url, "-- refused");
+                        request.reject();
                     }
-                    window.requestAnimationFrame = function (callback) {
-                        const id = next++;
-                        waiting.set(id, callback);
-                        if (!asked) {
-                            asked = true;
-                            frame(tick);
+                }
+
+                // What Wallpaper Engine gives every page. It has to be there before
+                // the page's own scripts run, which call it while they load.
+                userScripts.collection: [{
+                    name: "wallpaper-engine",
+                    injectionPoint: WebEngineScript.DocumentCreation,
+                    worldId: WebEngineScript.MainWorld,
+                    sourceCode: "window.wallpaperRegisterAudioListener = function (listener) { window.wallfluxHear = listener; };"
+                }, {
+                    // A page draws as often as it asks for a frame, which Chromium
+                    // grants at the screen's 144 a second. As often as a scene, by the
+                    // Settings tab: frames that come sooner are passed over. A change
+                    // reaches the next page loaded, not the one on show.
+                    // Not a timer -- Chromium runs a frame's callbacks well after the
+                    // time it hands them, and a timer counted from that time ran at
+                    // sixty. CSS animations and video are not held.
+                    name: "frame-rate",
+                    injectionPoint: WebEngineScript.DocumentCreation,
+                    worldId: WebEngineScript.MainWorld,
+                    sourceCode: `(function () {
+                        const frame = window.requestAnimationFrame.bind(window);
+                        let waiting = new Map(), next = 1, asked = false, last = -Infinity;
+                        function tick(now) {
+                            if (now - last < 1000 / ${surface.fps} - 2) {
+                                frame(tick);
+                                return;
+                            }
+                            asked = false;
+                            last = now;
+                            const due = waiting;
+                            waiting = new Map();
+                            due.forEach(callback => callback(now));
                         }
-                        return id;
-                    };
-                    window.cancelAnimationFrame = id => { waiting.delete(id); };
-                })();`
-            }]
+                        window.requestAnimationFrame = function (callback) {
+                            const id = next++;
+                            waiting.set(id, callback);
+                            if (!asked) {
+                                asked = true;
+                                frame(tick);
+                            }
+                            return id;
+                        };
+                        window.cancelAnimationFrame = id => { waiting.delete(id); };
+                    })();`
+                }]
 
-            // Unasked, a page draws its own defaults: Perfect Wallpaper shows its
-            // first picture whatever its preset says, and neither clock nor ring.
-            onLoadingChanged: request => {
-                web.listens = false;
-                if (surface.showingWeb && request.status === WebEngineView.LoadSucceededStatus)
-                    surface.tried(surface.showing.current.id, "perfect", []);
-                else if (surface.showingWeb && request.status === WebEngineView.LoadFailedStatus)
-                    surface.tried(surface.showing.current.id, "broken", [request.errorString]);
-                if (request.status !== WebEngineView.LoadSucceededStatus || !surface.showingWeb)
-                    return;
-                web.told = surface.properties || "{}";
-                web.runJavaScript("window.wallpaperPropertyListener && window.wallpaperPropertyListener.applyUserProperties && window.wallpaperPropertyListener.applyUserProperties("
-                                  + web.told + "); !!window.wallfluxHear",
-                                  heard => web.listens = !!heard);
-            }
-
-            /// What the page was last handed, so that a setting changed in the
-            /// panel goes to it alone, as Wallpaper Engine sends a change.
-            property string told: "{}"
-            Connections {
-                target: surface
-                function onPropertiesChanged() {
-                    if (!surface.showingWeb || web.loading || !surface.properties)
+                // Unasked, a page draws its own defaults: Perfect Wallpaper shows its
+                // first picture whatever its preset says, and neither clock nor ring.
+                onLoadingChanged: request => {
+                    web.listens = false;
+                    if (surface.showingWeb && request.status === WebEngineView.LoadSucceededStatus)
+                        surface.tried(surface.showing.current.id, "perfect", []);
+                    else if (surface.showingWeb && request.status === WebEngineView.LoadFailedStatus)
+                        surface.tried(surface.showing.current.id, "broken", [request.errorString]);
+                    if (request.status !== WebEngineView.LoadSucceededStatus || !surface.showingWeb)
                         return;
-                    const before = JSON.parse(web.told);
-                    const now = JSON.parse(surface.properties);
-                    const changed = {};
-                    for (const name in now) {
-                        if (JSON.stringify(now[name]) !== JSON.stringify(before[name]))
-                            changed[name] = now[name];
-                    }
-                    web.told = surface.properties;
-                    if (Object.keys(changed).length > 0)
-                        web.runJavaScript("window.wallpaperPropertyListener && window.wallpaperPropertyListener.applyUserProperties && window.wallpaperPropertyListener.applyUserProperties("
-                                          + JSON.stringify(changed) + ")");
+                    web.told = surface.properties || "{}";
+                    web.runJavaScript("window.wallpaperPropertyListener && window.wallpaperPropertyListener.applyUserProperties && window.wallpaperPropertyListener.applyUserProperties("
+                                      + web.told + "); !!window.wallfluxHear",
+                                      heard => web.listens = !!heard);
                 }
-            }
 
-            // Read only while a page wants it and is on show: listening puts the
-            // microphone icon in the tray, see the renderer's audio.
-            Timer {
-                interval: 33
-                repeat: true
-                running: web.listens && web.visible && surface.music
-                onTriggered: web.runJavaScript("window.wallfluxHear(" + JSON.stringify(SceneSounds.speakers()) + ")")
-            }
+                /// What the page was last handed, so that a setting changed in the
+                /// panel goes to it alone, as Wallpaper Engine sends a change.
+                property string told: "{}"
+                Connections {
+                    target: surface
+                    function onPropertiesChanged() {
+                        if (!surface.showingWeb || web.loading || !surface.properties)
+                            return;
+                        const before = JSON.parse(web.told);
+                        const now = JSON.parse(surface.properties);
+                        const changed = {};
+                        for (const name in now) {
+                            if (JSON.stringify(now[name]) !== JSON.stringify(before[name]))
+                                changed[name] = now[name];
+                        }
+                        web.told = surface.properties;
+                        if (Object.keys(changed).length > 0)
+                            web.runJavaScript("window.wallpaperPropertyListener && window.wallpaperPropertyListener.applyUserProperties && window.wallpaperPropertyListener.applyUserProperties("
+                                              + JSON.stringify(changed) + ")");
+                    }
+                }
 
-            // Frozen, not merely hidden: a hidden page still runs its timers,
-            // and these wallpapers are animation loops that would go on burning
-            // a core behind a fullscreen window. Chromium will not freeze a page
-            // that is still on screen, which is why this follows the visibility
-            // rather than the cover itself -- by the time the view is hidden it
-            // can be frozen, and it is woken again before it is shown.
-            onVisibleChanged: web.lifecycleState = web.visible
-                                  ? WebEngineView.LifecycleState.Active
-                                  : WebEngineView.LifecycleState.Frozen
+                // Read only while a page wants it and is on show: listening puts the
+                // microphone icon in the tray, see the renderer's audio.
+                Timer {
+                    interval: 33
+                    repeat: true
+                    running: web.listens && web.visible && surface.music
+                    onTriggered: web.runJavaScript("window.wallfluxHear(" + JSON.stringify(SceneSounds.speakers()) + ")")
+                }
+
+                // Frozen, not merely hidden: a hidden page still runs its timers,
+                // and these wallpapers are animation loops that would go on burning
+                // a core behind a fullscreen window. Chromium will not freeze a page
+                // that is still on screen, which is why this follows the visibility
+                // rather than the cover itself -- by the time the view is hidden it
+                // can be frozen, and it is woken again before it is shown.
+                onVisibleChanged: web.lifecycleState = web.visible
+                                      ? WebEngineView.LifecycleState.Active
+                                      : WebEngineView.LifecycleState.Frozen
+            }
         }
 
         // Video wallpapers are short clips meant to run on end. Their sound --
@@ -471,39 +486,50 @@ Window {
         // A scene is drawn by the renderer under crates/, into this item, on
         // the scene graph's own thread. Covered, its clock stops and nothing is
         // drawn, which is what a video's pause is for the player above.
-        SceneView {
-            id: scene
-
+        // Made only while a scene is on show, and gone the moment it is not.
+        // Hidden instead, it was never synchronized again, so the renderer
+        // never heard the source go empty: after Turn off DOOM held its 1.4 GB
+        // of video memory until another wallpaper took the screen (30
+        // November). Gone, the renderer goes with it -- the scene, and the
+        // framebuffer, which at 8x MSAA is over 100 MB of its own.
+        Loader {
             anchors.fill: parent
-            visible: surface.showingScene
-            source: surface.showingScene ? surface.showing.current.source : ""
-            running: surface.showingScene && !surface.covered
-            fps: surface.fps
-            music: surface.music
-            parallax: surface.parallax
-            particles: surface.particles
-            scaling: surface.scaling === "fit" ? 1 : surface.scaling === "stretch" ? 2 : 0
-            msaa: surface.msaa
-            bloom: surface.bloom
-            halfTextures: surface.halfTextures
-            values: surface.values
-            // The desktop's coordinates less where this screen starts on it,
-            // which is this item's own: it fills a surface that fills the screen.
-            pointer: Pointer.known && surface.onScreen
-                     ? Qt.point(Pointer.position.x - surface.onScreen.virtualX,
-                                Pointer.position.y - surface.onScreen.virtualY)
-                     : undefined
+            active: surface.showingScene
 
-            onErrorChanged: {
-                if (scene.error === "")
-                    return;
-                console.warn("wallflux: cannot draw", surface.showing.current.title, "--", scene.error);
-                if (surface.showingScene)
-                    surface.tried(surface.showing.current.id, "broken", [scene.error]);
-            }
-            onLoaded: skipped => {
-                if (surface.showingScene)
-                    surface.tried(surface.showing.current.id, skipped.length ? "minor" : "perfect", skipped);
+            sourceComponent: SceneView {
+                id: scene
+
+                anchors.fill: parent
+                visible: surface.showingScene
+                source: surface.showingScene ? surface.showing.current.source : ""
+                running: surface.showingScene && !surface.covered
+                fps: surface.fps
+                music: surface.music
+                parallax: surface.parallax
+                particles: surface.particles
+                scaling: surface.scaling === "fit" ? 1 : surface.scaling === "stretch" ? 2 : 0
+                msaa: surface.msaa
+                bloom: surface.bloom
+                halfTextures: surface.halfTextures
+                values: surface.values
+                // The desktop's coordinates less where this screen starts on it,
+                // which is this item's own: it fills a surface that fills the screen.
+                pointer: Pointer.known && surface.onScreen
+                         ? Qt.point(Pointer.position.x - surface.onScreen.virtualX,
+                                    Pointer.position.y - surface.onScreen.virtualY)
+                         : undefined
+
+                onErrorChanged: {
+                    if (scene.error === "")
+                        return;
+                    console.warn("wallflux: cannot draw", surface.showing.current.title, "--", scene.error);
+                    if (surface.showingScene)
+                        surface.tried(surface.showing.current.id, "broken", [scene.error]);
+                }
+                onLoaded: skipped => {
+                    if (surface.showingScene)
+                        surface.tried(surface.showing.current.id, skipped.length ? "minor" : "perfect", skipped);
+                }
             }
         }
 

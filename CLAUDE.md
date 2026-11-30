@@ -922,6 +922,27 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
   had read 6.7, 1.4 and 3.7 apart before any of this, which was the same
   thing in fresh memory.
 
+- **What a wallpaper used is given back only if two things are made to
+  let go** (30 November). A scene's item hidden with `visible: false` is
+  never synchronized again, so its renderer never heard the source go empty
+  and kept the scene; the scene and the page are in `Loader`s now, made
+  while they are on show and gone when they are not. And Mesa keeps freed
+  buffers in a cache that it empties only when something is allocated
+  after them, in the same kind of memory: with nothing on show nothing is,
+  so after Turn off DOOM held 1.4 GB of video memory and a page 600 MB
+  until another wallpaper played. `Desktop::letGo`, two seconds after
+  anything leaves a surface, makes and deletes a texture and a buffer of
+  each kind on its render thread and trims glibc's heap. Measured in a
+  virtual KWin, idle / playing / off: DOOM 339 / 447 / 361 MB of RAM and
+  1928 / 3268 / 1960 MB of video memory; a page 544 / 428 MB and 2416 /
+  2171; after quitting, the machine is where it was before (a control run
+  without WallFlux drifted 400 MB of free RAM in six minutes by itself, so
+  compare against one). The page's Loader also took the Chromium renderer
+  out of an idle WallFlux: 308 MB to 235 on the desktop. **What is left,
+  and stays, by the user's word of 30 November**: a picker window that was
+  opened and closed keeps about 100 MB (its previews) until the program
+  quits; letting it go would make the window slower to open again.
+
 - **A `QQuickFramebufferObject` drawn with OpenGL comes out upside down.**
   OpenGL draws from the bottom up and Qt 6 shows the framebuffer as it
   is; `setMirrorVertically(true)` is what turns it over. Nothing about it

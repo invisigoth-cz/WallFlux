@@ -37,4 +37,19 @@ public:
     /// ordinary one, which is what the fullscreen fallback in Main.qml is
     /// for.
     Q_INVOKABLE bool asWallpaper(QQuickWindow *window);
+
+    /// Gives back what a wallpaper that has just left this window used,
+    /// two seconds on, once its scene, page or player has been let go.
+    ///
+    /// Two things keep it otherwise, and neither is WallFlux's. Mesa holds a
+    /// freed buffer for the next allocation and lets an expired one go only
+    /// when something is allocated or freed after it -- with nothing on show
+    /// nothing ever is, so after Turn off DOOM's 1.4 GB of video memory, and
+    /// a page's 600 MB, stayed until another wallpaper played. One small
+    /// texture made and deleted on the window's render thread is that
+    /// something. And glibc keeps freed memory for the next allocation; a
+    /// trim hands it to the system, as `release()` in sceneview.cpp does for
+    /// each scene. Measured on 30 November: after Turn off both are back
+    /// where they were before the wallpaper.
+    Q_INVOKABLE void letGo(QQuickWindow *window);
 };
