@@ -2978,14 +2978,17 @@ released in 0.43.0 after the user tried it on the laptop with a monitor.
   interactive parts -- the right sequence opens the gate -- and the
   wallpaper's surfaces take no input, so whether and how it can be played
   with is the question.
-- **Wallpapers against Windows**: Space Visualizer -- the fine pale streaks
-  over the small planet's face (fewer and darker here), the spikes on the
-  big planet's rim (sharper and brighter here) and the lava spark fans,
-  faint dark-red clusters on Windows that a detector cannot count. Done on
-  30 November (0.46.0): Augmentation's bolts (`colorrandom`'s defaults),
-  Alien Isolation's reflections (its particles are not lit on Windows
-  either); DOOM's D and M closed by the user's word, being as close as a
-  recording can show (see the meter trap). **Blue Dawn's flare stays moved by hand** (`MOVED` in
+- **Wallpapers against Windows**: none open. Space Visualizer closed on 30
+  November by the user's word, after watching it beside the Windows
+  recording with the same sound and seeing no difference. What was measured
+  on the way: 31 lava fans a minute here (the two `lava_3` parents, on bands
+  10-15, let out none -- those bands pass their 0.8 in 42 frames of 900,
+  and DOOM's Os, on the same bands, match Windows); the fans' colour, the
+  rim's sixteen `Ember_oben`, the small planet's face and the picture in
+  8 by 6 regions all as on Windows; the Windows fans could not be counted
+  (a detector checked against our own log found 7 of 25). Done the same
+  day (0.46.0): Augmentation's bolts, Alien Isolation's reflections; DOOM's
+  D and M closed as being as close as a recording can show. **Blue Dawn's flare stays moved by hand** (`MOVED` in
   `render.rs`; closed on 25 November, the user's word): it looks as on
   Windows, and the workshop preset it is (Lens Flare 2081838461) is in no
   other wallpaper here. When one turns up that carries it, find the cause
@@ -3030,8 +3033,7 @@ filters' sections in one order (0.39.2), the three wallpapers' minor issues
      10 November.
 
 1. **The wallpaper backlog of 9 November** (memory `backlog-tapet-9-11`):
-   Space Visualizer (see Wallpapers against Windows above; Augmentation,
-   DOOM, Star Citizen and Alien Isolation done by 30 November); formats nothing here uses yet (`controlpointangle*`,
+   all closed by 30 November (see Wallpapers against Windows above); formats nothing here uses yet (`controlpointangle*`,
    `brightness`, `movement` flags bit 0, `alphafade` and `oscillate*`
    against Wallpaper Engine, what scene scripts cannot reach); Blue Dawn's hand
    offset to take out once its cause is found. Put off by the user on
