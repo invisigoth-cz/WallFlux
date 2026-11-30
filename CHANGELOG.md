@@ -6,6 +6,18 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.47.1] — 2026-11-30
+
+### Fixed
+
+- **Turning a wallpaper off gives its memory back.** A scene kept its video
+  memory after Turn off -- 1.4 GB for DOOM -- and a web wallpaper about
+  600 MB, until another wallpaper played; both now go back to where they
+  were within a couple of seconds, and so does the program's own memory.
+- **An idle WallFlux takes less memory**: about 235 MB instead of 308 with
+  nothing playing, the web engine's page process started only for a web
+  wallpaper.
+
 ## [0.47.0] — 2026-11-30
 
 ### Changed
@@ -2006,7 +2018,8 @@ The first attempt: a renderer of its own in Rust and OpenGL, reading
 Wallpaper Engine's `.tex` and scene formats and drawing the scenes directly.
 Tagged for the record, and not continued — see 0.2.0.
 
-[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.47.0...HEAD
+[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.47.1...HEAD
+[0.47.1]: https://github.com/invisigoth-cz/WallFlux/compare/v0.47.0...v0.47.1
 [0.47.0]: https://github.com/invisigoth-cz/WallFlux/compare/v0.46.0...v0.47.0
 [0.46.0]: https://github.com/invisigoth-cz/WallFlux/compare/v0.45.6...v0.46.0
 [0.45.6]: https://github.com/invisigoth-cz/WallFlux/compare/v0.45.5...v0.45.6
