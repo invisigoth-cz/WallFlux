@@ -150,9 +150,11 @@ Steam has already filled, and nothing of Steam's has to be running for that.
   and how long it takes. Nothing in the popup is a placeholder any
   more: "the first wallpaper plays only at startup" was the last one and
   it has been taken out, since WallFlux is not started with the session in
-  a way that would give it a meaning. The transition drop down opens with
-  an empty row
-  chosen, as Wallpaper Engine's does; the interval is hours, minutes and
+  a way that would give it a meaning. Order and the transition are
+  segmented buttons, `Choice.qml`, the same control as Settings' (30
+  November, the user's word: the two drop downs were the odd ones out);
+  nothing is lit to begin with, as Wallpaper Engine's drop down opens on
+  an empty row. The interval is hours, minutes and
   seconds, typed rather than clicked at.
 
   **There was a "change wallpaper" list and there is not any more.** It
@@ -653,6 +655,8 @@ qml/WallpaperSurface.qml  one screen's wallpaper: the layer-shell window,
 qml/SettingsView.qml  the Settings tab: sections down the left, a row to a
                       setting; the values live on the picker
 qml/Toggle.qml        a switch as they are drawn now, told and answering
+qml/Choice.qml        a choice of a few as segmented buttons, told and
+                      answering -- Settings' and the playlist's
 qml/Heart.qml         the favourite's heart drawn on a picture, told and
                       asking
 qml/PropertiesView.qml  a wallpaper's own settings, in the library's panel

@@ -6,6 +6,13 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- **A playlist's order and transition are chosen with buttons, as every
+  choice in Settings is**, rather than from two drop down lists: the
+  chosen one lit in the theme's colour. The transition's time is always
+  shown, where it used to appear only for the two fades.
+
 ## [0.46.0] — 2026-11-30
 
 ### Added

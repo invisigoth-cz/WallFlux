@@ -335,33 +335,6 @@ Item {
         }
     }
 
-    /// One of a few choices, as a segmented control: the chosen one lit.
-    component Choice: RowLayout {
-        id: choice
-
-        property var options: []
-        property var current
-        signal chosen(var value)
-
-        spacing: 6
-
-        Repeater {
-            model: choice.options
-
-            delegate: RoundedButton {
-                id: option
-
-                required property var modelData
-                readonly property bool lit: option.modelData.value === choice.current
-
-                text: option.modelData.name
-                accent: option.lit ? choice.palette.highlight : "transparent"
-                palette.buttonText: option.lit ? view.ink(choice.palette.highlight) : choice.palette.buttonText
-                onClicked: choice.chosen(option.modelData.value)
-            }
-        }
-    }
-
     RowLayout {
         anchors.fill: parent
         anchors.leftMargin: 24

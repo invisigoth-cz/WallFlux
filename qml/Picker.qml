@@ -1518,28 +1518,21 @@ ApplicationWindow {
 
     /// How the playlist being put together runs.
     ///
-    /// Four of these choose between things that are not written yet --
-    /// when the wallpaper changes, and what it does while it changes.
-    /// They are drop downs rather than nothing because the list of what
-    /// WallFlux is going to offer is the thing worth deciding first; each
-    /// one keeps the value it is set to and nothing reads it yet.
-    ///
     /// Every control here holds its own value and the window reads it off
-    /// when it saves. Translating a drop down's model is a binding, so
-    /// switching language rebuilds the list and puts it back on its first
-    /// item -- including Order. Worth knowing; not worth the code to stop
-    /// it while there are three lists behind it that do nothing.
+    /// when it saves. Order and the transition are segmented choices like
+    /// those in Settings (30 November, the user's word: the two drop downs
+    /// were the odd ones out).
     Popup {
         id: settings
 
         anchors.centerIn: parent
         modal: true
         padding: 18
-        // Wide enough for the longest line of words and the row of three
-        // numbers beside it, which together are what decides it: narrower
-        // and they run out past the edge, and a Popup does not clip what
-        // overflows it -- it draws it over the window.
-        implicitWidth: 640
+        // As wide as what is in it: the four transitions side by side are
+        // the widest row, and a Popup does not clip what overflows it -- it
+        // draws it over the window. Never narrower than it was with drop
+        // downs, so the numbers keep their room.
+        implicitWidth: Math.max(640, settingsBody.implicitWidth + settings.leftPadding + settings.rightPadding)
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
         // A Popup only closes on Escape when it has the keyboard, and it
         // does not take it by asking to be opened. Measured: the Save
@@ -1559,6 +1552,8 @@ ApplicationWindow {
         }
 
         contentItem: ColumnLayout {
+            id: settingsBody
+
             spacing: 16
 
             Label {
@@ -1611,38 +1606,28 @@ ApplicationWindow {
 
                 Label { text: qsTr("Order") }
 
-                // Neither of these lists is translated. A translated
-                // model is a binding, so `retranslate()` rebuilds it and
-                // the box drops back to its first row -- measured: Random
-                // read as nothing after a language switch, and a playlist
-                // saved then was saved in order without anybody being
-                // told. The model is the words as they go into the file,
-                // which never change, and only what is *shown* is
-                // translated.
-                RoundedCombo {
+                // Segmented, as every choice in Settings is. The names are
+                // translated and the value is a row number held here, so a
+                // language switch rebuilds the buttons and keeps the choice
+                // -- a drop down's translated model put itself back on its
+                // first row. Row nought is nothing chosen, nothing lit,
+                // which saves as in order.
+                Choice {
                     id: orderBox
 
-                    /// What each row is called in the file. Row nought is
-                    /// nothing chosen, which saves as in order -- the
-                    /// quieter of the two to be given by default.
+                    /// What each row is called in the file.
                     readonly property var words: ["", "random", "ordered"]
+                    property int currentIndex: 0
 
-                    Layout.fillWidth: true
-                    model: orderBox.words
-                    displayText: picker.orderName(orderBox.currentIndex, Language.czech)
-
-                    delegate: ItemDelegate {
-                        required property int index
-
-                        width: orderBox.width
-                        text: picker.orderName(index, Language.czech)
-                        highlighted: orderBox.highlightedIndex === index
-                    }
+                    Layout.alignment: Qt.AlignRight
+                    options: [1, 2].map(row => ({ name: picker.orderName(row, Language.czech), value: row }))
+                    current: orderBox.currentIndex
+                    onChosen: (row) => orderBox.currentIndex = row
                 }
 
                 Label { text: qsTr("Wallpaper transition") }
 
-                RoundedCombo {
+                Choice {
                     id: transitionBox
 
                     /// What each row is called in the file. A word rather
@@ -1652,37 +1637,24 @@ ApplicationWindow {
                     /// was here and is not any more -- a playlist saved
                     /// while it was still says `random` and still plays.
                     readonly property var words: ["", "soft", "none", "fade", "black"]
+                    property int currentIndex: 0
 
-                    /// Whether what is chosen takes any time to happen.
-                    /// Neither of the two ways of not fading does, and
-                    /// nor does choosing nothing at all, so the row that
-                    /// asks how long is drawn for the two fades and for
-                    /// nothing else.
-                    readonly property bool takesTime: transitionBox.currentIndex >= 3
-
-                    Layout.fillWidth: true
-                    model: transitionBox.words
-                    displayText: picker.transitionName(transitionBox.currentIndex,
-                                                       Language.czech)
-
-                    delegate: ItemDelegate {
-                        required property int index
-
-                        width: transitionBox.width
-                        text: picker.transitionName(index, Language.czech)
-                        highlighted: transitionBox.highlightedIndex === index
-                    }
+                    Layout.alignment: Qt.AlignRight
+                    options: [1, 2, 3, 4].map(row => ({ name: picker.transitionName(row, Language.czech), value: row }))
+                    current: transitionBox.currentIndex
+                    onChosen: (row) => transitionBox.currentIndex = row
                 }
 
+                // Shown whatever the transition, the user's word of 30
+                // November: a row that comes and goes moves everything
+                // under it.
                 Label {
                     text: qsTr("Transition time")
-                    visible: transitionBox.takesTime
                     Layout.topMargin: 8
                 }
 
                 RowLayout {
                     spacing: 10
-                    visible: transitionBox.takesTime
                     Layout.topMargin: 8
 
                     RoundSlider {
@@ -1710,9 +1682,7 @@ ApplicationWindow {
                 }
 
                 // A step between what a change looks like and what sets
-                // one off. Its own row rather than a margin on the one
-                // below, because the row above it comes and goes with the
-                // transition and the gap should not go with it.
+                // one off.
                 Item { Layout.preferredHeight: 12 }
 
                 Item { Layout.preferredHeight: 12 }
