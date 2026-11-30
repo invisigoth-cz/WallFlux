@@ -2997,6 +2997,32 @@ registering there is no longer to be reminded of.
 **Done on 24 November: a wallpaper on each monitor** (see What works today),
 released in 0.43.0 after the user tried it on the laptop with a monitor.
 
+**Added by the user on 30 November, evening, to be offered with the rest:**
+
+- **The details panel slides out less smoothly than the filters.** The
+  filter panel comes out smoother and quicker; the panel saying what a
+  wallpaper is should match it.
+- **A visible delay between clicking a wallpaper and the panel starting
+  to slide out.** (The 400 ms the library waits to tell a click from a
+  double click is the first suspect -- see the double click traps.)
+- **Icons missing on a clean system without Steam.** A test install found
+  icons WallFlux uses that come from elsewhere (Steam's logo is hicolor,
+  installed by Steam itself; others may be the theme's). WallFlux must not
+  depend on them: carry them or fall back.
+- **The battery's low quality setting on a desktop with no battery.**
+  Either hidden where `Power.hasBattery` is false, or greyed out with a
+  line about it in Controls -- the user's two options.
+- **Several workshop downloads at once**: find out whether WallFlux can
+  queue or run several, or whether Steam itself downloads one at a time.
+- **Stargate and the wallpaper under Plasma** -- the next big step, chosen
+  that day: a small Plasma wallpaper plugin drawing a transparent desktop
+  so Plasma's icons stay on top, WallFlux still its own process beneath,
+  clicks on the empty desktop reported by KWin and handed to the
+  wallpaper. Reverses "the tray icon is the whole interface / not a Plasma
+  plugin" and the accepted limitation about icons, at the user's asking.
+  Start with a throwaway test in a virtual KWin: can Plasma's desktop be
+  made see-through over our layer, and can KWin tell us about a click.
+
 **Then the list as the user left it on 16 November, to be offered:**
 
 - **A wallpaper to look into** (the user's word of 24 November):
