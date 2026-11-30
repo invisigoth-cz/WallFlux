@@ -6,6 +6,8 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.47.0] — 2026-11-30
+
 ### Changed
 
 - **A playlist's order and transition are chosen with buttons, as every
@@ -2004,7 +2006,8 @@ The first attempt: a renderer of its own in Rust and OpenGL, reading
 Wallpaper Engine's `.tex` and scene formats and drawing the scenes directly.
 Tagged for the record, and not continued — see 0.2.0.
 
-[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.46.0...HEAD
+[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.47.0...HEAD
+[0.47.0]: https://github.com/invisigoth-cz/WallFlux/compare/v0.46.0...v0.47.0
 [0.46.0]: https://github.com/invisigoth-cz/WallFlux/compare/v0.45.6...v0.46.0
 [0.45.6]: https://github.com/invisigoth-cz/WallFlux/compare/v0.45.5...v0.45.6
 [0.45.5]: https://github.com/invisigoth-cz/WallFlux/compare/v0.45.4...v0.45.5
