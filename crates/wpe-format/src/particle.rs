@@ -790,11 +790,9 @@ impl ParticleSystem {
         for step in array(&root, "initializer") {
             // Every initializer in the library is a range the starting value is
             // drawn from, so they differ only in which value they fill. A
-            // system may state one end and not the other -- a quarter of the
-            // colours in the library do -- and the stated end then stands for
-            // both. Reading the missing one as zero fades those colours to
-            // black, and where neither end is stated it makes the particles
-            // invisible.
+            // system may state one end and not the other. Where Wallpaper
+            // Engine is known to fill the missing end -- a colour, a turn --
+            // that is used; elsewhere the stated end stands for both.
             let exponent = num(step, "exponent", 1.0).max(f32::EPSILON);
             match name_of(step) {
                 "lifetimerandom" => exponents.lifetime = exponent,
@@ -814,15 +812,14 @@ impl ParticleSystem {
                 }
                 "sizerandom" => Initializer::Size(scalar(5.0)),
                 "alpharandom" => Initializer::Alpha(scalar(1.0)),
-                "colorrandom" => {
-                    // White on the scale the file states, so a colour nobody
-                    // gave stays out of the way.
-                    let raw = triple(255.0);
-                    Initializer::Color(Range {
-                        min: scale_color(raw.min),
-                        max: scale_color(raw.max),
-                    })
-                }
+                // Each end has its own default, black and white, as Wallpaper
+                // Engine fills them in: "0 53 255" alone is blue to white, not
+                // blue. Read as blue, Augmentation's bolts were saturated blue
+                // where Windows has them white-violet.
+                "colorrandom" => Initializer::Color(Range {
+                    min: scale_color(vector(step, "min", [0.0; 3])),
+                    max: scale_color(vector(step, "max", [255.0; 3])),
+                }),
                 "velocityrandom" => Initializer::Velocity(triple(0.0)),
                 // Wallpaper Engine's defaults for a flat scene, and Almamu's
                 // renderer has the same: a
@@ -2163,26 +2160,27 @@ mod one_sided_tests {
     }
 
     #[test]
-    fn a_colour_stated_at_one_end_only_is_that_colour() {
-        // 27 of the 111 colour initializers in the library are written this
-        // way. Reading the missing end as zero fades half the particles to
-        // black.
+    fn a_colour_stated_at_one_end_runs_to_white() {
+        // Wallpaper Engine fills a missing `max` with "255 255 255" and a
+        // missing `min` with "0 0 0". Augmentation's bolts say "0 53 255"
+        // alone and are white-violet on Windows; read as that colour on both
+        // ends, they were saturated blue.
         let p = only(r#"{"initializer":[{"name":"colorrandom","min":"0 53 255"}]}"#);
         let Initializer::Color(range) = p[0] else {
             panic!("not a colour: {p:?}");
         };
-        assert_eq!(range.min, range.max);
         assert_eq!(range.min, [0.0, 53.0 / 255.0, 1.0]);
+        assert_eq!(range.max, [1.0; 3]);
     }
     #[test]
-    fn values_nobody_stated_fall_back_to_something_that_shows() {
+    fn values_nobody_stated_fall_back_to_the_engines_own() {
         let p = only(r#"{"initializer":[{"name":"alpharandom"},{"name":"colorrandom"}]}"#);
         // Not zero, which would make every particle of the system invisible.
         assert_eq!(p[0], Initializer::Alpha(Range { min: 1.0, max: 1.0 }));
         assert_eq!(
             p[1],
             Initializer::Color(Range {
-                min: [1.0; 3],
+                min: [0.0; 3],
                 max: [1.0; 3]
             })
         );

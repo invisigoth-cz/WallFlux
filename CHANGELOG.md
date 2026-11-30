@@ -6,6 +6,26 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.46.0] — 2026-11-30
+
+### Added
+
+- **Shiny surfaces in a scene reflect what is behind them.** Alien
+  Isolation's helmet, the alien and its tail ask for a reflection, which
+  was switched off: they now pick up the scene drawn behind them, blurred
+  as far as the surface is rough, as Wallpaper Engine draws it -- a soft
+  sheen along the helmet's edges and seams. No other wallpaper here asks
+  for it.
+
+### Fixed
+
+- **Augmentation's lightning is white-violet, as on Windows, not plain
+  blue.** A particle colour written with only one end is, in Wallpaper
+  Engine, a range from that colour to white (or from black, where only the
+  top is given); it was read as that one colour throughout. Dark Waters'
+  lightning, Snow Lights' yellow bolts and Alien Isolation's rain on the
+  glass change with it.
+
 ## [0.45.6] — 2026-11-25
 
 ### Fixed
@@ -1971,7 +1991,8 @@ The first attempt: a renderer of its own in Rust and OpenGL, reading
 Wallpaper Engine's `.tex` and scene formats and drawing the scenes directly.
 Tagged for the record, and not continued — see 0.2.0.
 
-[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.45.6...HEAD
+[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.46.0...HEAD
+[0.46.0]: https://github.com/invisigoth-cz/WallFlux/compare/v0.45.6...v0.46.0
 [0.45.6]: https://github.com/invisigoth-cz/WallFlux/compare/v0.45.5...v0.45.6
 [0.45.5]: https://github.com/invisigoth-cz/WallFlux/compare/v0.45.4...v0.45.5
 [0.45.4]: https://github.com/invisigoth-cz/WallFlux/compare/v0.45.3...v0.45.4

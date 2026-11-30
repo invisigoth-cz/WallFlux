@@ -75,6 +75,11 @@ impl Object {
             || self.effects.iter().any(|step| step.reads.iter().any(|(_, from)| matches!(from, Buffer::Frame)))
     }
 
+    /// Whether one of its own passes reflects the scene drawn before it.
+    fn reads_mip_frame(&self) -> bool {
+        self.passes.iter().any(|pass| !pass.mip_slots.is_empty())
+    }
+
     /// How many pixels of the output this object covers, which is as much of
     /// the canvas as it needs. The projection carries the scale from the
     /// scene's own units to the output's.
@@ -107,10 +112,10 @@ impl Object {
 
 impl Pass {
     /// What this pass's samplers for the scene so far are to be handed.
-    fn screen_binds<'a>(&self, frame: Option<&'a Target>) -> Vec<(usize, &'a Texture)> {
-        frame
-            .map(|frame| self.screen_slots.iter().map(|slot| (*slot, &frame.texture)).collect())
-            .unwrap_or_default()
+    fn screen_binds<'a>(&self, frame: Option<&'a Target>, mip: Option<&'a Target>) -> Vec<(usize, &'a Texture)> {
+        let plain = frame.into_iter().flat_map(|frame| self.screen_slots.iter().map(|slot| (*slot, &frame.texture)));
+        let mipped = mip.into_iter().flat_map(|mip| self.mip_slots.iter().map(|slot| (*slot, &mip.texture)));
+        plain.chain(mipped).collect()
     }
 
     /// The size of the first bound image, which is what an auto-sized object
@@ -154,6 +159,8 @@ struct Pass {
     /// sampler read the particle's own texture instead, and Star Destroyer's
     /// and DOOM's flames came out as yellow blobs hanging in the air.
     screen_slots: Vec<usize>,
+    /// The same, for samplers that want the copy with its mipmaps.
+    mip_slots: Vec<usize>,
 }
 
 /// A sprite sheet played by an image object, frame by frame.
@@ -641,6 +648,9 @@ enum Layer {
 
 /// The render target the layers read: everything drawn so far.
 const FULL_FRAME: &str = "_rt_FullFrameBuffer";
+/// The same with its mipmaps, which a reflection reads blurred as far as the
+/// surface is rough.
+const MIP_FRAME: &str = "_rt_MipMappedFrameBuffer";
 
 pub struct Scene {
     objects: Vec<Object>,
@@ -656,6 +666,8 @@ pub struct Scene {
     /// What has been drawn so far, copied out for a layer to read. Made only
     /// for a scene that has one, at the size of the output.
     frame: Option<Target>,
+    /// The same copy with mipmaps, for a surface that reflects it.
+    mip_frame: Option<Target>,
     /// Set when the scene moves with the mouse.
     parallax: Option<Parallax>,
     shake: Option<Shake>,
@@ -1289,6 +1301,7 @@ impl Scene {
             white,
             canvases: Vec::new(),
             frame: None,
+            mip_frame: None,
             bloom,
             videos,
             parallax: (file.general.cameraparallax.value
@@ -1380,7 +1393,7 @@ impl Scene {
                 target(one, &mut textures);
             }
         }
-        if let Some(frame) = &self.frame {
+        for frame in self.frame.iter().chain(&self.mip_frame) {
             target(frame, &mut textures);
         }
         textures.extend(self.videos.values().map(Video::raw));
@@ -1411,6 +1424,7 @@ impl Scene {
         }
         self.canvases.clear();
         self.frame = None;
+        self.mip_frame = None;
     }
 
     /// Takes over what `old` -- the same scene with other values -- has
@@ -1680,6 +1694,12 @@ impl Scene {
             }
             self.frame = unsafe { make_target(gl, output) }.ok();
         }
+        if self.objects.iter().any(Object::reads_mip_frame) && self.mip_frame.as_ref().is_none_or(|f| f.size() != output) {
+            if let Some(old) = self.mip_frame.take() {
+                unsafe { old.free(gl) };
+            }
+            self.mip_frame = unsafe { make_target(gl, output) }.ok();
+        }
         self.canvases.resize_with(self.objects.len(), || None);
         for (object, canvas) in self.objects.iter().zip(&mut self.canvases) {
             if object.effects.is_empty() {
@@ -1769,11 +1789,26 @@ impl Scene {
                         }
                         _ => None,
                     };
+                    let mip = match (object.reads_mip_frame(), &self.mip_frame) {
+                        (true, Some(mip)) => {
+                            take_frame(gl, screen, mip, output);
+                            mip.texture.bind(gl, 0);
+                            gl.generate_mipmap(glow::TEXTURE_2D);
+                            gl.tex_parameter_i32(
+                                glow::TEXTURE_2D,
+                                glow::TEXTURE_MIN_FILTER,
+                                glow::LINEAR_MIPMAP_LINEAR as i32,
+                            );
+                            Some(mip)
+                        }
+                        _ => None,
+                    };
                     match (canvas, object.effects.is_empty()) {
                         (Some(canvas), false) => draw_through_effects(
                             gl,
                             object,
                             frame,
+                            mip,
                             canvas,
                             &kept,
                             self.buffer,
@@ -1795,7 +1830,7 @@ impl Scene {
                                     &mvp,
                                     time,
                                     &self.white,
-                                    &pass.screen_binds(frame),
+                                    &pass.screen_binds(frame, mip),
                                     &self.sound,
                                     pass.blending,
                                     pass.covered,
@@ -2467,6 +2502,7 @@ unsafe fn draw_through_effects(
     gl: &glow::Context,
     object: &Object,
     frame: Option<&Target>,
+    mip: Option<&Target>,
     canvas: &Canvas,
     kept: &BTreeMap<i64, &Target>,
     buffer: glow::Buffer,
@@ -2536,7 +2572,7 @@ unsafe fn draw_through_effects(
             // after would fold it in a second time, which darkens everything
             // that is not fully opaque.
             let mut handed = handed.clone();
-            handed.extend(pass.screen_binds(frame));
+            handed.extend(pass.screen_binds(frame, mip));
             draw_pass(
                 gl,
                 pass,
@@ -3324,7 +3360,7 @@ unsafe fn draw_particles(
         gl.buffer_sub_data_u8_slice(glow::ARRAY_BUFFER, 0, bytes);
 
         for pass in &object.passes {
-            set_common(gl, pass, object, mvp, time, white, &pass.screen_binds(frame), sound);
+            set_common(gl, pass, object, mvp, time, white, &pass.screen_binds(frame, None), sound);
             pass.blending.apply(gl);
             // A particle faces the screen, so the frame the shader turns it
             // in is the screen's axes as the object sees them: the scene's
@@ -3443,6 +3479,15 @@ unsafe fn set_common(
                     None => 1.0,
                 };
                 set_float(gl, pass.program, "g_TextureReductionScale", reduction);
+            }
+            // The copy a reflection reads: how many levels its blur may go
+            // down, and the screen's shape, which evens out how far a normal
+            // bends it across and up.
+            if handed.is_some() && pass.mip_slots.contains(&unit) {
+                let levels = (texture.width.max(texture.height).max(1) as f32).log2().floor() + 1.0;
+                set_float(gl, pass.program, &format!("g_Texture{unit}MipMapInfo"), levels);
+                let (w, h) = (texture.width as f32, texture.height.max(1) as f32);
+                set_vec3(gl, pass.program, "g_Screen", [w, h, w / h]);
             }
             set_vec4(
                 gl,
@@ -3663,11 +3708,7 @@ fn build_pass(
             );
         }
     }
-    // Reflection samples a mip-mapped copy of the frame that is never made, and
-    // a particle's shader would want lights this renderer gives images alone.
-    if kind != Kind::Effect {
-        combos.insert("REFLECTION".into(), "0".into());
-    }
+    // A particle's shader would want lights this renderer gives images alone.
     if matches!(kind, Kind::Particles(_)) {
         combos.insert("LIGHTING".into(), "0".into());
     }
@@ -3830,12 +3871,16 @@ fn build_pass(
 
     // Only where the material named nothing: what it states always wins.
     let mut screen_slots = Vec::new();
+    let mut mip_slots = Vec::new();
     for (slot, path) in wanted_textures {
-        if path == FULL_FRAME
+        if (path == FULL_FRAME || path == MIP_FRAME)
             && textures.get(slot).is_none_or(Option::is_none)
             && unsafe { gl.get_uniform_location(program, &format!("g_Texture{slot}")) }.is_some()
         {
-            screen_slots.push(slot);
+            match path == MIP_FRAME {
+                true => mip_slots.push(slot),
+                false => screen_slots.push(slot),
+            }
         }
         if wpe_format::effect::is_render_target(&path) || path.starts_with("_alias_") {
             continue;
@@ -3882,6 +3927,7 @@ fn build_pass(
         labels: named_by,
         video,
         screen_slots,
+        mip_slots,
     })
 }
 

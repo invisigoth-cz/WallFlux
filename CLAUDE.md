@@ -1088,9 +1088,20 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
 - **`rotationrandom` is any turn unless it says otherwise**: `min` "0 0 0", `max`
   "0 0 6.28318530717", and `angularvelocityrandom` "0 0 -5" to "0 0 5", both out
   of Wallpaper Engine. 112 steps state neither end and 32 only the top. With a
-  stated end standing for both, as it does for colours, all of Warhammer's rays
+  stated end standing for both, all of Warhammer's rays
   lay at one angle: a single beam across the picture, where Wallpaper Engine has a
   fan -- the "star-shaped flares" that were open for two days.
+
+- **`colorrandom` is black to white unless it says otherwise** (30 November):
+  Wallpaper Engine fills a missing `min` with "0 0 0" and a missing `max` with
+  "255 255 255", each channel then drawn on its own between the two, as
+  Almamu's renderer has it too. 46 systems here state `min` alone; for the 42
+  whose `min` is white nothing changes. Augmentation's and Dark Waters'
+  discharges say "0 53 255": read as that colour on both ends, the bolts were
+  saturated blue where Windows has them white-violet -- what they add to the
+  picture went from (13, 26, 52) to (29, 37, 47), Windows (31, 41, 44). Snow
+  Lights' discharge (yellow) and Alien Isolation's rain on the glass moved
+  with it. Shot draws in silence, so a sweep does not see the bolts.
 
 - **A perspective camera stands where the plane at nought fills the scene**:
   `(height / 2) / tan(fov / 2)`, not Almamu's thousand, and its matrix goes up
@@ -1429,6 +1440,19 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
   fifteen behind a `clip` of the same sound; unshifted, the D followed at 0.37
   for a picture that follows at 0.62. Ours on the desktop is late by about as
   much, the monitor's 0.12 s.
+
+  **And a bass letter cannot follow a recording much past 0.75** (30
+  November). The meter reads 1920 samples with no window, about one cycle of
+  DOOM's 35 Hz drone, so what it reads depends on the very millisecond it
+  reads: our own D/M pulse read 10 ms later follows itself at 0.87, the Os'
+  at 0.91. Wallpaper Engine's meter runs on its own clock and the recorder
+  takes 60 frames of a 15 a second picture, so each Windows frame was read up
+  to ±33 ms from where ours is, and a perfect copy would follow the recording
+  at about 0.77 for the D and M and 0.87 for the Os. Measured at 0.72, 0.74
+  and 0.84: the same 95 % of what can be seen for all four. Levels, swing and
+  the response to loudness (binned) are the same as Windows'; our letters
+  follow their own pulse at 0.95 and 0.98. No reading of the bands, input
+  level or offset beat the file's own. Nothing left to fix there.
 
   **And then the scene evens the music out before anything sees it** --
   `wpe_format::particle::Response`, as the scene's render loop does it,
@@ -1769,7 +1793,22 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
   divides by distance squared. `g_ModelMatrix` times `g_ViewProjectionMatrix` has to
   come to the pass's `mvp`, which for an object with effects is its own buffer.
   With the renderer's old black fallback gone the scene pulses as on Windows.
-  Reflection is still off, and particles are not lit.
+  Its particles are not lit on Windows either: no particle material here asks
+  for `LIGHTING`, and the green glow between Ripley and the alien is the
+  background picture under the green point light, whose strength swings over
+  ten seconds -- compare it over time, not in one frame.
+
+  **Reflection is drawn** (30 November): `REFLECTION` samples
+  `_rt_MipMappedFrameBuffer`, the scene drawn so far with its mipmaps, at a
+  level of `roughness x g_Texture3MipMapInfo`, moved by the normal map and
+  weighted by `1 - fresnel`. `mip_frame` is that copy, mipmapped before each
+  object that reflects; `MipMapInfo` is its number of levels and `g_Screen`
+  the output's width, height and their ratio -- what the stock shader's
+  comment says `z` is; Wallpaper Engine's own values were not found (the
+  names are only registered in a table). Almamu's renderer aliases the target
+  to the plain frame, so his reflections are sharp. On Alien Isolation's rough
+  metal (0.65 to 0.84) it is a sheen of at most 14 levels along the helmet's
+  edges and seams. Four of its layers ask for it, and no other wallpaper here.
 
 - **A web wallpaper is told its settings, and hears the speakers.** Nothing used
   to reach a page, so Perfect Wallpaper drew its first picture whatever was chosen.
@@ -1883,7 +1922,9 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
 
   **And a scene that reads the clock is never the same picture twice.**
   Eleven of Dark Core's scripts call `new Date()`. In a sweep, a scripted
-  clock that moved is not a regression.
+  clock that moved is not a regression. The ones that move every time, from
+  one binary: Dark Core, Time Reactor, Future Clock, Rain Window with clock,
+  Ender Spartan and Magical Orb (13.8 apart between two runs, 30 November).
 
   **Every call has a deadline and a script that misses it is stopped.**
   A script runs on Qt's render thread; one that loops for ever would stop
@@ -2937,10 +2978,14 @@ released in 0.43.0 after the user tried it on the laptop with a monitor.
   interactive parts -- the right sequence opens the gate -- and the
   wallpaper's surfaces take no input, so whether and how it can be played
   with is the question.
-- **Wallpapers against Windows**: Augmentation's bolts (white-violet there,
-  blue here), Space Visualizer's lava spark fans (fewer a minute), DOOM's D
-  and M (follow the music at 0.75), Alien Isolation's reflections and lit
-  particles. **Blue Dawn's flare stays moved by hand** (`MOVED` in
+- **Wallpapers against Windows**: Space Visualizer -- the fine pale streaks
+  over the small planet's face (fewer and darker here), the spikes on the
+  big planet's rim (sharper and brighter here) and the lava spark fans,
+  faint dark-red clusters on Windows that a detector cannot count. Done on
+  30 November (0.46.0): Augmentation's bolts (`colorrandom`'s defaults),
+  Alien Isolation's reflections (its particles are not lit on Windows
+  either); DOOM's D and M closed by the user's word, being as close as a
+  recording can show (see the meter trap). **Blue Dawn's flare stays moved by hand** (`MOVED` in
   `render.rs`; closed on 25 November, the user's word): it looks as on
   Windows, and the workshop preset it is (Lens Flare 2081838461) is in no
   other wallpaper here. When one turns up that carries it, find the cause
@@ -2985,10 +3030,8 @@ filters' sections in one order (0.39.2), the three wallpapers' minor issues
      10 November.
 
 1. **The wallpaper backlog of 9 November** (memory `backlog-tapet-9-11`):
-   Augmentation's bolts blue where Windows has them white-violet, Space
-   Visualizer's spark fans fewer a minute, DOOM's D and M at 0.75, red specks
-   in Star Citizen (unchecked), Alien Isolation's reflections and lit
-   particles; formats nothing here uses yet (`controlpointangle*`,
+   Space Visualizer (see Wallpapers against Windows above; Augmentation,
+   DOOM, Star Citizen and Alien Isolation done by 30 November); formats nothing here uses yet (`controlpointangle*`,
    `brightness`, `movement` flags bit 0, `alphafade` and `oscillate*`
    against Wallpaper Engine, what scene scripts cannot reach); Blue Dawn's hand
    offset to take out once its cause is found. Put off by the user on
