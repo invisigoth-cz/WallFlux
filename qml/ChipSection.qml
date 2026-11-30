@@ -144,7 +144,7 @@ ColumnLayout {
                     text: section.chosenHere
                     font.pixelSize: 11
                     font.weight: Font.Bold
-                    color: head.palette.highlightedText
+                    color: Look.ink(head.palette.highlight)
                 }
             }
         }
@@ -176,6 +176,7 @@ ColumnLayout {
 
                     Layout.fillWidth: true
                     label: modelData.l
+                    count: modelData.n !== undefined ? modelData.n : -1
                     on: section.picked.indexOf(modelData.v) >= 0
                     onAsked: section.asked(modelData.v)
                 }

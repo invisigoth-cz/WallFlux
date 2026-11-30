@@ -309,6 +309,17 @@ ApplicationWindow {
         return was ? was.grade : "unknown";
     }
 
+    /// How many wallpapers of the library have each grade, for the
+    /// compatibility filter's chips. A binding of its own, not part of
+    /// `shown`: reading `tried` there rebuilds the grid whenever a
+    /// wallpaper is played.
+    readonly property var gradeCounts: {
+        const counts = { perfect: 0, minor: 0, broken: 0, unknown: 0 };
+        for (const one of Wallpapers.wallpapers)
+            counts[picker.compatibility(one)] += 1;
+        return counts;
+    }
+
     function compatibilityName(grade, language) {
         switch (grade) {
         case "perfect": return qsTr("Works");
@@ -2757,6 +2768,7 @@ ApplicationWindow {
                         id: filters
 
                         knownTags: picker.workshopTags
+                        gradeCounts: picker.gradeCounts
                         Layout.fillHeight: true
                         Layout.bottomMargin: 8
                     }

@@ -388,6 +388,9 @@ Steam has already filled, and nothing of Steam's has to be running for that.
   error, a page by how its load ended. No "major issues": nothing can tell
   them from minor ones without somebody looking. The filter's COMPATIBILITY
   section filters by it, and the grid reads `tried` only while it does.
+  Each of its chips says how many of the whole library have that grade
+  (`gradeCounts`, a binding of its own, so that playing a wallpaper does
+  not rebuild the grid; 30 November, the user's word).
   Kept and not removed, by the user's choice of 10 November, because the
   renderer does not draw everything: 3D models, applications and 15 of
   Wallpaper Engine's 19 own scenes, whatever the workshop sends next.

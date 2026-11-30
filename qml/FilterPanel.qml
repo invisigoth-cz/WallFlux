@@ -32,6 +32,9 @@ Rectangle {
     /// ["only"] while the favourites alone are wanted. A list like the rest
     /// so that it is a chip like the rest.
     property var favorites: []
+    /// How many wallpapers have each grade, by grade, for the numbers on
+    /// the compatibility chips. The picker counts them.
+    property var gradeCounts: ({})
 
     /// How many chips are on, for the button that opens this.
     readonly property int chosen: panel.tags.length + panel.ratings.length
@@ -264,10 +267,13 @@ Rectangle {
                     // renderer left out, or whether it played at all. No
                     // "major issues": nothing can tell those from minor ones
                     // without somebody looking.
-                    values: [{ v: "perfect", l: qsTr("Works") },
-                             { v: "minor", l: qsTr("Minor issues") },
-                             { v: "broken", l: qsTr("Broken") },
-                             { v: "unknown", l: qsTr("Not tried yet") }]
+                    // Each with how many of the whole library it finds,
+                    // whatever else is ticked (the user's word of 30
+                    // November).
+                    values: [{ v: "perfect", l: qsTr("Works"), n: panel.gradeCounts.perfect || 0 },
+                             { v: "minor", l: qsTr("Minor issues"), n: panel.gradeCounts.minor || 0 },
+                             { v: "broken", l: qsTr("Broken"), n: panel.gradeCounts.broken || 0 },
+                             { v: "unknown", l: qsTr("Not tried yet"), n: panel.gradeCounts.unknown || 0 }]
                     picked: panel.grades
                     onAsked: (value) => panel.grades = panel.toggled(panel.grades, value)
                 }

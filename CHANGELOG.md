@@ -12,6 +12,12 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   choice in Settings is**, rather than from two drop down lists: the
   chosen one lit in the theme's colour. The transition's time is always
   shown, where it used to appear only for the two fades.
+- **The library's compatibility filter says how many wallpapers each
+  grade has**, in a ring at the right of Works, Minor issues, Broken and
+  Not tried yet -- the whole library, whatever else is ticked.
+- **The ticked filter and its numbers are readable in every theme.** In
+  Hard Light a ticked chip's words and a section's count were black on dark
+  blue; they are white now, black or white by how bright the accent is.
 
 ## [0.46.0] — 2026-11-30
 
