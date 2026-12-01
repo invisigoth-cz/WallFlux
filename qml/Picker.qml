@@ -1220,21 +1220,11 @@ ApplicationWindow {
     /// model is rebuilt whenever a wallpaper answers with its size, and a
     /// rebuild destroys every delegate and builds new ones. The second
     /// press then lands on a different object, which sees a first click.
-    ///
-    /// **And it is counted by where the pointer is, not by which card is
-    /// under it** (1 December). A click acts at once -- it opens the panel,
-    /// or shuts it on the card it is about -- and the panel moving shrinks
-    /// every card, so the second press of a double click often lands on the
-    /// card beside the first, or between two (`gaps` below). A second click
-    /// in the same place within the double-click time is the second half of
-    /// a double click whatever is there now -- the same rule the desktop
-    /// itself uses. Until 0.48.0 the panel waited 400 ms before it moved,
-    /// so that nothing moved under the pointer, and that wait was the delay
-    /// the user saw after every click.
-    ///
-    /// A double click therefore leaves the panel as its first click put
-    /// it, and plays the wallpaper (the user's choice of 1 December, over
-    /// waiting and over the panel jumping back).
+    /// And it is counted by where the pointer is, not by which card is
+    /// under it: a second click in the same place within the double-click
+    /// time is the second half whatever is there now, as the desktop counts
+    /// it -- the cards may have moved, or the press landed in the margin
+    /// between two (`MouseArea` behind each card).
     property string lastChosen: ""
     property point lastClickAt
 
@@ -1242,6 +1232,30 @@ ApplicationWindow {
         id: secondClick
 
         interval: Application.styleHints.mouseDoubleClickInterval
+    }
+
+    /// **A double click comes first, and the panel does not move for it**
+    /// (the user's word of 1 December, after trying both the other ways:
+    /// the panel moving at the first click and the wallpaper starting with
+    /// it read as two things happening at once). So a click that would move
+    /// the panel -- out, or away on its own card -- waits a quarter of a
+    /// second for a second one, and a second one takes it back. A quarter
+    /// and not the desktop's double-click time (400 ms here), which the
+    /// user found slow: the second press of an ordinary double click comes
+    /// well inside it, and a slower one still plays the wallpaper, with the
+    /// panel already on its way. A click that moves nothing -- another card
+    /// with the panel out -- shows it in the panel at once.
+    property bool panelOut: false
+
+    Timer {
+        id: panelWait
+
+        interval: 250
+        onTriggered: {
+            details.open = picker.panelOut;
+            if (picker.panelOut)
+                picker.lookUpAuthor(picker.lastChosen);
+        }
     }
 
     /// Whether a click at `at` is the second of a double click begun by
@@ -1255,9 +1269,9 @@ ApplicationWindow {
                 && Math.abs(at.y - picker.lastClickAt.y) <= near);
     }
 
-    /// What a click on a card means: the first picks it out and opens the
-    /// panel on it -- or shuts the panel, on the card it is already about
-    /// -- and a second one in the same place puts it on the desktop.
+    /// What a click on a card means: the first picks it out and brings the
+    /// panel out on it -- or puts the panel away, on the card it is already
+    /// about -- and a second one in the same place puts it on the desktop.
     function chooseOrApply(id, at) {
         if (picker.secondOfTwo(id, at)) {
             picker.appliedTwice(picker.lastChosen);
@@ -1266,26 +1280,31 @@ ApplicationWindow {
 
         picker.lastChosen = id;
         picker.lastClickAt = at;
+        secondClick.restart();
         // The ring goes where the click landed either way: it says which
         // card the keyboard is on, which is still true with the panel
         // shut. What is in the panel is left alone while it slides away,
         // so it does not empty itself out on the way.
         picker.ringOn = id;
         if (details.open && !!picker.inspected && picker.inspected.id === id) {
-            details.open = false;
+            picker.panelOut = false;
+            panelWait.restart();
+        } else if (details.open) {
+            panelWait.stop();
+            picker.inspect(id);
         } else {
             picker.inspect(id);
-            details.open = true;
-            picker.lookUpAuthor(id);
+            picker.panelOut = true;
+            panelWait.restart();
         }
-        secondClick.restart();
     }
 
-    /// The wallpaper a double click asked for, held while the panel its
-    /// first click moved is still sliding. Putting a wallpaper on the
-    /// desktop builds a scene, a page or a player on this thread, and in
-    /// the middle of the slide that stopped the panel and the cards for a
-    /// frame or more: the jerk the user saw. A fifth of a second at most.
+    /// The wallpaper a double click asked for, held while the panel is
+    /// still sliding -- which only a slow double click, past `panelWait`,
+    /// can leave it doing. Putting a wallpaper on the desktop builds a
+    /// scene, a page or a player on this thread, 150 to 735 ms of it here,
+    /// and in the middle of the slide that stopped the panel and the cards:
+    /// a jerk.
     property string playWhenStill: ""
 
     Connections {
@@ -1308,6 +1327,9 @@ ApplicationWindow {
     function appliedTwice(id) {
         const meant = secondClick.running ? picker.lastChosen : id;
         secondClick.stop();
+        // The panel stays where it was: what the first click asked of it is
+        // taken back, if it has not happened yet.
+        panelWait.stop();
         if (details.slide !== (details.open ? 1 : 0))
             picker.playWhenStill = meant;
         else
@@ -2369,6 +2391,7 @@ ApplicationWindow {
                     else if (steam.item)
                         steam.item.shut();
                     secondClick.stop();
+                    panelWait.stop();
                     // The chooser hangs off the library's toolbar.
                     chooser.close();
                 }
@@ -3345,6 +3368,7 @@ ApplicationWindow {
                         onAuthorAsked: picker.everythingByTheAuthor()
                         onCloseAsked: {
                             secondClick.stop();
+                            panelWait.stop();
                             details.open = false;
                         }
 

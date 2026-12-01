@@ -8,15 +8,15 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- **The panel about a wallpaper also goes away the moment its card is
-  clicked**, in the library and the Steam tab, where it waited four tenths
-  of a second. A double click leaves the panel as its first click put it.
+- **A double click on a wallpaper plays it and leaves the panel where it
+  was**, in the library; in the Steam tab it does nothing. A single click
+  brings the panel out, or puts it away on its own card, after a quarter
+  of a second -- the time it takes to know no second click is coming --
+  where 0.48.0 moved it at once and a double click moved it too. A click
+  on another wallpaper with the panel out shows that one at once.
 
 ### Fixed
 
-- **A double click on a wallpaper no longer jerks the panel**: the
-  wallpaper starts once the panel has finished sliding, a fifth of a second
-  at most, instead of in the middle of it.
 - **A double click is not lost** when the cards moving under it put its
   second click between two of them.
 - **A wallpaper given back takes its unpacked music and videos with it.**

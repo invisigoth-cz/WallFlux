@@ -533,10 +533,10 @@ Steam has already filled, and nothing of Steam's has to be running for that.
   at the user's asking, with the heart in the top left (`closeAsked`). It slides rather than appearing, two tenths of a second of
   width, with its contents held at their full width and cut off by the
   edge so that nothing inside is squashed on the way. In both tabs a
-  click opens it, or puts it away on its own card, at once (1 December; it
-  used to wait out the 400 ms of the double click first, and that wait was
-  the delay the user saw), and a double click leaves it as its first click
-  put it. Inside: the picture, the
+  double click comes first and the panel does not move for it; a click
+  that would move it -- out, or away on its own card -- waits a quarter of
+  a second for a second one (see the double click traps), and a click on
+  another card with the panel out shows that one at once. Inside: the picture, the
   name, and
   under that a button saying who made it -- their avatar, their name and a
   magnifier -- which turns the workshop grid into everything else they
@@ -2510,33 +2510,42 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
   the desktop's double-click time.
 
   **And by where the pointer is, not by which card is under it** (1
-  December). A click acts at once -- the panel opens, or shuts on its own
-  card -- and every card changes size as it slides, so the second press
-  often lands on the card beside the first, or in the margin between two
-  (a `MouseArea` filling each cell behind its card catches it there). A
-  second click within the time and the desktop's double-click distance of
-  the first is the second half (`secondOfTwo`), and a `doubleClicked` from
-  any card while one is being counted means the card the first click
+  December): a second click within the time and the desktop's
+  double-click distance of the first is the second half (`secondOfTwo`),
+  wherever it lands -- on the card beside, or in the margin between two (a
+  `MouseArea` filling each cell behind its card) -- and a `doubleClicked`
+  from any card while one is being counted means the card the first click
   picked out (`appliedTwice`): Qt only calls two presses a double click
-  when they were in the same place. So a double click leaves the panel as
-  its first click put it and plays the wallpaper -- the user's choice of
-  1 December over waiting, and over the panel jumping back.
+  when they were in the same place.
 
-  **And the wallpaper starts once the panel is still** (`playWhenStill`).
-  Putting one on the desktop builds a scene, a page or a player on the
-  GUI thread: 150 ms for Augmentation, 735 for Dark Core in a virtual
-  KWin, and in the middle of the slide that stopped the panel and the
-  cards -- the jerk the user saw on a double click. Now it comes at most a
-  fifth of a second later and nothing is moving when it does.
+  **A double click comes first, and the panel does not move for it** (the
+  user's word of 1 December, after trying both other ways the same day).
+  A click that would move the panel waits 250 ms (`panelWait`) and a
+  second click takes it back; a click that moves nothing -- another card
+  with the panel out -- shows it at once. A quarter of a second and not
+  the desktop's 400 ms, which the user found slow; a slower double click
+  still plays the right wallpaper with the panel already on its way, and
+  then the wallpaper starts once the panel is still (`playWhenStill`):
+  putting one on the desktop builds a scene, a page or a player on the GUI
+  thread, 150 ms for Augmentation and 735 for Dark Core, and mid-slide that
+  was a jerk. What was tried first that day and given up: the panel moving
+  at the first click, at once both ways, with the wallpaper starting as it
+  moved -- smooth, and read by the user as two things at once.
+
+  **Wallpaper Engine does it differently** (its `BrowseWallpapersCtrl`): a
+  click puts the wallpaper on the desktop at once and its sidebar is
+  always out; a double click is OK-and-close the browser, or subscribe for
+  one not downloaded. WallFlux's one click only shows a wallpaper, on
+  purpose -- reading about one must not change the desktop.
 
   **Test a double click with real pauses**: `TestEvent.mousePress`,
   `mouseRelease`, then after a timer `mousePress`, `mouseDoubleClick`,
   `mouseRelease`. `mouseDoubleClickSequence`'s delay is put into the
   events' time stamps and not waited, so all four arrive before a frame
-  is drawn, and with the panel moving under them the second press went
-  nowhere at all -- nothing a person can do. Measured that way with gaps of
-  80 to 250 ms, panel open or shut, on the card it is about or another:
-  the right wallpaper every time.
+  is drawn -- nothing a person can do. Measured that way: a click opens
+  after 250 ms, another card shows at once, its own card shuts after 250,
+  and double clicks of 120 to 200 ms -- panel shut, on its own card,
+  another card -- play the right wallpaper with the panel unmoved.
 
   **And a double click never reaches that counting.** Qt delivers the
   second press as `doubleClicked`, not as a second `clicked`, so it goes
@@ -2555,10 +2564,9 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
   click is what it does -- the panel opens -- and the second is let go,
   told by the place as in the library. Until then a click out there waited
   the four tenths out and `doubleClicked` cancelled it, so that a double
-  click did nothing at all; the user chose the panel opening at once over
-  that. Shutting it on its own card is at once too, since the same day.
-  Checked with `TestEvent` in a virtual KWin against the running Steam: a
-  click, a click on the open one, and a double click while the cards move.
+  click did nothing at all. Since the evening of 1 December it waits as
+  the library does: a quarter of a second, and only for a click that would
+  move the panel.
 
 - **A ring round a card is a second frame, and it takes the name in with
   it.** The preview already has a band, so an arrow-key highlight drawn as

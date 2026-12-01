@@ -78,11 +78,12 @@ Item {
     /// (the library's rule, `secondOfTwo` in Picker.qml).
     property point lastClickAt
 
-    /// A click on a card opens the panel on it at once, or shuts it on the
-    /// card it is about (1 December, the user's word; it used to wait four
-    /// tenths of a second first). A double click there asks for nothing --
-    /// nothing in this tab is ours to play -- so its second click is let go
-    /// and the panel stays as the first one put it, as in the library.
+    /// A double click comes first and asks for nothing -- nothing in this
+    /// tab is ours to play -- so the panel does not move for it, as in the
+    /// library (the user's word of 1 December): a click that would bring
+    /// the panel out, or put it away on its own card, waits a quarter of a
+    /// second for a second one, which takes it back. A click on another
+    /// card with the panel out moves nothing and shows that one at once.
 
     /// Whether the click at `at` is the second of a double click.
     function secondOfTwo(at) {
@@ -99,6 +100,16 @@ Item {
         interval: Application.styleHints.mouseDoubleClickInterval
     }
 
+    /// What a click that moves the panel is waiting to do with it.
+    property var waiting: null
+
+    Timer {
+        id: panelWait
+
+        interval: 250
+        onTriggered: workshop.inspect(workshop.waiting)
+    }
+
     /// A click on a card.
     function choose(item, at) {
         if (workshop.secondOfTwo(at)) {
@@ -107,13 +118,21 @@ Item {
         }
         workshop.lastClickAt = at;
         clickGap.restart();
-        workshop.inspect(item);
+        const own = shown.open && item && workshop.inspected && workshop.inspected.id === item.id;
+        if (shown.open && !own) {
+            panelWait.stop();
+            workshop.inspect(item);
+            return;
+        }
+        workshop.waiting = item;
+        panelWait.restart();
     }
 
-    /// And a second click, which is the end of a double click and asks for
-    /// nothing.
+    /// And a second click, which is the end of a double click: what the
+    /// first asked of the panel is taken back, if it has not happened yet.
     function neverMind() {
         clickGap.stop();
+        panelWait.stop();
     }
 
     /// Shuts the panel and the filters, which is what leaving this tab
