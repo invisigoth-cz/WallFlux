@@ -44,10 +44,53 @@ QString Updater::command()
 
 bool Updater::install()
 {
+    return inTerminal(command());
+}
+
+namespace {
+
+/// A path for bash, inside single quotes.
+QString quoted(const QString &path)
+{
+    QString inside = path;
+    inside.replace(u'\'', QStringLiteral("'\\''"));
+    return u'\'' + inside + u'\'';
+}
+
+} // namespace
+
+QString Updater::uninstallCommand(bool everything)
+{
+    // The program goes first, and nothing else unless it did: a "no" to
+    // pacman's question, or a wrong password, leaves everything as it was.
+    QString line = QStringLiteral("sudo pacman -Rns wallflux && { ");
+    // Then the copy that is running, waited for: it writes its settings as
+    // it quits, and would put the folder back after it was deleted.
+    line += QStringLiteral("pkill -xu \"$(id -un)\" wallflux; "
+                           "for wait in $(seq 50); do pgrep -xu \"$(id -un)\" wallflux >/dev/null || break; "
+                           "sleep 0.1; done; ");
+    if (everything) {
+        const QString config = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation);
+        const QString cache = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation);
+        line += QStringLiteral("rm -rf ") + quoted(config + QStringLiteral("/WallFlux")) + u' '
+                + quoted(cache + QStringLiteral("/WallFlux")) + u' '
+                + quoted(config + QStringLiteral("/autostart/wallflux.desktop")) + QStringLiteral("; ");
+    }
+    line += QStringLiteral("echo; echo 'WallFlux is removed. The wallpapers stay in Steam.'; }");
+    return line;
+}
+
+bool Updater::uninstall(bool everything)
+{
+    return inTerminal(uninstallCommand(everything));
+}
+
+bool Updater::inTerminal(const QString &command)
+{
     // Konsole, being KDE's and so on every machine WallFlux runs on. Started
-    // detached: the script quits this WallFlux and starts the new one, and
-    // the terminal has to outlive the program that opened it.
-    const QString line = command()
+    // detached: the script quits this WallFlux, and the terminal has to
+    // outlive the program that opened it.
+    const QString line = command
         + QStringLiteral("; echo; read -rsn1 -p 'Press any key to close this window.'");
     const QStringList inKonsole{QStringLiteral("konsole"), QStringLiteral("-e"), QStringLiteral("bash"),
                                 QStringLiteral("-c"), line};
@@ -81,10 +124,17 @@ void Updater::set(State state, const QString &detail)
     emit changed();
 }
 
+void Updater::checkIfDue()
+{
+    if (!m_asked.isValid() || m_asked.hasExpired(15 * 60 * 1000))
+        check();
+}
+
 void Updater::check()
 {
     if (m_state == Checking)
         return;
+    m_asked.start();
     set(Checking);
     QNetworkReply *reply = m_network.get(asking(Latest));
     connect(reply, &QNetworkReply::finished, this, [this, reply] {

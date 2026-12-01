@@ -22,12 +22,12 @@
 <context>
     <name>DisplayMap</name>
     <message>
-        <location filename="../qml/DisplayMap.qml" line="158"/>
+        <location filename="../qml/DisplayMap.qml" line="159"/>
         <source>Unmute</source>
         <translation>Zapnout zvuk</translation>
     </message>
     <message>
-        <location filename="../qml/DisplayMap.qml" line="158"/>
+        <location filename="../qml/DisplayMap.qml" line="159"/>
         <source>Mute</source>
         <translation>Vypnout zvuk</translation>
     </message>
@@ -193,37 +193,37 @@
 <context>
     <name>FilterPanel</name>
     <message>
-        <location filename="../qml/FilterPanel.qml" line="133"/>
+        <location filename="../qml/FilterPanel.qml" line="136"/>
         <source>Unknown</source>
         <translation>Neznámé</translation>
     </message>
     <message>
-        <location filename="../qml/FilterPanel.qml" line="252"/>
+        <location filename="../qml/FilterPanel.qml" line="255"/>
         <source>FAVOURITES</source>
         <translation>OBLÍBENÉ</translation>
     </message>
     <message>
-        <location filename="../qml/FilterPanel.qml" line="256"/>
+        <location filename="../qml/FilterPanel.qml" line="259"/>
         <source>Only favourites</source>
         <translation>Jen oblíbené</translation>
     </message>
     <message>
-        <location filename="../qml/FilterPanel.qml" line="238"/>
+        <location filename="../qml/FilterPanel.qml" line="241"/>
         <source>GENRE</source>
         <translation>ŽÁNR</translation>
     </message>
     <message>
-        <location filename="../qml/FilterPanel.qml" line="245"/>
+        <location filename="../qml/FilterPanel.qml" line="248"/>
         <source>TAGS</source>
         <translation>ŠTÍTKY</translation>
     </message>
     <message>
-        <location filename="../qml/FilterPanel.qml" line="221"/>
+        <location filename="../qml/FilterPanel.qml" line="224"/>
         <source>AGE RATING</source>
         <translation>PŘÍSTUPNOST</translation>
     </message>
     <message>
-        <location filename="../qml/FilterPanel.qml" line="262"/>
+        <location filename="../qml/FilterPanel.qml" line="265"/>
         <source>COMPATIBILITY</source>
         <translation>KOMPATIBILITA</translation>
     </message>
@@ -232,7 +232,7 @@
         <translation type="vanished">Bez chyby</translation>
     </message>
     <message>
-        <location filename="../qml/FilterPanel.qml" line="268"/>
+        <location filename="../qml/FilterPanel.qml" line="274"/>
         <source>Minor issues</source>
         <translation>Drobné potíže</translation>
     </message>
@@ -241,52 +241,52 @@
         <translation type="vanished">Vážné potíže</translation>
     </message>
     <message>
-        <location filename="../qml/FilterPanel.qml" line="267"/>
+        <location filename="../qml/FilterPanel.qml" line="273"/>
         <source>Works</source>
         <translation>Funguje</translation>
     </message>
     <message>
-        <location filename="../qml/FilterPanel.qml" line="269"/>
+        <location filename="../qml/FilterPanel.qml" line="275"/>
         <source>Broken</source>
         <translation>Nefunkční</translation>
     </message>
     <message>
-        <location filename="../qml/FilterPanel.qml" line="270"/>
+        <location filename="../qml/FilterPanel.qml" line="276"/>
         <source>Not tried yet</source>
         <translation>Nevyzkoušeno</translation>
     </message>
     <message>
-        <location filename="../qml/FilterPanel.qml" line="231"/>
+        <location filename="../qml/FilterPanel.qml" line="234"/>
         <source>RESOLUTION</source>
         <translation>ROZLIŠENÍ</translation>
     </message>
     <message>
-        <location filename="../qml/FilterPanel.qml" line="211"/>
+        <location filename="../qml/FilterPanel.qml" line="214"/>
         <source>TYPE</source>
         <translation>DRUH</translation>
     </message>
     <message>
-        <location filename="../qml/FilterPanel.qml" line="212"/>
+        <location filename="../qml/FilterPanel.qml" line="215"/>
         <source>Scene</source>
         <translation>Scéna</translation>
     </message>
     <message>
-        <location filename="../qml/FilterPanel.qml" line="213"/>
+        <location filename="../qml/FilterPanel.qml" line="216"/>
         <source>Video</source>
         <translation>Video</translation>
     </message>
     <message>
-        <location filename="../qml/FilterPanel.qml" line="214"/>
+        <location filename="../qml/FilterPanel.qml" line="217"/>
         <source>Web</source>
         <translation>Web</translation>
     </message>
     <message>
-        <location filename="../qml/FilterPanel.qml" line="215"/>
+        <location filename="../qml/FilterPanel.qml" line="218"/>
         <source>Application</source>
         <translation>Aplikace</translation>
     </message>
     <message>
-        <location filename="../qml/FilterPanel.qml" line="284"/>
+        <location filename="../qml/FilterPanel.qml" line="290"/>
         <source>Clear selection</source>
         <translation>Zrušit výběr</translation>
     </message>
@@ -311,128 +311,128 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="474"/>
-        <location filename="../qml/Main.qml" line="476"/>
+        <location filename="../qml/Main.qml" line="481"/>
+        <location filename="../qml/Main.qml" line="483"/>
         <source>WallFlux</source>
         <translation>WallFlux</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="477"/>
+        <location filename="../qml/Main.qml" line="484"/>
         <source>WallFlux — %1 (paused)</source>
         <translation>WallFlux — %1 (pozastaveno)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="478"/>
+        <location filename="../qml/Main.qml" line="485"/>
         <source>WallFlux — %1</source>
         <translation>WallFlux — %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="582"/>
-        <location filename="../qml/Main.qml" line="604"/>
+        <location filename="../qml/Main.qml" line="589"/>
+        <location filename="../qml/Main.qml" line="611"/>
         <source>Choose wallpaper…</source>
         <translation>Vybrat tapetu…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="558"/>
-        <location filename="../qml/Main.qml" line="584"/>
+        <location filename="../qml/Main.qml" line="565"/>
+        <location filename="../qml/Main.qml" line="591"/>
         <source>Resume</source>
         <translation>Pokračovat</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="142"/>
+        <location filename="../qml/Main.qml" line="149"/>
         <source>Monitor %1 · %2</source>
         <translation>Monitor %1 · %2</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="529"/>
+        <location filename="../qml/Main.qml" line="536"/>
         <source>nothing</source>
         <translation>nic</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="529"/>
-        <location filename="../qml/Main.qml" line="532"/>
+        <location filename="../qml/Main.qml" line="536"/>
+        <location filename="../qml/Main.qml" line="539"/>
         <source>%1 — %2</source>
         <translation>%1 — %2</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="531"/>
+        <location filename="../qml/Main.qml" line="538"/>
         <source>%1 — %2 (paused)</source>
         <translation>%1 — %2 (pozastaveno)</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="558"/>
-        <location filename="../qml/Main.qml" line="584"/>
+        <location filename="../qml/Main.qml" line="565"/>
+        <location filename="../qml/Main.qml" line="591"/>
         <source>Pause</source>
         <translation>Pozastavit</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="561"/>
-        <location filename="../qml/Main.qml" line="587"/>
+        <location filename="../qml/Main.qml" line="568"/>
+        <location filename="../qml/Main.qml" line="594"/>
         <source>Previous wallpaper</source>
         <translation>Předchozí tapeta</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="562"/>
-        <location filename="../qml/Main.qml" line="588"/>
+        <location filename="../qml/Main.qml" line="569"/>
+        <location filename="../qml/Main.qml" line="595"/>
         <source>Next wallpaper</source>
         <translation>Další tapeta</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="563"/>
-        <location filename="../qml/Main.qml" line="589"/>
+        <location filename="../qml/Main.qml" line="570"/>
+        <location filename="../qml/Main.qml" line="596"/>
         <source>Unmute</source>
         <translation>Zapnout zvuk</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="563"/>
-        <location filename="../qml/Main.qml" line="589"/>
+        <location filename="../qml/Main.qml" line="570"/>
+        <location filename="../qml/Main.qml" line="596"/>
         <source>Mute</source>
         <translation>Vypnout zvuk</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="565"/>
-        <location filename="../qml/Main.qml" line="591"/>
+        <location filename="../qml/Main.qml" line="572"/>
+        <location filename="../qml/Main.qml" line="598"/>
         <source>Recent wallpapers</source>
         <translation>Nedávné tapety</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="568"/>
+        <location filename="../qml/Main.qml" line="575"/>
         <source>Playlists</source>
         <translation>Playlisty</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="573"/>
+        <location filename="../qml/Main.qml" line="580"/>
         <source>Remove wallpaper</source>
         <translation>Odebrat tapetu</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="595"/>
-        <location filename="../qml/Main.qml" line="616"/>
+        <location filename="../qml/Main.qml" line="602"/>
+        <location filename="../qml/Main.qml" line="623"/>
         <source>Quit</source>
         <translation>Ukončit</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="608"/>
+        <location filename="../qml/Main.qml" line="615"/>
         <source>Resume all</source>
         <translation>Pokračovat vše</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="608"/>
+        <location filename="../qml/Main.qml" line="615"/>
         <source>Pause all</source>
         <translation>Pozastavit vše</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="610"/>
+        <location filename="../qml/Main.qml" line="617"/>
         <source>Unmute all</source>
         <translation>Zapnout zvuk všude</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="610"/>
+        <location filename="../qml/Main.qml" line="617"/>
         <source>Mute all</source>
         <translation>Vypnout zvuk všude</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="612"/>
+        <location filename="../qml/Main.qml" line="619"/>
         <source>Profiles</source>
         <translation>Profily</translation>
     </message>
@@ -440,58 +440,58 @@
 <context>
     <name>Picker</name>
     <message>
-        <location filename="../qml/Picker.qml" line="960"/>
+        <location filename="../qml/Picker.qml" line="972"/>
         <source>Web page</source>
         <translation>Webová stránka</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="961"/>
+        <location filename="../qml/Picker.qml" line="973"/>
         <source>Video</source>
         <translation>Video</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="962"/>
+        <location filename="../qml/Picker.qml" line="974"/>
         <source>Scene</source>
         <translation>Scéna</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="963"/>
+        <location filename="../qml/Picker.qml" line="975"/>
         <source>Application</source>
         <translation>Aplikace</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="965"/>
+        <location filename="../qml/Picker.qml" line="977"/>
         <source>Unknown</source>
         <translation>Neznámé</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="974"/>
+        <location filename="../qml/Picker.qml" line="986"/>
         <source>Type</source>
         <translation>Druh</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="977"/>
+        <location filename="../qml/Picker.qml" line="989"/>
         <source>Resolution</source>
         <translation>Rozlišení</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="979"/>
+        <location filename="../qml/Picker.qml" line="991"/>
         <source>Size on disk</source>
         <translation>Velikost na disku</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="982"/>
+        <location filename="../qml/Picker.qml" line="994"/>
         <source>Age rating</source>
         <translation>Přístupnost</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="997"/>
-        <location filename="../qml/Picker.qml" line="1000"/>
+        <location filename="../qml/Picker.qml" line="1009"/>
+        <location filename="../qml/Picker.qml" line="1012"/>
         <source>Yes</source>
         <translation>Ano</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="997"/>
+        <location filename="../qml/Picker.qml" line="1009"/>
         <source>Not stated</source>
         <translation>Neuvedeno</translation>
     </message>
@@ -500,53 +500,53 @@
         <translation type="vanished">Štítky</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1008"/>
+        <location filename="../qml/Picker.qml" line="1020"/>
         <source>Workshop id</source>
         <translation>Číslo ve workshopu</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1314"/>
-        <location filename="../qml/Picker.qml" line="2185"/>
+        <location filename="../qml/Picker.qml" line="1392"/>
+        <location filename="../qml/Picker.qml" line="2235"/>
         <source>Name</source>
         <translation>Název</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1314"/>
+        <location filename="../qml/Picker.qml" line="1392"/>
         <source>Date added</source>
         <translation>Datum přidání</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1315"/>
+        <location filename="../qml/Picker.qml" line="1393"/>
         <source>Size</source>
         <translation>Velikost</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1315"/>
+        <location filename="../qml/Picker.qml" line="1393"/>
         <source>Recent</source>
         <translation>Naposledy spuštěné</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1323"/>
+        <location filename="../qml/Picker.qml" line="1401"/>
         <source>Installed</source>
         <translation>Nainstalované</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1324"/>
+        <location filename="../qml/Picker.qml" line="1402"/>
         <source>Wallpapers downloaded to your system</source>
         <translation>Tapety stažené do počítače</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1325"/>
+        <location filename="../qml/Picker.qml" line="1403"/>
         <source>Steam</source>
         <translation>Steam</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1326"/>
+        <location filename="../qml/Picker.qml" line="1404"/>
         <source>Browse wallpapers from Steam Workshop</source>
         <translation>Procházet tapety ze Steam Workshopu</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1565"/>
+        <location filename="../qml/Picker.qml" line="1640"/>
         <source>Playlist settings</source>
         <translation>Nastavení playlistu</translation>
     </message>
@@ -575,7 +575,7 @@
         <translation type="vanished">Nikdy</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1576"/>
+        <location filename="../qml/Picker.qml" line="1651"/>
         <source>Change every</source>
         <translation>Měnit po</translation>
     </message>
@@ -588,7 +588,7 @@
         <translation type="vanished">minutách</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1612"/>
+        <location filename="../qml/Picker.qml" line="1687"/>
         <source>Order</source>
         <translation>Pořadí</translation>
     </message>
@@ -605,14 +605,14 @@
         <translation type="vanished">Nejméně minuta, i kdyby tu bylo nastaveno míň.</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1750"/>
-        <location filename="../qml/Picker.qml" line="2002"/>
-        <location filename="../qml/Picker.qml" line="2218"/>
+        <location filename="../qml/Picker.qml" line="1800"/>
+        <location filename="../qml/Picker.qml" line="2052"/>
+        <location filename="../qml/Picker.qml" line="2268"/>
         <source>Confirm</source>
         <translation>Potvrdit</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Picker.qml" line="2112"/>
+        <location filename="../qml/Picker.qml" line="2162"/>
         <source>%n of them come from the Steam Workshop and cannot be removed while Steam is not running. Start Steam and try again.</source>
         <translation>
             <numerusform>%n z vybraných tapet je ze Steam Workshopu a bez spuštěného Steamu ji odebrat nejde. Spusťte Steam a zkuste to znovu.</numerusform>
@@ -621,32 +621,32 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2525"/>
+        <location filename="../qml/Picker.qml" line="2576"/>
         <source>Playlists</source>
         <translation>Playlisty</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1327"/>
+        <location filename="../qml/Picker.qml" line="1405"/>
         <source>Displays</source>
         <translation>Monitory</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1328"/>
+        <location filename="../qml/Picker.qml" line="1406"/>
         <source>Which wallpaper goes on which screen</source>
         <translation>Která tapeta patří na který monitor</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1329"/>
+        <location filename="../qml/Picker.qml" line="1407"/>
         <source>Settings</source>
         <translation>Nastavení</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1330"/>
+        <location filename="../qml/Picker.qml" line="1408"/>
         <source>How WallFlux behaves</source>
         <translation>Jak se WallFlux chová</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1460"/>
+        <location filename="../qml/Picker.qml" line="1538"/>
         <source>WallFlux — choose a wallpaper</source>
         <translation>WallFlux — výběr tapety</translation>
     </message>
@@ -655,32 +655,32 @@
         <translation type="vanished">Nejméně pět vteřin, i když je nastaveno méně. Zatím něco dělá jen časovač a pořadí.</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1819"/>
+        <location filename="../qml/Picker.qml" line="1869"/>
         <source>Open a playlist</source>
         <translation>Otevřít playlist</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1841"/>
+        <location filename="../qml/Picker.qml" line="1891"/>
         <source>You have not made a playlist yet.</source>
         <translation>Zatím jsi nevytvořil žádný playlist.</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1967"/>
+        <location filename="../qml/Picker.qml" line="2017"/>
         <source>Delete</source>
         <translation>Smazat</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1967"/>
+        <location filename="../qml/Picker.qml" line="2017"/>
         <source>Really delete?</source>
         <translation>Opravdu smazat?</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1992"/>
+        <location filename="../qml/Picker.qml" line="2042"/>
         <source>Rename</source>
         <translation>Přejmenovat</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/Picker.qml" line="2081"/>
+        <location filename="../qml/Picker.qml" line="2131"/>
         <source>Remove %n wallpapers?</source>
         <translation>
             <numerusform>Odebrat %n tapetu?</numerusform>
@@ -689,32 +689,32 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2082"/>
+        <location filename="../qml/Picker.qml" line="2132"/>
         <source>Remove the wallpaper?</source>
         <translation>Odebrat tapetu?</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2093"/>
+        <location filename="../qml/Picker.qml" line="2143"/>
         <source>“%1” will be hidden, as Wallpaper Engine hides its own.</source>
         <translation>„%1“ se skryje, stejně jako ji skrývá Wallpaper Engine.</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2094"/>
+        <location filename="../qml/Picker.qml" line="2144"/>
         <source>“%1” will be unsubscribed in Steam and deleted from the disk.</source>
         <translation>Odběr „%1“ ve Steamu se zruší a tapeta se smaže z disku.</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2096"/>
+        <location filename="../qml/Picker.qml" line="2146"/>
         <source>Each will be hidden, as Wallpaper Engine hides its own.</source>
         <translation>Každá se skryje, tak jako Wallpaper Engine skrývá své vlastní.</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2098"/>
+        <location filename="../qml/Picker.qml" line="2148"/>
         <source>Each will be unsubscribed in Steam and deleted from the disk.</source>
         <translation>Odběr každé se ve Steamu zruší a tapeta se smaže z disku.</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2099"/>
+        <location filename="../qml/Picker.qml" line="2149"/>
         <source>Each will be unsubscribed in Steam and deleted from the disk; Wallpaper Engine&apos;s own are hidden.</source>
         <translation>Každá se ve Steamu odhlásí a smaže z disku; vlastní tapety Wallpaper Engine se skryjí.</translation>
     </message>
@@ -727,243 +727,243 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2206"/>
+        <location filename="../qml/Picker.qml" line="2256"/>
         <source>If a playlist of this name exists already, it will be replaced.</source>
         <translation>Pokud již existuje playlist se stejným názvem, bude přepsán.</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2483"/>
+        <location filename="../qml/Picker.qml" line="2534"/>
         <source>Choose monitor</source>
         <translation>Vybrat monitor</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2498"/>
+        <location filename="../qml/Picker.qml" line="2549"/>
         <source>Show when the window opens</source>
         <translation>Ukázat při otevření okna</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2756"/>
+        <location filename="../qml/Picker.qml" line="2807"/>
         <source>Update all (%1)</source>
         <translation>Aktualizovat vše (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2808"/>
+        <location filename="../qml/Picker.qml" line="2860"/>
         <source>Chosen: %1</source>
         <translation>Vybráno: %1</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2815"/>
+        <location filename="../qml/Picker.qml" line="2867"/>
         <source>Remove chosen</source>
         <translation>Odebrat vybrané</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2823"/>
+        <location filename="../qml/Picker.qml" line="2875"/>
         <source>Clear choice</source>
         <translation>Zrušit výběr</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="3330"/>
+        <location filename="../qml/Picker.qml" line="3398"/>
         <source>Quality</source>
         <translation>Kvalita</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="3379"/>
+        <location filename="../qml/Picker.qml" line="3447"/>
         <source>Update</source>
         <translation>Aktualizovat</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="3380"/>
+        <location filename="../qml/Picker.qml" line="3448"/>
         <source>Steam would not update it</source>
         <translation>Steam ji nechtěl aktualizovat</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="3381"/>
+        <location filename="../qml/Picker.qml" line="3449"/>
         <source>Updating… %1 %</source>
         <translation>Aktualizuje se… %1 %</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="3458"/>
+        <location filename="../qml/Picker.qml" line="3526"/>
         <source>Steam unsubscribes it and takes the folder away. Subscribing to it again is all it takes to have it back.</source>
         <translation>Steam ji odhlásí z odběru a složku odstraní. Stačí ji začít znovu odebírat a bude zpátky.</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2766"/>
+        <location filename="../qml/Picker.qml" line="2817"/>
         <source>Refresh</source>
         <translation>Obnovit</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="656"/>
-        <location filename="../qml/Picker.qml" line="2191"/>
+        <location filename="../qml/Picker.qml" line="668"/>
+        <location filename="../qml/Picker.qml" line="2241"/>
         <source>Playlist %1</source>
         <translation>Playlist %1</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1590"/>
+        <location filename="../qml/Picker.qml" line="1665"/>
         <source>Hours</source>
         <translation>Hodiny</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1600"/>
+        <location filename="../qml/Picker.qml" line="1675"/>
         <source>Minutes</source>
         <translation>Minuty</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1607"/>
+        <location filename="../qml/Picker.qml" line="1682"/>
         <source>Seconds</source>
         <translation>Vteřiny</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="906"/>
+        <location filename="../qml/Picker.qml" line="918"/>
         <source>Random</source>
         <translation>Náhodné</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="907"/>
+        <location filename="../qml/Picker.qml" line="919"/>
         <source>Ordered</source>
         <translation>Řazené</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1643"/>
+        <location filename="../qml/Picker.qml" line="1708"/>
         <source>Wallpaper transition</source>
         <translation>Zobrazit přechod pozadí</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="914"/>
+        <location filename="../qml/Picker.qml" line="926"/>
         <source>None (reduce flicker)</source>
         <translation>Žádný (omezí blikání)</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="314"/>
+        <location filename="../qml/Picker.qml" line="326"/>
         <source>Works</source>
         <translation>Funguje</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="315"/>
+        <location filename="../qml/Picker.qml" line="327"/>
         <source>Minor issues</source>
         <translation>Drobné potíže</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="316"/>
+        <location filename="../qml/Picker.qml" line="328"/>
         <source>Broken</source>
         <translation>Nefunkční</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="318"/>
+        <location filename="../qml/Picker.qml" line="330"/>
         <source>Not tried yet</source>
         <translation>Nevyzkoušeno</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="426"/>
+        <location filename="../qml/Picker.qml" line="438"/>
         <source>Low</source>
         <translation>Nízká</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="427"/>
+        <location filename="../qml/Picker.qml" line="439"/>
         <source>Medium</source>
         <translation>Střední</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="428"/>
+        <location filename="../qml/Picker.qml" line="440"/>
         <source>High</source>
         <translation>Vysoká</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="429"/>
+        <location filename="../qml/Picker.qml" line="441"/>
         <source>Ultra</source>
         <translation>Ultra</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="430"/>
+        <location filename="../qml/Picker.qml" line="442"/>
         <source>As in Settings</source>
         <translation>Podle nastavení</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="915"/>
+        <location filename="../qml/Picker.qml" line="927"/>
         <source>None</source>
         <translation>Žádná</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="916"/>
+        <location filename="../qml/Picker.qml" line="928"/>
         <source>Fade</source>
         <translation>Prolnutí</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="917"/>
+        <location filename="../qml/Picker.qml" line="929"/>
         <source>Fade to black</source>
         <translation>Prolnutí do černé</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="932"/>
+        <location filename="../qml/Picker.qml" line="944"/>
         <source>%1 h</source>
         <translation>%1 h</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="934"/>
+        <location filename="../qml/Picker.qml" line="946"/>
         <source>%1 min</source>
         <translation>%1 min</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="936"/>
+        <location filename="../qml/Picker.qml" line="948"/>
         <source>%1 s</source>
         <translation>%1 s</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="937"/>
+        <location filename="../qml/Picker.qml" line="949"/>
         <source>without transition</source>
         <translation>bez přechodu</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="939"/>
+        <location filename="../qml/Picker.qml" line="951"/>
         <source>without flicker</source>
         <translation>bez probliknutí</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="940"/>
+        <location filename="../qml/Picker.qml" line="952"/>
         <source>fading</source>
         <translation>prolínáním</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="941"/>
+        <location filename="../qml/Picker.qml" line="953"/>
         <source>through black</source>
         <translation>přes černou</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="942"/>
+        <location filename="../qml/Picker.qml" line="954"/>
         <source>random transition</source>
         <translation>náhodný přechod</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="944"/>
+        <location filename="../qml/Picker.qml" line="956"/>
         <source>Every %1</source>
         <translation>Každých %1</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="945"/>
+        <location filename="../qml/Picker.qml" line="957"/>
         <source>in random order</source>
         <translation>náhodně</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="945"/>
+        <location filename="../qml/Picker.qml" line="957"/>
         <source>in order</source>
         <translation>popořadě</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="995"/>
+        <location filename="../qml/Picker.qml" line="1007"/>
         <source>Follows the music</source>
         <translation>Reaguje na hudbu</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="999"/>
+        <location filename="../qml/Picker.qml" line="1011"/>
         <source>Sound of its own</source>
         <translation>Vlastní zvuk</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1000"/>
+        <location filename="../qml/Picker.qml" line="1012"/>
         <source>No</source>
         <translation>Ne</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1002"/>
+        <location filename="../qml/Picker.qml" line="1014"/>
         <source>Compatibility</source>
         <translation>Kompatibilita</translation>
     </message>
@@ -972,12 +972,12 @@
         <translation type="vanished">Nový playlist</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="3586"/>
+        <location filename="../qml/Picker.qml" line="3654"/>
         <source>CPU</source>
         <translation>CPU</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="3589"/>
+        <location filename="../qml/Picker.qml" line="3657"/>
         <source>GPU</source>
         <translation>GPU</translation>
     </message>
@@ -990,27 +990,27 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1678"/>
+        <location filename="../qml/Picker.qml" line="1732"/>
         <source>Transition time</source>
         <translation>Doba přechodu</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1708"/>
+        <location filename="../qml/Picker.qml" line="1760"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1720"/>
+        <location filename="../qml/Picker.qml" line="1770"/>
         <source>Change wallpaper when the video ends</source>
         <translation>Změnit pozadí po skončení videa</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1724"/>
+        <location filename="../qml/Picker.qml" line="1774"/>
         <source>Allow changing while paused</source>
         <translation>Povolit změnu pozadí při pozastavení</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1728"/>
+        <location filename="../qml/Picker.qml" line="1778"/>
         <source>Always start with the first wallpaper</source>
         <translation>Vždy začít s prvním pozadím</translation>
     </message>
@@ -1031,7 +1031,7 @@
         <translation type="vanished">Zatím není nic uloženo. Zaškrtněte pozadí a stiskněte Uložit.</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1942"/>
+        <location filename="../qml/Picker.qml" line="1992"/>
         <source>Wallpapers: %1</source>
         <translation>Tapety: %1</translation>
     </message>
@@ -1044,7 +1044,7 @@
         <translation type="vanished">Zavřít</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2174"/>
+        <location filename="../qml/Picker.qml" line="2224"/>
         <source>Save the playlist</source>
         <translation>Uložit playlist</translation>
     </message>
@@ -1057,11 +1057,11 @@
         <translation type="vanished">Pozadí: %1, uloží se i to, jak playlist běží.</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="1743"/>
-        <location filename="../qml/Picker.qml" line="2012"/>
-        <location filename="../qml/Picker.qml" line="2131"/>
-        <location filename="../qml/Picker.qml" line="2224"/>
-        <location filename="../qml/Picker.qml" line="3438"/>
+        <location filename="../qml/Picker.qml" line="1793"/>
+        <location filename="../qml/Picker.qml" line="2062"/>
+        <location filename="../qml/Picker.qml" line="2181"/>
+        <location filename="../qml/Picker.qml" line="2274"/>
+        <location filename="../qml/Picker.qml" line="3506"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>
@@ -1094,7 +1094,7 @@
         <translation type="vanished">Tmavý motiv</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2445"/>
+        <location filename="../qml/Picker.qml" line="2496"/>
         <source>Search wallpapers…</source>
         <translation>Hledat tapety…</translation>
     </message>
@@ -1103,57 +1103,57 @@
         <translation type="vanished">Vymazat hledání</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2507"/>
+        <location filename="../qml/Picker.qml" line="2558"/>
         <source>Filters (%1)</source>
         <translation>Filtry (%1)</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2508"/>
+        <location filename="../qml/Picker.qml" line="2559"/>
         <source>Filters</source>
         <translation>Filtry</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2645"/>
+        <location filename="../qml/Picker.qml" line="2696"/>
         <source>SORT BY</source>
         <translation>ŘADIT PODLE</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2738"/>
+        <location filename="../qml/Picker.qml" line="2789"/>
         <source>Ascending</source>
         <translation>Vzestupně</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="3285"/>
+        <location filename="../qml/Picker.qml" line="3352"/>
         <source>Nothing installed.
 Wallpaper Engine&apos;s workshop folder is empty or missing.</source>
         <translation>Nic není nainstalováno.
 Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="3286"/>
+        <location filename="../qml/Picker.qml" line="3353"/>
         <source>Nothing here by that name.</source>
         <translation>Nic takového tu není.</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2123"/>
-        <location filename="../qml/Picker.qml" line="3412"/>
+        <location filename="../qml/Picker.qml" line="2173"/>
+        <location filename="../qml/Picker.qml" line="3480"/>
         <source>Remove</source>
         <translation>Odebrat</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="3454"/>
+        <location filename="../qml/Picker.qml" line="3522"/>
         <source>It comes with Wallpaper Engine, which keeps its files and hides it, as Wallpaper Engine does itself. Hidden here, it is hidden in Wallpaper Engine too.</source>
         <translation>Je součástí Wallpaper Engine: jeho soubory zůstanou a tapeta se skryje, stejně jako to dělá Wallpaper Engine sám. Skrytá tady je skrytá i ve Wallpaper Engine.</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2123"/>
-        <location filename="../qml/Picker.qml" line="3412"/>
+        <location filename="../qml/Picker.qml" line="2173"/>
+        <location filename="../qml/Picker.qml" line="3480"/>
         <source>Really remove?</source>
         <translation>Opravdu odebrat?</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="2111"/>
-        <location filename="../qml/Picker.qml" line="3460"/>
+        <location filename="../qml/Picker.qml" line="2161"/>
+        <location filename="../qml/Picker.qml" line="3528"/>
         <source>Steam has to be running to give a wallpaper back.</source>
         <translation>Aby šlo tapetu vrátit, musí běžet Steam.</translation>
     </message>
@@ -1162,12 +1162,12 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <translation type="vanished">Připravuje se</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="3550"/>
+        <location filename="../qml/Picker.qml" line="3618"/>
         <source>%1  |  %2</source>
         <translation>%1  |  %2</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="3554"/>
+        <location filename="../qml/Picker.qml" line="3622"/>
         <source>No active wallpaper</source>
         <translation>Žádná tapeta neběží</translation>
     </message>
@@ -1176,27 +1176,27 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <translation type="vanished">CPU %1 %  ·  GPU %2  ·  RAM %3 MB</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="3590"/>
+        <location filename="../qml/Picker.qml" line="3658"/>
         <source>n/a</source>
         <translation>neuvádí</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="3592"/>
+        <location filename="../qml/Picker.qml" line="3660"/>
         <source>RAM</source>
         <translation>RAM</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="3595"/>
+        <location filename="../qml/Picker.qml" line="3663"/>
         <source>%1 MB / %2 GB free</source>
         <translation>%1 MB / volné %2 GB</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="3616"/>
+        <location filename="../qml/Picker.qml" line="3684"/>
         <source>WallFlux %1 is out; this is %2. Click to update.</source>
         <translation>Vyšel WallFlux %1, tohle je %2. Klikni pro aktualizaci.</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="3618"/>
+        <location filename="../qml/Picker.qml" line="3686"/>
         <source>WallFlux %1</source>
         <translation>WallFlux %1</translation>
     </message>
@@ -1205,17 +1205,17 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <translation type="vanished">Vyšel WallFlux %1</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="3628"/>
+        <location filename="../qml/Picker.qml" line="3696"/>
         <source>Turn off</source>
         <translation>Vypnout</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="3646"/>
+        <location filename="../qml/Picker.qml" line="3714"/>
         <source>Turn the sound on</source>
         <translation>Zapnout zvuk</translation>
     </message>
     <message>
-        <location filename="../qml/Picker.qml" line="3647"/>
+        <location filename="../qml/Picker.qml" line="3715"/>
         <source>Turn the sound off</source>
         <translation>Vypnout zvuk</translation>
     </message>
@@ -1420,17 +1420,17 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <translation type="vanished">Světlé písmo na tmavých barvách. Vypnuto je okno světlé.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1082"/>
+        <location filename="../qml/SettingsView.qml" line="1074"/>
         <source>Tint by the wallpaper</source>
         <translation>Tónovat podle tapety</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1083"/>
+        <location filename="../qml/SettingsView.qml" line="1075"/>
         <source>The window takes on the colours of the wallpaper whose details are open.</source>
         <translation>Okno přebírá barvy tapety, jejíž podrobnosti jsou otevřené.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="810"/>
+        <location filename="../qml/SettingsView.qml" line="802"/>
         <source>Frame rate</source>
         <translation>Snímková frekvence</translation>
     </message>
@@ -1459,77 +1459,92 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <translation>Kontrastní tmavý</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="388"/>
+        <location filename="../qml/SettingsView.qml" line="366"/>
         <source>Search settings</source>
         <translation>Hledat v nastavení</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="460"/>
+        <location filename="../qml/SettingsView.qml" line="438"/>
         <source>Results</source>
         <translation>Výsledky</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="468"/>
+        <location filename="../qml/SettingsView.qml" line="446"/>
         <source>Nothing matches “%1”.</source>
         <translation>Pro „%1“ nic nenalezeno.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="497"/>
+        <location filename="../qml/SettingsView.qml" line="475"/>
         <source>The desktop keeps its own wallpaper until one is chosen.</source>
         <translation>Plocha si nechá svou tapetu, dokud nějakou nevyberete.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="507"/>
+        <location filename="../qml/SettingsView.qml" line="485"/>
         <source>Icon in the system tray</source>
         <translation>Ikona v systémové liště</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="508"/>
+        <location filename="../qml/SettingsView.qml" line="486"/>
         <source>Without it, start WallFlux again from the menu to open this window.</source>
         <translation>Bez ní otevřete toto okno opětovným spuštěním WallFluxu z nabídky.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="518"/>
+        <location filename="../qml/SettingsView.qml" line="496"/>
         <source>Start minimised</source>
         <translation>Spouštět minimalizovaně</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="519"/>
+        <location filename="../qml/SettingsView.qml" line="497"/>
         <source>Start without opening this window.</source>
         <translation>Spustit bez otevření tohoto okna.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="529"/>
+        <location filename="../qml/SettingsView.qml" line="507"/>
         <source>Minimise on close</source>
         <translation>Při zavření minimalizovat</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="530"/>
+        <location filename="../qml/SettingsView.qml" line="508"/>
         <source>Closing the window keeps WallFlux and the wallpaper running. Off, closing it quits, and the wallpaper goes with it.</source>
         <translation>Zavřením okna WallFlux i tapeta běží dál. Vypnuto zavření program ukončí a tapeta zmizí s ním.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="541"/>
+        <location filename="../qml/SettingsView.qml" line="519"/>
         <source>Updates</source>
         <translation>Aktualizace</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="545"/>
+        <location filename="../qml/SettingsView.qml" line="523"/>
         <source>Asking GitHub for the newest release…</source>
         <translation>Ptám se GitHubu na nejnovější verzi…</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="547"/>
+        <location filename="../qml/SettingsView.qml" line="525"/>
         <source>WallFlux %1 is the newest release.</source>
         <translation>WallFlux %1 je nejnovější verze.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="554"/>
+        <location filename="../qml/SettingsView.qml" line="532"/>
         <source>WallFlux %1 is out; this is %2. Update opens a terminal, asks whether to go ahead, asks for your password, builds the new version and starts it again. Or paste the line into a terminal yourself.</source>
         <translation>Vyšel WallFlux %1, tohle je %2. Aktualizovat otevře terminál, zeptá se, zda pokračovat, řekne si o heslo, sestaví novou verzi a znovu ji spustí. Nebo vlož řádek do terminálu sám.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1108"/>
+        <location filename="../qml/SettingsView.qml" line="645"/>
+        <source>Uninstall WallFlux</source>
+        <translation>Odinstalovat WallFlux</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsView.qml" line="646"/>
+        <source>Takes WallFlux off this computer in a terminal, the way Update puts it on. The wallpapers stay in Steam.</source>
+        <translation>Odebere WallFlux z tohoto počítače v terminálu, stejně jako ho Aktualizovat instaluje. Tapety zůstanou ve Steamu.</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsView.qml" line="650"/>
+        <source>Uninstall…</source>
+        <translation>Odinstalovat…</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsView.qml" line="1100"/>
         <source>• One click on a wallpaper opens its panel on the right: the picture, what is known about it, its own settings and its quality. A second click on it, or the cross on the picture, closes the panel.
 • Two clicks put it on the desktop.
 • Search, Filters and the order button narrow and sort the grid; Refresh reads Steam&apos;s folders again.
@@ -1544,7 +1559,7 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
 • Víc najednou: Ctrl a klik přidá další tapetu, Shift a klik vybere všechny mezi, tažením přes mřížku vybereš každou kartu, které se obdélník dotkne. Odebrat vybrané nad mřížkou je po jednom potvrzení odebere všechny; obyčejný klik výběr zruší.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1156"/>
+        <location filename="../qml/SettingsView.qml" line="1148"/>
         <source>• A click opens this window.
 • A right click pauses and resumes the wallpaper, goes to the next or previous wallpaper -- of the playlist, if one is running, and otherwise in the library&apos;s order -- mutes, offers the last five wallpapers and quits.
 • With a wallpaper on each of several monitors, each monitor has a menu of its own with all of that, its playlists and Remove; Pause all and Mute all stay at the top, apart from each monitor&apos;s own, and so do the saved profiles.
@@ -1557,7 +1572,7 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
 • Nakouknout na pracovní plochu v panelu toto okno schová spolu s ostatními a pak ho zase vrátí.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1173"/>
+        <location filename="../qml/SettingsView.qml" line="1165"/>
         <source>• Arrows walk the library&apos;s grid; Enter puts the wallpaper on the desktop; Space ticks it for a playlist; Delete removes it, after asking.
 • Ctrl and Space chooses it among several, Shift and an arrow chooses everything along the way; Delete then removes all of them, after one question.
 • Escape lets go of the chosen ones, or closes whatever popup is open.</source>
@@ -1566,7 +1581,7 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
 • Escape zruší výběr, nebo zavře otevřené vyskakovací okno.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1185"/>
+        <location filename="../qml/SettingsView.qml" line="1177"/>
         <source>• Each monitor has a wallpaper of its own, with its own playlist, sound and settings. Choose monitor, beside Filters in the library, says which one a double click goes to; it opens with the window while there are several, unless told not to.
 • The Displays tab shows your monitors as they are arranged. A click chooses one, the speaker mutes it, and a right click changes or removes its wallpaper, copies it to another monitor or swaps the two.
 • Layout there switches to Clone one wallpaper: one wallpaper on every monitor. Remove leaves one monitor out of it; a right click makes a monitor the one it is worked out on, or turns a copy over.
@@ -1577,6 +1592,52 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
 • Rozložení tam přepne na Klonovat jednu tapetu: jedna tapeta na všech monitorech. Odebrat z ní jeden monitor vyřadí; pravým klikem určíš monitor, ze kterého se klonuje, nebo kopii převrátíš.
 • Uložit profil schová pod jménem, co ukazují zaškrtnuté monitory, aby šlo znovu načíst tam nebo z lišty; načtení změní jen tyto monitory.
 • Okno přes jeden monitor nebo jiný program s klávesnicí na něm zastaví jen ten monitor, nebo všechny, podle Výkonu.</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsView.qml" line="1230"/>
+        <source>• The i in the footer says which version this is. It turns yellow when a newer one is out, and a click on it opens General.
+• Update there opens a terminal: it asks whether to go ahead and asks for your password, builds the new version on this computer, which takes a few minutes, and starts WallFlux again.
+• Check for updates (General) switches the asking off.
+• Uninstall WallFlux (General) takes it off the same way, in a terminal, and its settings and cache with it if you like; the wallpapers stay in Steam.</source>
+        <translation>• Ikona i v patičce říká, jaká verze je nainstalovaná. Když vyjde novější, zežloutne a kliknutí na ni otevře Obecné.
+• Aktualizovat tam otevře terminál: zeptá se, zda pokračovat, řekne si o heslo, sestaví novou verzi na tomto počítači, což trvá pár minut, a WallFlux znovu spustí.
+• Kontrolovat aktualizace (Obecné) dotazování vypne.
+• Odinstalovat WallFlux (Obecné) ho stejným způsobem v terminálu odebere, a když chceš, i s nastavením a cache; tapety zůstanou ve Steamu.</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsView.qml" line="1421"/>
+        <source>Uninstall WallFlux?</source>
+        <translation>Odinstalovat WallFlux?</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsView.qml" line="1429"/>
+        <source>A terminal opens, asks whether to remove the package and asks for your password. Once it is gone, WallFlux quits and the desktop gets its own wallpaper back.</source>
+        <translation>Otevře se terminál, zeptá se, zda balíček odebrat, a řekne si o heslo. Jakmile je pryč, WallFlux se ukončí a plocha dostane zpět svou vlastní tapetu.</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsView.qml" line="1439"/>
+        <source>Delete its settings, playlists, profiles and cache too</source>
+        <translation>Smazat i jeho nastavení, playlisty, profily a cache</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsView.qml" line="1446"/>
+        <source>The wallpapers are Steam&apos;s and stay where they are.</source>
+        <translation>Tapety patří Steamu a zůstanou, kde jsou.</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsView.qml" line="1454"/>
+        <source>Konsole could not be opened. To uninstall, paste this line into a terminal.</source>
+        <translation>Konsole nešla otevřít. Pro odinstalaci vlož tento řádek do terminálu.</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsView.qml" line="1473"/>
+        <source>Uninstall</source>
+        <translation>Odinstalovat</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsView.qml" line="1485"/>
+        <source>Cancel</source>
+        <translation>Zrušit</translation>
     </message>
     <message>
         <source>• Each monitor has a wallpaper of its own, with its own playlist, sound and settings. Choose monitor, beside Filters in the library, says which one a double click goes to; it opens with the window while there are several, unless told not to.
@@ -1591,16 +1652,15 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
 • Okno přes jeden monitor nebo jiný program s klávesnicí na něm zastaví jen ten monitor, nebo všechny, podle Výkonu.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1237"/>
+        <location filename="../qml/SettingsView.qml" line="1229"/>
         <source>Updates of WallFlux</source>
         <translation>Aktualizace WallFluxu</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1238"/>
         <source>• The i in the footer says which version this is. It turns yellow when a newer one is out, and a click on it opens General.
 • Update there opens a terminal: it asks whether to go ahead and asks for your password, builds the new version on this computer, which takes a few minutes, and starts WallFlux again.
 • Check for updates (General) switches the asking off.</source>
-        <translation>• Ikona i v patičce říká, jaká verze je nainstalovaná. Když vyjde novější, zežloutne a kliknutí na ni otevře Obecné.
+        <translation type="vanished">• Ikona i v patičce říká, jaká verze je nainstalovaná. Když vyjde novější, zežloutne a kliknutí na ni otevře Obecné.
 • Aktualizovat tam otevře terminál: zeptá se, zda pokračovat, řekne si o heslo, sestaví novou verzi na tomto počítači, což trvá pár minut, a WallFlux znovu spustí.
 • Kontrolovat aktualizace (Obecné) dotazování vypne.</translation>
     </message>
@@ -1621,12 +1681,12 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <translation type="vanished">Instaluji WallFlux %1…</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="560"/>
+        <location filename="../qml/SettingsView.qml" line="538"/>
         <source>That did not work: %1</source>
         <translation>Nepovedlo se: %1</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="562"/>
+        <location filename="../qml/SettingsView.qml" line="540"/>
         <source>This is WallFlux %1.</source>
         <translation>Toto je WallFlux %1.</translation>
     </message>
@@ -1639,12 +1699,12 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <translation type="vanished">Stránka vydání</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="586"/>
+        <location filename="../qml/SettingsView.qml" line="564"/>
         <source>Check now</source>
         <translation>Zkontrolovat</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="629"/>
+        <location filename="../qml/SettingsView.qml" line="607"/>
         <source>Check for updates</source>
         <translation>Kontrolovat aktualizace</translation>
     </message>
@@ -1653,27 +1713,27 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <translation type="vanished">Zeptá se GitHubu jednou, když se po spuštění WallFluxu poprvé otevře okno. Bez vašeho kliknutí se nic neinstaluje.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="641"/>
+        <location filename="../qml/SettingsView.qml" line="619"/>
         <source>Anime in the workshop</source>
         <translation>Anime ve workshopu</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="773"/>
+        <location filename="../qml/SettingsView.qml" line="765"/>
         <source>Compatibility test</source>
         <translation>Test kompatibility</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="777"/>
+        <location filename="../qml/SettingsView.qml" line="769"/>
         <source>Trying %1 of %2: %3</source>
         <translation>Zkouším %1 z %2: %3</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="780"/>
+        <location filename="../qml/SettingsView.qml" line="772"/>
         <source>Tried %1 wallpapers. Each card in the library says how it fared.</source>
         <translation>Vyzkoušeno %1 tapet. Každá karta v knihovně říká, jak dopadla.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="782"/>
+        <location filename="../qml/SettingsView.qml" line="774"/>
         <source>Plays every wallpaper in the library for a moment, unseen and unheard, and marks each one Works, Minor issues or Broken. Run it again after downloading new ones.</source>
         <translation>Na chvíli spustí každou tapetu v knihovně, neviditelně a potichu, a označí ji Funguje, Drobné potíže nebo Nefunkční. Po stažení nových tapet ho spusť znovu.</translation>
     </message>
@@ -1688,7 +1748,7 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
 • Nakouknout na pracovní plochu v panelu toto okno schová spolu s ostatními a pak ho zase vrátí.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1204"/>
+        <location filename="../qml/SettingsView.qml" line="1196"/>
         <source>• The wallpaper goes quiet while another program plays sound, and quiet and still under a maximised window, while you work in another program or while the screens are off or locked -- each as Audio and Performance say: keep playing, mute, pause or stop and free its memory. It comes back by itself.
 • On a battery it can drop to Low quality and stop when the battery runs low (Performance, on a computer that has one).
 • The speaker in the status bar mutes it.</source>
@@ -1698,12 +1758,12 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
     </message>
     <message>
         <location filename="../qml/SettingsView.qml" line="50"/>
-        <location filename="../qml/SettingsView.qml" line="788"/>
+        <location filename="../qml/SettingsView.qml" line="780"/>
         <source>Stop</source>
         <translation>Zastavit</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="552"/>
+        <location filename="../qml/SettingsView.qml" line="530"/>
         <source>Konsole could not be opened. To update, paste this line into a terminal.</source>
         <translation>Konsoli se nepodařilo otevřít. K aktualizaci vlož tento řádek do terminálu.</translation>
     </message>
@@ -1712,32 +1772,32 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <translation type="vanished">Vyšel WallFlux %1, tohle je %2. Aktualizovat otevře terminál, jednou se zeptá a řekne si o heslo, sestaví novou verzi a znovu ji spustí. Nebo vlož řádek do terminálu sám.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="580"/>
+        <location filename="../qml/SettingsView.qml" line="558"/>
         <source>Update</source>
         <translation>Aktualizovat</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="630"/>
+        <location filename="../qml/SettingsView.qml" line="608"/>
         <source>Asks GitHub once, the first time the window opens after WallFlux starts, and only says so. Nothing is installed until Update is pressed.</source>
         <translation>Zeptá se GitHubu jednou, když se po spuštění WallFluxu poprvé otevře okno, a jen to oznámí. Nic se nenainstaluje, dokud nestiskneš Aktualizovat.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="788"/>
+        <location filename="../qml/SettingsView.qml" line="780"/>
         <source>Test the library</source>
         <translation>Otestovat knihovnu</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1024"/>
+        <location filename="../qml/SettingsView.qml" line="1016"/>
         <source>Typeface</source>
         <translation>Písmo</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1025"/>
+        <location filename="../qml/SettingsView.qml" line="1017"/>
         <source>The letters the whole window is written in. The desktop&apos;s own is the one your other programs use.</source>
         <translation>Písmo celého okna. Systémové je to, které používají tvoje ostatní programy.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1107"/>
+        <location filename="../qml/SettingsView.qml" line="1099"/>
         <source>The library</source>
         <translation>Knihovna</translation>
     </message>
@@ -1755,7 +1815,7 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
 • Víc najednou: Ctrl a klik přidá další tapetu, Shift a klik vybere všechny mezi, tažením přes mřížku vybereš každou kartu, které se obdélník dotkne. Odebrat vybrané nad mřížkou je po jednom potvrzení odebere všechny; obyčejný klik výběr zruší.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1129"/>
+        <location filename="../qml/SettingsView.qml" line="1121"/>
         <source>• Steam has to be running, with Wallpaper Engine in your library.
 • Discover is rows picked for you; See more opens a whole row. Workshop is the whole catalogue, with search, filters, order and pages.
 • Search finds words in names and descriptions, not authors; a wallpaper&apos;s number or the link to its page finds that one.
@@ -1770,7 +1830,7 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
 • Tvoje oblíbené a oblíbené tvých přátel jsou řádky v Objevování a řazení ve Workshopu.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1144"/>
+        <location filename="../qml/SettingsView.qml" line="1136"/>
         <source>• Tick wallpapers with the box in a card&apos;s corner, or press Add wallpaper to show every box at once. They line up along the bottom.
 • Save gives the playlist a name; Load opens a saved one and starts it, renames it or throws it away; Configure sets how long each stays, the order and the transition, and Load shows what each saved one is set to.
 • The Playlists button beside the filters starts a saved playlist, and stops it when clicked again. Turn off in the footer stops it too.</source>
@@ -1787,19 +1847,19 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
 • Reproduktor ve stavovém řádku ji ztlumí.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1217"/>
+        <location filename="../qml/SettingsView.qml" line="1209"/>
         <source>• In the library&apos;s panel, under the tags: the colours, sliders and switches its author offered. A change shows at once; Defaults puts them back.
 • Quality in the panel sets this one wallpaper apart from Performance in Settings -- a heavy scene on Low while the rest stay High.</source>
         <translation>• V panelu knihovny pod štítky: barvy, posuvníky a přepínače, které autor nabídl. Změna se projeví hned; Výchozí je vrátí.
 • Kvalita v panelu nastaví tuhle jednu tapetu jinak než Výkon v Nastavení – těžká scéna na Nízké, zatímco ostatní zůstanou na Vysoké.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1226"/>
+        <location filename="../qml/SettingsView.qml" line="1218"/>
         <source>Compatibility</source>
         <translation>Kompatibilita</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1227"/>
+        <location filename="../qml/SettingsView.qml" line="1219"/>
         <source>• The panel says how a wallpaper plays here: Works, Minor issues (something in it is not drawn yet) or Broken. It is filled in the first time the wallpaper plays.
 • Test the library (Performance) tries every wallpaper at once, unseen and unheard; run it again after downloading new ones.
 • Filters › Compatibility finds them by it.</source>
@@ -1820,7 +1880,7 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
 • Víc najednou: Ctrl a klik přidá další tapetu, Shift a klik vybere všechny mezi, tažením přes mřížku vybereš každou kartu, které se obdélník dotkne. Odebrat vybrané nad mřížkou je po jednom potvrzení odebere všechny; obyčejný klik výběr zruší.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1128"/>
+        <location filename="../qml/SettingsView.qml" line="1120"/>
         <source>The Steam workshop</source>
         <translation>Steam workshop</translation>
     </message>
@@ -1837,7 +1897,7 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
 • Tlačítko s autorem v panelu ukáže všechno ostatní, co vytvořil.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1143"/>
+        <location filename="../qml/SettingsView.qml" line="1135"/>
         <source>Playlists</source>
         <translation>Playlisty</translation>
     </message>
@@ -1850,7 +1910,7 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
 • Tlačítko Playlisty vedle filtrů spustí uložený playlist a dalším klikem ho zastaví.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1155"/>
+        <location filename="../qml/SettingsView.qml" line="1147"/>
         <source>The tray icon</source>
         <translation>Ikona v liště</translation>
     </message>
@@ -1863,7 +1923,7 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
 • Se zapnutým Při zavření minimalizovat (Obecné) zůstane WallFlux po zavření okna běžet v liště.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1172"/>
+        <location filename="../qml/SettingsView.qml" line="1164"/>
         <source>The keyboard</source>
         <translation>Klávesnice</translation>
     </message>
@@ -1875,7 +1935,7 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
 • Escape zruší výběr, nebo zavře otevřené vyskakovací okno.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1184"/>
+        <location filename="../qml/SettingsView.qml" line="1176"/>
         <source>Screens</source>
         <translation>Monitory</translation>
     </message>
@@ -1886,7 +1946,7 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
 • Okno přes jeden z nich ji na ostatních nezastaví: stojí, jen když jsou zakryté všechny.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1203"/>
+        <location filename="../qml/SettingsView.qml" line="1195"/>
         <source>Sound and pausing</source>
         <translation>Zvuk a pozastavení</translation>
     </message>
@@ -1897,7 +1957,7 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
 • Reproduktor ve stavovém řádku vypne zvuk.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1216"/>
+        <location filename="../qml/SettingsView.qml" line="1208"/>
         <source>A wallpaper&apos;s own settings</source>
         <translation>Vlastní nastavení tapety</translation>
     </message>
@@ -1908,7 +1968,7 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
 • Kvalita v panelu nastaví jen tuto tapetu jinak, než říká Výkon / Zobrazení v Nastavení – těžká scéna na Nízkou, zatímco ostatní zůstanou na Vysoké.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1302"/>
+        <location filename="../qml/SettingsView.qml" line="1297"/>
         <source>Desktop&apos;s</source>
         <translation>Systémové</translation>
     </message>
@@ -1917,27 +1977,27 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <translation type="vanished">Vypnuto: karta Steam vynechá tapety se štítkem Anime – v Objevování, kde zmizí i řádek Anime, i ve Workshopu. Jako Zobrazit / Skrýt Anime ve Wallpaper Engine. Tvé oblíbené a zaškrtnutý filtr Anime je ukazují dál.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="657"/>
+        <location filename="../qml/SettingsView.qml" line="635"/>
         <source>Every setting in every section, except the language and starting at login.</source>
         <translation>Všechna nastavení ve všech oddílech, kromě jazyka a spouštění po přihlášení.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="660"/>
+        <location filename="../qml/SettingsView.qml" line="638"/>
         <source>Reset</source>
         <translation>Obnovit</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="670"/>
+        <location filename="../qml/SettingsView.qml" line="662"/>
         <source>How loud the wallpaper&apos;s own sound plays.</source>
         <translation>Jak hlasitě hraje vlastní zvuk tapety.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="703"/>
+        <location filename="../qml/SettingsView.qml" line="695"/>
         <source>Mute</source>
         <translation>Vypnout zvuk</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="704"/>
+        <location filename="../qml/SettingsView.qml" line="696"/>
         <source>The same as the sound button in the status bar.</source>
         <translation>Totéž jako tlačítko zvuku ve stavovém řádku.</translation>
     </message>
@@ -1966,47 +2026,47 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <translation type="vanished">Kdykoli má klávesnici okno jiného programu, ať je jakkoli malé, tapeta se zastaví a ztichne; klepnutí na plochu ji vrátí. Toto okno se nepočítá.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="796"/>
+        <location filename="../qml/SettingsView.qml" line="788"/>
         <source>Quality</source>
         <translation>Kvalita</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="797"/>
+        <location filename="../qml/SettingsView.qml" line="789"/>
         <source>Wallpaper Engine&apos;s presets, setting the three below at once. Changed one by one they are your own, and no preset is lit. A wallpaper can have a preset of its own in the panel beside the grid.</source>
         <translation>Předvolby Wallpaper Engine, které nastaví tři volby pod sebou najednou. Když je změníte jednotlivě, nastavení je vaše vlastní a nesvítí žádná předvolba. Tapeta může mít vlastní předvolbu v panelu vedle mřížky.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="811"/>
+        <location filename="../qml/SettingsView.qml" line="803"/>
         <source>Pictures a second, for scenes and web wallpapers. More is smoother and costs more; a heavy scene that cannot keep up simply draws fewer.</source>
         <translation>Snímky za sekundu pro scény a webové tapety. Víc je plynulejší a stojí víc výkonu; těžká scéna, která nestíhá, prostě nakreslí méně.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="823"/>
+        <location filename="../qml/SettingsView.qml" line="815"/>
         <source>Smooth edges (MSAA)</source>
         <translation>Vyhlazování hran (MSAA)</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="824"/>
+        <location filename="../qml/SettingsView.qml" line="816"/>
         <source>Samples a pixel, for the edges of turned layers and particles in scenes. More is smoother and asks more of the graphics card.</source>
         <translation>Vzorků na pixel pro hrany natočených vrstev a částic ve scénách. Víc je hladší a víc zatíží grafickou kartu.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="836"/>
+        <location filename="../qml/SettingsView.qml" line="828"/>
         <source>Glow (post-processing)</source>
         <translation>Záře (efekty po vykreslení)</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="837"/>
+        <location filename="../qml/SettingsView.qml" line="829"/>
         <source>The glow round bright places that some scenes ask for. Wallpaper Engine&apos;s Low turns it off, and nothing else with it.</source>
         <translation>Záře kolem jasných míst, kterou chtějí některé scény. Předvolba Nízká ve Wallpaper Engine ji vypíná, a nic dalšího s ní.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="848"/>
+        <location filename="../qml/SettingsView.qml" line="840"/>
         <source>Texture resolution</source>
         <translation>Rozlišení textur</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="849"/>
+        <location filename="../qml/SettingsView.qml" line="841"/>
         <source>Half loads a scene&apos;s pictures at half their width and height: less memory on the graphics card, a little softer. The scene on show is loaded again.</source>
         <translation>Poloviční načte obrázky scény v poloviční šířce i výšce: méně paměti grafické karty, o něco měkčí obraz. Právě zobrazená scéna se načte znovu.</translation>
     </message>
@@ -2015,12 +2075,12 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <translation type="vanished">Snímků za sekundu pro scény a webové tapety, podle předvoleb Wallpaper Engine. Víc je plynulejší a stojí víc výkonu; náročná scéna, která nestíhá, prostě vykreslí méně.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="862"/>
+        <location filename="../qml/SettingsView.qml" line="854"/>
         <source>Default scaling</source>
         <translation>Výchozí škálování</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="863"/>
+        <location filename="../qml/SettingsView.qml" line="855"/>
         <source>How a wallpaper meets a screen of another shape: as Wallpaper Engine draws it, cropped to fill the screen, fitted inside it with bars, or stretched to it. A wallpaper the screen&apos;s own shape looks the same every way.</source>
         <translation>Jak se tapeta vejde na obrazovku jiného tvaru: jak ji kreslí Wallpaper Engine, oříznutá, aby vyplnila obrazovku, vložená celá s pruhy, nebo roztažená. Tapeta stejného tvaru jako obrazovka vypadá pokaždé stejně.</translation>
     </message>
@@ -2029,57 +2089,57 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <translation type="vanished">Jak se tapeta přizpůsobí obrazovce jiného tvaru: jako ve Wallpaper Engine, oříznutá na celou obrazovku, vložená celá s pruhy, nebo roztažená.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="714"/>
+        <location filename="../qml/SettingsView.qml" line="706"/>
         <source>Follow the music</source>
         <translation>Reagovat na hudbu</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="715"/>
+        <location filename="../qml/SettingsView.qml" line="707"/>
         <source>Wallpapers that answer to what the speakers play. Off, nothing listens, and Plasma shows no microphone icon for it.</source>
         <translation>Tapety, které reagují na to, co hraje z reproduktorů. Vypnuto nic neposlouchá a Plasma kvůli tomu neukazuje ikonu mikrofonu.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="877"/>
+        <location filename="../qml/SettingsView.qml" line="869"/>
         <source>Follow the mouse</source>
         <translation>Reagovat na myš</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="878"/>
+        <location filename="../qml/SettingsView.qml" line="870"/>
         <source>Particles that move away from the pointer, light that goes where it goes.</source>
         <translation>Částice, které uhýbají kurzoru, a světlo, které ho následuje.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="888"/>
+        <location filename="../qml/SettingsView.qml" line="880"/>
         <source>Parallax</source>
         <translation>Paralaxa</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="889"/>
+        <location filename="../qml/SettingsView.qml" line="881"/>
         <source>Layers of a scene that lean as the mouse moves, for depth.</source>
         <translation>Vrstvy scény se s pohybem myši naklánějí a dávají hloubku.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="971"/>
+        <location filename="../qml/SettingsView.qml" line="963"/>
         <source>Low quality on battery</source>
         <translation>Nízká kvalita na baterii</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="973"/>
+        <location filename="../qml/SettingsView.qml" line="965"/>
         <source>On battery every wallpaper is drawn on the Low preset, its own preset or not, so the battery lasts longer.</source>
         <translation>Na baterii se každá tapeta kreslí v předvolbě Nízká, i když má vlastní předvolbu, aby baterie vydržela déle.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="984"/>
+        <location filename="../qml/SettingsView.qml" line="976"/>
         <source>Pause on a low battery</source>
         <translation>Pozastavit při slabé baterii</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="986"/>
+        <location filename="../qml/SettingsView.qml" line="978"/>
         <source>Below this much battery the wallpaper stops altogether, until the charger is plugged in.</source>
         <translation>Pod touto úrovní baterie se tapeta úplně zastaví, dokud nepřipojíte nabíječku.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="899"/>
+        <location filename="../qml/SettingsView.qml" line="891"/>
         <source>Particles</source>
         <translation>Částice</translation>
     </message>
@@ -2111,37 +2171,37 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <translation type="vanished">Vyšel WallFlux %1, tohle je %2. K aktualizaci vlož tento řádek do terminálu. Jak si skript nejdřív přečíst, ukazuje README.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="642"/>
+        <location filename="../qml/SettingsView.qml" line="620"/>
         <source>Off, the Steam tab leaves out wallpapers tagged Anime -- in Discover, where the Anime row goes too, and in the Workshop. Its chip leaves the Workshop&apos;s filter as well. Wallpaper Engine&apos;s Show Anime / Hide Anime; your own favourites still show them.</source>
         <translation>Vypnuto: karta Steam vynechá tapety se štítkem Anime – v Objevování, kde zmizí i řádek Anime, i ve Workshopu, z jehož filtru zmizí i čip Anime. Jako Zobrazit / Skrýt Anime ve Wallpaper Engine; tvé oblíbené je ukazují dál.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="726"/>
+        <location filename="../qml/SettingsView.qml" line="718"/>
         <source>Sensitivity to music</source>
         <translation>Citlivost na hudbu</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="727"/>
+        <location filename="../qml/SettingsView.qml" line="719"/>
         <source>How strongly the wallpapers that follow the music hear it. 100 % is Wallpaper Engine&apos;s own; quiet music wants more, loud music less.</source>
         <translation>Jak silně slyší hudbu tapety, které na ni reagují. 100 % odpovídá Wallpaper Engine; tichá hudba chce víc, hlasitá méně.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="900"/>
+        <location filename="../qml/SettingsView.qml" line="892"/>
         <source>Smoke, sparks, snow and the like in scenes. They are most of what a scene costs; off, they are neither worked out nor drawn.</source>
         <translation>Kouř, jiskry, sníh a podobně ve scénách. Tvoří většinu toho, co scéna stojí; vypnuté se nepočítají ani nekreslí.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="911"/>
+        <location filename="../qml/SettingsView.qml" line="903"/>
         <source>When a window covers the screen</source>
         <translation>Když obrazovku zakryje okno</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="912"/>
+        <location filename="../qml/SettingsView.qml" line="904"/>
         <source>A maximised or full-screen window. Pause stands the wallpaper still and quiet; Stop lets go of it altogether, freeing its memory, and loads it again when the window goes.</source>
         <translation>Maximalizované okno nebo okno přes celou obrazovku. Pozastavit tapetu zastaví a ztiší; Zastavit ji úplně uvolní, takže se uvolní i paměť, a až okno zmizí, načte ji znovu.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="758"/>
+        <location filename="../qml/SettingsView.qml" line="750"/>
         <source>When another program plays sound</source>
         <translation>Když jiný program přehrává zvuk</translation>
     </message>
@@ -2150,17 +2210,17 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <translation type="vanished">Vyšel WallFlux %1, tohle je %2. Aktualizuj ho spolu se systémem: yay -Syu nebo paru -Syu.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="569"/>
+        <location filename="../qml/SettingsView.qml" line="547"/>
         <source>What is new</source>
         <translation>Co je nového</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="609"/>
+        <location filename="../qml/SettingsView.qml" line="587"/>
         <source>Copied</source>
         <translation>Zkopírováno</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="609"/>
+        <location filename="../qml/SettingsView.qml" line="587"/>
         <source>Copy</source>
         <translation>Kopírovat</translation>
     </message>
@@ -2169,77 +2229,77 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <translation type="vanished">Zeptá se GitHubu jednou, když se po spuštění WallFluxu poprvé otevře okno, a jen to oznámí. Sám WallFlux nic neinstaluje.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="759"/>
+        <location filename="../qml/SettingsView.qml" line="751"/>
         <source>A video or a game with sound of its own. It comes back by itself when the other program stops.</source>
         <translation>Video nebo hra s vlastním zvukem. Když druhý program přestane, tapeta se sama vrátí.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="934"/>
+        <location filename="../qml/SettingsView.qml" line="926"/>
         <source>When you work in another program</source>
         <translation>Když pracuješ v jiném programu</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="935"/>
+        <location filename="../qml/SettingsView.qml" line="927"/>
         <source>Whenever another program&apos;s window has the keyboard, however small it is; clicking the desktop brings the wallpaper back. This window does not count.</source>
         <translation>Kdykoli má klávesnici okno jiného programu, ať je jakkoli malé; klik na plochu tapetu vrátí. Toto okno se nepočítá.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="957"/>
+        <location filename="../qml/SettingsView.qml" line="949"/>
         <source>When the screens are off or locked</source>
         <translation>Když jsou obrazovky zhasnuté nebo zamčené</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="958"/>
+        <location filename="../qml/SettingsView.qml" line="950"/>
         <source>Every screen switched off by power saving, or the session locked: nobody can see the wallpaper, and under the lock it would go on playing its sound.</source>
         <translation>Všechny obrazovky zhasla úspora energie, nebo je relace zamčená: tapetu nikdo nevidí a pod zámkem by dál hrála svůj zvuk.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="998"/>
+        <location filename="../qml/SettingsView.qml" line="990"/>
         <source>Show usage</source>
         <translation>Zobrazit vytížení</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="999"/>
+        <location filename="../qml/SettingsView.qml" line="991"/>
         <source>The status bar says what WallFlux takes of the processor, the graphics card and the memory, its helpers included -- which is how a lower frame rate or particles turned off can be seen.</source>
         <translation>Stavový řádek ukazuje, kolik si WallFlux bere z procesoru, grafické karty a paměti, včetně svých pomocných procesů – tak je vidět, co udělá nižší snímková frekvence nebo vypnuté částice.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1013"/>
+        <location filename="../qml/SettingsView.qml" line="1005"/>
         <source>Theme</source>
         <translation>Motiv</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1014"/>
+        <location filename="../qml/SettingsView.qml" line="1006"/>
         <source>System follows the desktop&apos;s light or dark. Hard Light and Hard Dark are high contrast.</source>
         <translation>Systémový se řídí světlým či tmavým vzhledem plochy. Kontrastní vzhledy mají vysoký kontrast.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1035"/>
+        <location filename="../qml/SettingsView.qml" line="1027"/>
         <source>Accent colour</source>
         <translation>Barva zvýraznění</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1036"/>
+        <location filename="../qml/SettingsView.qml" line="1028"/>
         <source>What buttons, switches and the ring round a chosen card are lit in.</source>
         <translation>Barva tlačítek, přepínačů a rámečku vybrané karty.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1074"/>
+        <location filename="../qml/SettingsView.qml" line="1066"/>
         <source>The theme&apos;s own</source>
         <translation>Podle vzhledu</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1093"/>
+        <location filename="../qml/SettingsView.qml" line="1085"/>
         <source>Show the status bar</source>
         <translation>Zobrazit stavový řádek</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1094"/>
+        <location filename="../qml/SettingsView.qml" line="1086"/>
         <source>The strip along the bottom: what is playing, the sound, Turn off and the version.</source>
         <translation>Pruh dole: co hraje, zvuk, Vypnout a verze.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="485"/>
+        <location filename="../qml/SettingsView.qml" line="463"/>
         <source>Language</source>
         <translation>Jazyk</translation>
     </message>
@@ -2252,12 +2312,12 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <translation type="vanished">Vlastní zvuk tapety. Sám se ztiší, když hraje jiný program nebo když obrazovku zakryje okno.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="669"/>
+        <location filename="../qml/SettingsView.qml" line="661"/>
         <source>Volume</source>
         <translation>Hlasitost</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="496"/>
+        <location filename="../qml/SettingsView.qml" line="474"/>
         <source>Start when I log in</source>
         <translation>Spouštět po přihlášení</translation>
     </message>
@@ -2266,7 +2326,7 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <translation type="vanished">Jako ikona v liště. Plocha si nechá svou tapetu, dokud nějakou nevyberete.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="656"/>
+        <location filename="../qml/SettingsView.qml" line="634"/>
         <source>Reset to defaults</source>
         <translation>Obnovit výchozí</translation>
     </message>
@@ -2358,7 +2418,7 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
 <context>
     <name>WorkshopView</name>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="640"/>
+        <location filename="../qml/WorkshopView.qml" line="670"/>
         <source>See more</source>
         <translation>Zobrazit víc</translation>
     </message>
@@ -2367,54 +2427,54 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <translation type="vanished">Hledat ve Workshopu…</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="800"/>
+        <location filename="../qml/WorkshopView.qml" line="830"/>
         <source>Filters</source>
         <translation>Filtry</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="373"/>
-        <location filename="../qml/WorkshopView.qml" line="468"/>
+        <location filename="../qml/WorkshopView.qml" line="403"/>
+        <location filename="../qml/WorkshopView.qml" line="498"/>
         <source>Trending</source>
         <translation>Populární</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="245"/>
+        <location filename="../qml/WorkshopView.qml" line="275"/>
         <source>Type</source>
         <translation>Druh</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="249"/>
+        <location filename="../qml/WorkshopView.qml" line="279"/>
         <source>Resolution</source>
         <translation>Rozlišení</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="252"/>
+        <location filename="../qml/WorkshopView.qml" line="282"/>
         <source>Size</source>
         <translation>Velikost</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="233"/>
-        <location filename="../qml/WorkshopView.qml" line="234"/>
+        <location filename="../qml/WorkshopView.qml" line="263"/>
+        <location filename="../qml/WorkshopView.qml" line="264"/>
         <source>%1 MB</source>
         <translation>%1 MB</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="256"/>
+        <location filename="../qml/WorkshopView.qml" line="286"/>
         <source>Age rating</source>
         <translation>Přístupnost</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="259"/>
+        <location filename="../qml/WorkshopView.qml" line="289"/>
         <source>Yes</source>
         <translation>Ano</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="260"/>
+        <location filename="../qml/WorkshopView.qml" line="290"/>
         <source>Not stated</source>
         <translation>Neuvedeno</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="263"/>
+        <location filename="../qml/WorkshopView.qml" line="293"/>
         <source>Likes</source>
         <translation>Líbí se</translation>
     </message>
@@ -2423,74 +2483,74 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <translation type="vanished">Štítky</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="258"/>
+        <location filename="../qml/WorkshopView.qml" line="288"/>
         <source>Follows the music</source>
         <translation>Reaguje na hudbu</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="265"/>
+        <location filename="../qml/WorkshopView.qml" line="295"/>
         <source>Workshop id</source>
         <translation>Číslo ve workshopu</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="371"/>
+        <location filename="../qml/WorkshopView.qml" line="401"/>
         <source>Recent approved</source>
         <translation>Nejnovější schválené</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="376"/>
-        <location filename="../qml/WorkshopView.qml" line="465"/>
+        <location filename="../qml/WorkshopView.qml" line="406"/>
+        <location filename="../qml/WorkshopView.qml" line="495"/>
         <source>Your favourites</source>
         <translation>Moje oblíbené</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="378"/>
-        <location filename="../qml/WorkshopView.qml" line="466"/>
+        <location filename="../qml/WorkshopView.qml" line="408"/>
+        <location filename="../qml/WorkshopView.qml" line="496"/>
         <source>Friends&apos; favourites</source>
         <translation>Oblíbené přátel</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="448"/>
+        <location filename="../qml/WorkshopView.qml" line="478"/>
         <source>The Steamworks library is not on this machine.</source>
         <translation>Knihovna Steamworks na tomhle počítači není.</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="450"/>
+        <location filename="../qml/WorkshopView.qml" line="480"/>
         <source>The Steamworks library on this machine is not one this program knows how to talk to.</source>
         <translation>S knihovnou Steamworks, která je na tomhle počítači, si tenhle program nerozumí.</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="453"/>
+        <location filename="../qml/WorkshopView.qml" line="483"/>
         <source>Steam did not answer. It has to be running, and signed in to the account that owns Wallpaper Engine.</source>
         <translation>Steam neodpověděl. Musí běžet a být přihlášený k účtu, který vlastní Wallpaper Engine.</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="456"/>
+        <location filename="../qml/WorkshopView.qml" line="486"/>
         <source>Steam answered but offered no workshop to ask about.</source>
         <translation>Steam odpověděl, ale žádný workshop k dotazování nenabídl.</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="464"/>
+        <location filename="../qml/WorkshopView.qml" line="494"/>
         <source>Most subscribed</source>
         <translation>Nejodebíranější</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="650"/>
+        <location filename="../qml/WorkshopView.qml" line="680"/>
         <source>nothing here</source>
         <translation>nic tu není</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="650"/>
+        <location filename="../qml/WorkshopView.qml" line="680"/>
         <source>asking…</source>
         <translation>ptám se…</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="723"/>
+        <location filename="../qml/WorkshopView.qml" line="753"/>
         <source>Discover</source>
         <translation>Objevování</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="737"/>
+        <location filename="../qml/WorkshopView.qml" line="767"/>
         <source>Workshop</source>
         <translation>Workshop</translation>
     </message>
@@ -2499,17 +2559,17 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <translation type="vanished">Vymazat hledání</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="789"/>
+        <location filename="../qml/WorkshopView.qml" line="819"/>
         <source>By %1</source>
         <translation>Od %1</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="794"/>
+        <location filename="../qml/WorkshopView.qml" line="824"/>
         <source>Back to the whole workshop</source>
         <translation>Zpět na celou dílnu</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="799"/>
+        <location filename="../qml/WorkshopView.qml" line="829"/>
         <source>Filters (%1)</source>
         <translation>Filtry (%1)</translation>
     </message>
@@ -2526,93 +2586,93 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <translation type="vanished">Zobrazit anime tapety</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="759"/>
+        <location filename="../qml/WorkshopView.qml" line="789"/>
         <source>Name, ID or link…</source>
         <translation>Název, ID nebo odkaz…</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="877"/>
+        <location filename="../qml/WorkshopView.qml" line="907"/>
         <source>The workshop is not available</source>
         <translation>Workshop není dostupný</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="894"/>
+        <location filename="../qml/WorkshopView.qml" line="924"/>
         <source>Try again</source>
         <translation>Zkusit znovu</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="961"/>
+        <location filename="../qml/WorkshopView.qml" line="991"/>
         <source>More rows as you scroll</source>
         <translation>Další řady při posouvání</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="999"/>
+        <location filename="../qml/WorkshopView.qml" line="1029"/>
         <source>Back to Discover</source>
         <translation>Zpět na Objevování</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="1135"/>
+        <location filename="../qml/WorkshopView.qml" line="1165"/>
         <source>Asking Steam…</source>
         <translation>Ptám se Steamu…</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="1136"/>
+        <location filename="../qml/WorkshopView.qml" line="1166"/>
         <source>Nothing matches all of that</source>
         <translation>Tomu všemu neodpovídá nic</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="1157"/>
+        <location filename="../qml/WorkshopView.qml" line="1187"/>
         <source>First page</source>
         <translation>První stránka</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="1167"/>
+        <location filename="../qml/WorkshopView.qml" line="1197"/>
         <source>Previous page</source>
         <translation>Předchozí stránka</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="1205"/>
+        <location filename="../qml/WorkshopView.qml" line="1235"/>
         <source>Next page</source>
         <translation>Další stránka</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="1215"/>
+        <location filename="../qml/WorkshopView.qml" line="1245"/>
         <source>Last page</source>
         <translation>Poslední stránka</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="1262"/>
+        <location filename="../qml/WorkshopView.qml" line="1292"/>
         <source>Installed</source>
         <translation>Nainstalováno</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="1263"/>
+        <location filename="../qml/WorkshopView.qml" line="1293"/>
         <source>Download</source>
         <translation>Stáhnout</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="1264"/>
+        <location filename="../qml/WorkshopView.qml" line="1294"/>
         <source>Steam would not</source>
         <translation>Steam odmítl</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="1265"/>
+        <location filename="../qml/WorkshopView.qml" line="1295"/>
         <source>Downloaded</source>
         <translation>Staženo</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="1266"/>
+        <location filename="../qml/WorkshopView.qml" line="1296"/>
         <source>%1 %</source>
         <translation>%1 %</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="1283"/>
+        <location filename="../qml/WorkshopView.qml" line="1313"/>
         <source>A part for Wallpaper Engine rather than a wallpaper of its own. Downloading it will not put anything among the installed ones.</source>
         <translation>Doplněk pro Wallpaper Engine, ne samostatná tapeta. Po stažení se mezi nainstalovanými neobjeví.</translation>
     </message>
     <message>
-        <location filename="../qml/WorkshopView.qml" line="375"/>
-        <location filename="../qml/WorkshopView.qml" line="463"/>
+        <location filename="../qml/WorkshopView.qml" line="405"/>
+        <location filename="../qml/WorkshopView.qml" line="493"/>
         <source>New</source>
         <translation>Novinky</translation>
     </message>

@@ -1568,12 +1568,14 @@ ApplicationWindow {
         // Later, so the toolbar has been laid out to hang it from.
         if (picker.visible && picker.manyMonitors && picker.chooserOnOpen && tabs.currentIndex === 0)
             Qt.callLater(() => chooser.open());
+        // Every time the window opens, at most every quarter of an hour: see
+        // checkIfDue.
+        if (picker.visible && picker.checkUpdates)
+            Updater.checkIfDue();
         if (!picker.visible || picker.askedAboutThemAll)
             return;
         picker.askedAboutThemAll = true;
         picker.lookUpEverything();
-        if (picker.checkUpdates)
-            Updater.check();
     }
 
     // A wallpaper that turns up later -- Steam finishing a download, or a

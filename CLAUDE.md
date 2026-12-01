@@ -289,8 +289,11 @@ Steam has already filled, and nothing of Steam's has to be running for that.
   QtCore's `Settings`, the ticked screens too -- not the wallpaper.
 
 - **Updates of WallFlux itself** (`Updater`): `releases/latest` of
-  invisigoth-cz/WallFlux, asked without a key when the window first opens
-  and `checkUpdates` allows, and **only said**: Settings › General names the
+  invisigoth-cz/WallFlux, asked without a key each time the window opens
+  and `checkUpdates` allows, at most every quarter of an hour
+  (`checkIfDue`, the user's fifteen minutes of 1 December: asked once, a
+  WallFlux running for days never heard of a release, and GitHub answered
+  0.48.0 two minutes after 0.48.1 was out), and **only said**: Settings › General names the
   new version and shows the line that installs it, with Copy beside it, and
   opens the release page on a click. **WallFlux is installed and updated by
   `install.sh`** (17 November, the user's choice, since the AUR's new
@@ -332,6 +335,17 @@ Steam has already filled, and nothing of Steam's has to be running for that.
   `pkexec pacman -U` itself. **The repository has to be public for any of
   it**: private, GitHub answers 404 to a request without a login, measured
   on 9 November.
+
+- **Uninstall WallFlux** (1 December, Settings › General, the user's
+  idea): a question with a switch, on to begin with, for WallFlux's own
+  settings, playlists, profiles, cache and autostart entry, and then
+  `Updater::uninstall` runs `uninstallCommand` in Konsole the way Update
+  runs install.sh -- `sudo pacman -Rns wallflux`, and only if that worked
+  the running copy quit and waited for (it writes its settings as it
+  quits) and the folders deleted. pacman's own question and the password
+  are the second confirmation. The wallpapers are Steam's and stay.
+  `tst_updater` checks the line: nothing deleted without the switch, the
+  deleting after the quitting, nothing of Steam's, and `bash -n` reads it.
 
 - **Updates from the workshop.** `installedAt` and `latestAt` on each
   `Wallpaper` are `timeupdated` and `latest_timeupdated` out of Steam's

@@ -640,6 +640,20 @@ Item {
                     }
                 }
 
+                Setting {
+                    home: 0
+                    title: qsTr("Uninstall WallFlux")
+                    about: qsTr("Takes WallFlux off this computer in a terminal, the way Update puts "
+                                + "it on. The wallpapers stay in Steam.")
+
+                    RoundedButton {
+                        text: qsTr("Uninstall…")
+                        icon.name: "edit-delete"
+                        accent: Look.negative
+                        onClicked: uninstalling.open()
+                    }
+                }
+
                 // Audio.
 
                 Setting {
@@ -1218,7 +1232,10 @@ Item {
                                 + "• Update there opens a terminal: it asks whether to go ahead and asks "
                                 + "for your password, builds the new version on this computer, which "
                                 + "takes a few minutes, and starts WallFlux again.\n"
-                                + "• Check for updates (General) switches the asking off.")
+                                + "• Check for updates (General) switches the asking off.\n"
+                                + "• Uninstall WallFlux (General) takes it off the same way, in a "
+                                + "terminal, and its settings and cache with it if you like; the "
+                                + "wallpapers stay in Steam.")
                 }
             }
         }
@@ -1363,6 +1380,122 @@ Item {
 
                 HoverHandler { id: tileHover; cursorShape: Qt.PointingHandCursor }
                 TapHandler { onTapped: view.picker.theme = tile.modelData.value }
+            }
+        }
+    }
+
+    /// Uninstall's question, and whether WallFlux's own files go too (the
+    /// user's word of 1 December: a choice in the question, ticked). The
+    /// terminal asks the rest -- pacman's own question and the password --
+    /// so nothing is taken off until it has been answered there as well.
+    Popup {
+        id: uninstalling
+
+        /// Konsole would not start, so the line is the way.
+        property bool refused: false
+        /// Whether WallFlux's own files go too.
+        property bool everything: true
+        onAboutToShow: {
+            uninstalling.refused = false;
+            uninstalling.everything = true;
+        }
+
+        anchors.centerIn: parent
+        modal: true
+        // A popup with no field to put the cursor in has to be told to take
+        // the keyboard, or Escape goes to whatever had it.
+        focus: true
+        padding: 18
+        implicitWidth: 460
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+
+        background: Rectangle {
+            color: view.palette.base
+            border.color: view.palette.mid
+            border.width: 1
+            radius: 14
+        }
+
+        contentItem: ColumnLayout {
+            spacing: 14
+
+            Label {
+                text: qsTr("Uninstall WallFlux?")
+                font.pixelSize: 17
+                font.weight: Font.Bold
+            }
+
+            Label {
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                text: qsTr("A terminal opens, asks whether to remove the package and asks for your "
+                           + "password. Once it is gone, WallFlux quits and the desktop gets its own "
+                           + "wallpaper back.")
+            }
+
+            // A switch, as every other choice in Settings is.
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 12
+
+                Label {
+                    Layout.fillWidth: true
+                    wrapMode: Text.Wrap
+                    text: qsTr("Delete its settings, playlists, profiles and cache too")
+                }
+
+                Toggle {
+                    value: uninstalling.everything
+                    onChanged: (to) => uninstalling.everything = to
+                }
+            }
+
+            Label {
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                opacity: 0.7
+                text: qsTr("The wallpapers are Steam's and stay where they are.")
+            }
+
+            Label {
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                visible: uninstalling.refused
+                color: Look.negative
+                text: qsTr("Konsole could not be opened. To uninstall, paste this line into a terminal.")
+            }
+
+            TextField {
+                Layout.fillWidth: true
+                visible: uninstalling.refused
+                readOnly: true
+                selectByMouse: true
+                font.family: "monospace"
+                text: Updater.uninstallLine(uninstalling.everything)
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 10
+
+                Item { Layout.fillWidth: true }
+
+                RoundedButton {
+                    text: qsTr("Uninstall")
+                    icon.name: "edit-delete"
+                    accent: Look.negative
+                    onClicked: {
+                        if (Updater.uninstall(uninstalling.everything))
+                            uninstalling.close();
+                        else
+                            uninstalling.refused = true;
+                    }
+                }
+
+                RoundedButton {
+                    text: qsTr("Cancel")
+                    onClicked: uninstalling.close()
+                }
             }
         }
     }

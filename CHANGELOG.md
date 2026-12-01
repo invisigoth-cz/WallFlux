@@ -6,6 +6,20 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **Uninstall WallFlux, in Settings › General.** A terminal opens, pacman
+  asks whether to remove the package and wants the password, and then
+  WallFlux quits. A switch in the question, on to begin with, deletes its
+  settings, playlists, profiles and cache as well. The wallpapers stay in
+  Steam.
+
+### Changed
+
+- **WallFlux asks about a new version each time its window opens**, at
+  most every fifteen minutes, where it asked once after starting -- so a
+  WallFlux that has run for days still hears of a release.
+
 ## [0.48.1] — 2026-12-01
 
 ### Changed
