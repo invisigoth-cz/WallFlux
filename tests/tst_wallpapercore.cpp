@@ -78,6 +78,7 @@ private slots:
     /// behind, and Steam downloads it all again beside the app: one id in
     /// two folders, shown once, from where Wallpaper Engine is.
     void showsAWallpaperInTwoLibrariesOnce();
+    void forgetsWhatWasUnpackedForWallpapersGone();
     void leavesOutWhatOnlyEastAsiaReads();
     void putsLettersBeforeDigitsBeforeTheRest();
     void readsAConditionWithoutRunningIt();
@@ -191,6 +192,28 @@ void TestWallpaperCore::showsAWallpaperInTwoLibrariesOnce()
     QCOMPARE(found.at(0).title, QStringLiteral("Only here"));
     QCOMPARE(found.at(1).title, QStringLiteral("Twice"));
     QVERIFY(found.at(1).source.toLocalFile().startsWith(now.path() + QLatin1Char('/')));
+}
+
+void TestWallpaperCore::forgetsWhatWasUnpackedForWallpapersGone()
+{
+    QTemporaryDir steam;
+    QTemporaryDir cache;
+    makeWallpaper(steam.path(), QStringLiteral("7"),
+                  R"({"title":"Kept","type":"web","file":"index.html"})",
+                  {QStringLiteral("index.html")});
+    for (const char *name : {"7", "8"}) {
+        QVERIFY(QDir().mkpath(cache.filePath(QString::fromLatin1(name) + QStringLiteral("/sounds"))));
+        QFile music(cache.filePath(QString::fromLatin1(name) + QStringLiteral("/sounds/a.mp3")));
+        QVERIFY(music.open(QIODevice::WriteOnly));
+    }
+
+    // A library that found nothing takes nothing away.
+    WallpaperCore::forgetUnpacked({}, cache.path());
+    QVERIFY(QFileInfo::exists(cache.filePath(QStringLiteral("8"))));
+
+    WallpaperCore::forgetUnpacked(WallpaperCore::scan({steam.path()}), cache.path());
+    QVERIFY(QFileInfo::exists(cache.filePath(QStringLiteral("7/sounds/a.mp3"))));
+    QVERIFY(!QFileInfo::exists(cache.filePath(QStringLiteral("8"))));
 }
 
 void TestWallpaperCore::drawsAPresetAsTheWallpaperItSitsOn()

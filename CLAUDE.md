@@ -2019,6 +2019,33 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
   November, the desktop PC with two monitors). The window is
   `"transparent"` and the black is `backdrop`, a rectangle in it.
 
+- **A signal used to end WallFlux on the spot.** SIGTERM -- a logout,
+  `systemctl stop`, the `pkill` an update ends the old copy with -- ran no
+  destructor, so the KWin scripts stayed loaded in KWin and their files in
+  /tmp (twenty in one afternoon of tests, 1 December). `quitOnSignals` in
+  `main()` turns SIGTERM, SIGINT and SIGHUP into Quit, through a socket
+  pair and a notifier, since a handler may not touch Qt. Measured: a
+  SIGTERM ends a copy in under a quarter of a second and its script file
+  goes with it.
+
+- **What the renderer unpacks is let go of with the wallpaper**
+  (1 December). A scene's music and videos are written into
+  `~/.cache/WallFlux/wallflux/scenes/<folder>/` the first time it plays
+  and kept; nothing ever took them away, so a wallpaper given back left
+  them for good -- 905 MB of the 1.1 GB cache here, 405 MB of it one
+  thunderstorm. `WallpaperCore::forgetUnpacked` removes every folder no
+  installed wallpaper's files are in, on each `rescan()` of the real
+  library (start, Refresh, the folder watcher) but never on a scan that
+  found nothing, and `discard()` removes the one it gives back. The
+  previews' cache is Qt's and capped at 200 MB.
+
+  **What is left on the disk after `pacman -Rns wallflux`** is the user's:
+  `~/.config/WallFlux`, `~/.cache/WallFlux` and an autostart entry if
+  starting at login was switched on -- the README's Uninstall line removes
+  them, and a search of the home folder on 1 December found nothing else.
+  The package itself is 15 MB, the binary stripped and the seven typefaces
+  1.9 MB of it; `steamworks-sdk` adds 41 MB (26 of them Valve's tools).
+
 - **`LayerBottom`, never `LayerBackground`.** Plasma draws its own desktop
   into a background-layer surface, and clicking the desktop raises it above
   anything else in that layer — the wallpaper vanished and the system one

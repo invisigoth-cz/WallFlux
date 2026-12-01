@@ -301,6 +301,13 @@ public:
     /// making rather than at whatever Steam happens to have installed.
     static QList<Wallpaper> scan(const QStringList &steamRoots);
 
+    /// Removes every folder under `unpacked` -- where the renderer writes a
+    /// scene's music and videos, a folder per wallpaper folder -- that none
+    /// of these wallpapers' files are in. Nothing on an empty list, which
+    /// is a library not mounted rather than one emptied. rescan() calls it
+    /// for the program's cache.
+    static void forgetUnpacked(const QList<Wallpaper> &wallpapers, const QString &unpacked);
+
     /// The places a Steam install is normally found on Linux, and every
     /// library those installs list, reduced to the ones that exist.
     static QStringList steamRoots();

@@ -19,6 +19,14 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   at most, instead of in the middle of it.
 - **A double click is not lost** when the cards moving under it put its
   second click between two of them.
+- **A wallpaper given back takes its unpacked music and videos with it.**
+  WallFlux writes a scene's sounds and videos into its cache the first
+  time the scene plays, and never removed them: removed wallpapers' files
+  stayed for good. They go when the wallpaper does now, and whatever is
+  left from before goes at the next start.
+- **WallFlux ends tidily when the system asks it to** -- at a logout, an
+  update or `systemctl stop` -- rather than on the spot, which left its
+  scripts running in KWin and their files in /tmp.
 
 ## [0.48.0] — 2026-12-01
 

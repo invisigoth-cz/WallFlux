@@ -15,6 +15,7 @@
 #include <QRegularExpression>
 #include <QSaveFile>
 #include <QSet>
+#include <QStandardPaths>
 
 #include <utility>
 #include <QJsonDocument>
@@ -586,6 +587,14 @@ private:
     bool m_failed = false;
 };
 
+/// Where the renderer unpacks a scene's music and videos: a folder per
+/// wallpaper folder, named as it is (SceneSounds in sceneview.cpp).
+QString unpackedScenes()
+{
+    return QStandardPaths::writableLocation(QStandardPaths::CacheLocation)
+           + QStringLiteral("/scenes");
+}
+
 } // namespace
 
 bool WallpaperCore::holds(const QString &condition, const QVariantMap &values)
@@ -765,6 +774,33 @@ QList<Wallpaper> WallpaperCore::scan(const QStringList &steamRoots)
 void WallpaperCore::rescan()
 {
     rescan(steamRoots());
+    // Only for the real library: a test hands rescan() roots of its own.
+    forgetUnpacked(m_wallpapers, unpackedScenes());
+}
+
+// A scene's sounds and videos are written out of its package the first time
+// it plays -- an MP4 cannot be read through a pipe -- and kept, so the next
+// time is quick. Nothing took them away again: a wallpaper given back left
+// them behind for good, 405 MB for one thunderstorm.
+void WallpaperCore::forgetUnpacked(const QList<Wallpaper> &wallpapers, const QString &unpacked)
+{
+    if (wallpapers.isEmpty())
+        return;
+    QSet<QString> kept;
+    for (const Wallpaper &one : wallpapers) {
+        if (one.source.isLocalFile())
+            kept.insert(QFileInfo(one.source.toLocalFile()).dir().dirName());
+        kept.insert(QFileInfo(one.preview.toLocalFile()).dir().dirName());
+    }
+    const QDir cache(unpacked);
+    for (const QString &name : cache.entryList(QDir::Dirs | QDir::NoDotAndDotDot)) {
+        if (kept.contains(name))
+            continue;
+        qCInfo(lcScan) << "letting go of what was unpacked for" << name
+                       << "-- it is not installed any more";
+        if (!QDir(cache.filePath(name)).removeRecursively())
+            qCWarning(lcScan) << "could not delete all of" << cache.filePath(name);
+    }
 }
 
 void WallpaperCore::rescan(const QStringList &steamRoots)
@@ -856,6 +892,8 @@ bool WallpaperCore::discard(const QString &id)
 
     qCInfo(lcScan) << "deleting" << folder.absolutePath();
     const bool gone = QDir(folder).removeRecursively();
+    // And what was unpacked out of it, which is the cache's and not Steam's.
+    QDir(unpackedScenes() + QLatin1Char('/') + id).removeRecursively();
     if (!gone)
         qCWarning(lcScan) << "could not delete all of" << folder.absolutePath();
 

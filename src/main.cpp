@@ -26,6 +26,11 @@
 #include <QtWebEngineQuick>
 #include <algorithm>
 #include <QQuickWebEngineProfile>
+#include <QSocketNotifier>
+
+#include <csignal>
+#include <sys/socket.h>
+#include <unistd.h>
 
 namespace {
 
@@ -54,6 +59,45 @@ public:
         return network;
     }
 };
+
+/// The two ends of the line a signal is passed down: the handler writes
+/// to the first, and the event loop hears the second.
+int signalLine[2] = {-1, -1};
+
+void heard(int)
+{
+    // Only what is safe inside a signal handler: one byte down a socket.
+    const char one = 1;
+    [[maybe_unused]] const ssize_t written = ::write(signalLine[0], &one, 1);
+}
+
+/// Ends the program the way Quit does when it is told to by a signal --
+/// a logout, `systemctl stop`, the `pkill` an update ends the old copy
+/// with. Left to the default, a signal ended it on the spot: no destructor
+/// ran, so the KWin scripts it had loaded were left running in KWin and
+/// their files in /tmp, twenty of them in one afternoon of tests
+/// (1 December). Qt's own way: a socket pair and a notifier, since a
+/// handler may not touch Qt.
+void quitOnSignals(QCoreApplication &app)
+{
+    if (::socketpair(AF_UNIX, SOCK_STREAM, 0, signalLine) != 0) {
+        qWarning("wallflux: no line for signals; a signal will end WallFlux untidily");
+        return;
+    }
+    auto *notifier = new QSocketNotifier(signalLine[1], QSocketNotifier::Read, &app);
+    QObject::connect(notifier, &QSocketNotifier::activated, &app, [notifier] {
+        notifier->setEnabled(false);
+        char one;
+        [[maybe_unused]] const ssize_t read = ::read(signalLine[1], &one, 1);
+        QCoreApplication::quit();
+    });
+    struct sigaction action = {};
+    action.sa_handler = heard;
+    sigemptyset(&action.sa_mask);
+    action.sa_flags = SA_RESTART;
+    for (const int which : {SIGTERM, SIGINT, SIGHUP})
+        ::sigaction(which, &action, nullptr);
+}
 
 } // namespace
 
@@ -206,5 +250,6 @@ int main(int argc, char *argv[])
     if (app.arguments().contains(QStringLiteral("--show")))
         QMetaObject::invokeMethod(root, "showPicker", Qt::QueuedConnection);
 
+    quitOnSignals(app);
     return app.exec();
 }
