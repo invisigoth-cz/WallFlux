@@ -3109,6 +3109,27 @@ registering there is no longer to be reminded of.
 **Done on 24 November: a wallpaper on each monitor** (see What works today),
 released in 0.43.0 after the user tried it on the laptop with a monitor.
 
+**Added by the user on 1 December, end of the day -- take these first:**
+
+- **Settings › General › Check for updates still says it asks once**:
+  "Asks GitHub once, the first time the window opens after WallFlux
+  starts" (`SettingsView.qml`, the card's `about`). Since 0.48.2 it asks
+  each time the window opens, at most every fifteen minutes
+  (`Updater::checkIfDue`). Say so, in both languages.
+- **The Uninstall button reads "Uninstall…" / "Odinstalovat…"**: the
+  user calls the three dots a mistake. Take them off (and the catalogue's
+  entry with them).
+- **Controls should say how updating and uninstalling now go**: the
+  Updates of WallFlux guide card mentions both in a line each; the user
+  wants the process told -- when WallFlux asks GitHub (each opening, every
+  fifteen minutes at most), what Update does step by step, what Uninstall
+  does step by step (pacman's question and the password, WallFlux quits,
+  the switch for its own files, the wallpapers staying in Steam).
+- **Small reservations about 0.48.x** the user said they would bring
+  later -- ask for them.
+- **Stargate and the wallpaper under Plasma: not yet** (the user's word of
+  1 December). Offer it last.
+
 **Added by the user on 30 November, evening, to be offered with the rest:**
 
 - Done on 1 December: **the details panel slid out late and less
@@ -3166,9 +3187,12 @@ released in 0.43.0 after the user tried it on the laptop with a monitor.
   recording the flare's dots drift slowly round a point above the object's
   origin, which says Wallpaper Engine turns the layer about a pivot the
   script finds non-zero.
-- **The grid**, to be optimised.
-- **WallFlux itself, checked**: speed, size, installing, uninstalling,
-  what it takes of the machine.
+- **The grid**: closed by the user (23 November and again 1 December);
+  do not offer it.
+- Done: **WallFlux itself, checked.** Installing checked by the user
+  earlier, what it takes of the machine closed by the user; uninstalling
+  and the size measured on 1 December (see the trap about what the
+  renderer unpacks) and Uninstall added to Settings in 0.48.2.
 - **On the laptop** (AMD A8-6410, Radeon R5, 2014, 1366x768): the battery
   and a second monitor, with the user -- both done on 23 November (the
   battery drops to Low as it should; the monitor, an ENC CS2420 at
@@ -3202,7 +3226,22 @@ filters' sections in one order (0.39.2), the three wallpapers' minor issues
      live and pausing for another program's focus were confirmed by eye on
      10 November.
 
-1. **The wallpaper backlog of 9 November** (memory `backlog-tapet-9-11`):
+1. **The wallpaper backlog of 9 November** (memory `backlog-tapet-9-11`).
+   **Where the formats nothing here uses are, read on 1 December** in
+   Wallpaper Engine's stock presets (`assets/presets/`): an instance's
+   `brightness` is the Lightning preset's (`thunderbolt`, 5.0);
+   `controlpointangle*` the Water and Magic presets'; `movement` with bit
+   0 of its `flags` the Rain splashes' (`rain_splashes_droplets`) and Water
+   impact's. None is in the library or in the wallpapers removed from it.
+   Workshop wallpapers likely to carry them, by their names: thunderstorm
+   scenes with lightning (Oriental Thunderstorm | 4K 2471321039, Soothing
+   Thunderstorm 2311768451), magical orbs (Forest Magical Orb 3123999732,
+   Magical Elvish Orb 3126700625), rain with splashes (Saber in the rain
+   with splash effects 2068664873). Which carry the Lens Flare preset
+   2081838461 (Blue Dawn's) was not found: the workshop's item pages say
+   "Required items", but Steam answered 429 after a dozen; candidates by
+   name are 2709850254, 2710768331, 1450038066, 1302449230, 1166252887.
+   The rest of item 1, as it stood:
    all closed by 30 November (see Wallpapers against Windows above); formats nothing here uses yet (`controlpointangle*`,
    `brightness`, `movement` flags bit 0, `alphafade` and `oscillate*`
    against Wallpaper Engine, what scene scripts cannot reach); Blue Dawn's hand
