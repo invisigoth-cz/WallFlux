@@ -6,6 +6,20 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- **The panel about a wallpaper also goes away the moment its card is
+  clicked**, in the library and the Steam tab, where it waited four tenths
+  of a second. A double click leaves the panel as its first click put it.
+
+### Fixed
+
+- **A double click on a wallpaper no longer jerks the panel**: the
+  wallpaper starts once the panel has finished sliding, a fifth of a second
+  at most, instead of in the middle of it.
+- **A double click is not lost** when the cards moving under it put its
+  second click between two of them.
+
 ## [0.48.0] — 2026-12-01
 
 ### Fixed

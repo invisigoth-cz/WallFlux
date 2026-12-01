@@ -532,11 +532,11 @@ Steam has already filled, and nothing of Steam's has to be running for that.
   does the cross in the picture's top right corner, back since 10 November
   at the user's asking, with the heart in the top left (`closeAsked`). It slides rather than appearing, two tenths of a second of
   width, with its contents held at their full width and cut off by the
-  edge so that nothing inside is squashed on the way. In the library it
-  opens at the first click (1 December; it used to wait out the 400 ms of
-  the double click, and that wait was the delay the user saw), and only
-  putting it away by clicking its own card waits, since that click may be
-  the first of a double click on it. Inside: the picture, the
+  edge so that nothing inside is squashed on the way. In both tabs a
+  click opens it, or puts it away on its own card, at once (1 December; it
+  used to wait out the 400 ms of the double click first, and that wait was
+  the delay the user saw), and a double click leaves it as its first click
+  put it. Inside: the picture, the
   name, and
   under that a button saying who made it -- their avatar, their name and a
   magnifier -- which turns the workshop grid into everything else they
@@ -2483,17 +2483,33 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
   the desktop's double-click time.
 
   **And by where the pointer is, not by which card is under it** (1
-  December). The panel opens at the first click and every card shrinks
-  as it slides, so the second press often lands on the card beside the
-  first, or between two. A second click within the time and the desktop's
-  double-click distance of the first is the second half (`secondOfTwo`),
-  and a `doubleClicked` from any card while one is being counted means the
-  card the first click picked out (`appliedTwice`): Qt only calls two
-  presses a double click when they were in the same place. Measured with
-  `TestEvent` in a virtual KWin, the panel opening under a double click:
-  the right wallpaper played with nothing at all under the point by then.
-  Until then the panel waited 400 ms before moving, so nothing moved under
-  the pointer -- and that wait was the delay after every click.
+  December). A click acts at once -- the panel opens, or shuts on its own
+  card -- and every card changes size as it slides, so the second press
+  often lands on the card beside the first, or in the margin between two
+  (a `MouseArea` filling each cell behind its card catches it there). A
+  second click within the time and the desktop's double-click distance of
+  the first is the second half (`secondOfTwo`), and a `doubleClicked` from
+  any card while one is being counted means the card the first click
+  picked out (`appliedTwice`): Qt only calls two presses a double click
+  when they were in the same place. So a double click leaves the panel as
+  its first click put it and plays the wallpaper -- the user's choice of
+  1 December over waiting, and over the panel jumping back.
+
+  **And the wallpaper starts once the panel is still** (`playWhenStill`).
+  Putting one on the desktop builds a scene, a page or a player on the
+  GUI thread: 150 ms for Augmentation, 735 for Dark Core in a virtual
+  KWin, and in the middle of the slide that stopped the panel and the
+  cards -- the jerk the user saw on a double click. Now it comes at most a
+  fifth of a second later and nothing is moving when it does.
+
+  **Test a double click with real pauses**: `TestEvent.mousePress`,
+  `mouseRelease`, then after a timer `mousePress`, `mouseDoubleClick`,
+  `mouseRelease`. `mouseDoubleClickSequence`'s delay is put into the
+  events' time stamps and not waited, so all four arrive before a frame
+  is drawn, and with the panel moving under them the second press went
+  nowhere at all -- nothing a person can do. Measured that way with gaps of
+  80 to 250 ms, panel open or shut, on the card it is about or another:
+  the right wallpaper every time.
 
   **And a double click never reaches that counting.** Qt delivers the
   second press as `doubleClicked`, not as a second `clicked`, so it goes
@@ -2502,8 +2518,7 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
   wallpaper started, the panel did what that first click had decided. With
   the panel open on the card being double clicked, that decision was
   "shut", so playing a wallpaper closed the panel by itself. `apply()`
-  stops the timer, which is what makes a double click mean one thing only
-  -- and shutting is the one decision that still waits for the timer.
+  stops the timer, which is what makes a double click mean one thing only.
   Both paths have to exist: where a model rebuild destroys the delegate
   between the presses, the second press lands on a new object which sees a
   first click and `doubleClicked` never comes at all.
@@ -2514,10 +2529,9 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
   told by the place as in the library. Until then a click out there waited
   the four tenths out and `doubleClicked` cancelled it, so that a double
   click did nothing at all; the user chose the panel opening at once over
-  that. Only shutting the panel by clicking its own card still waits, in
-  both tabs. Checked with `TestEvent` in a virtual KWin against the
-  running Steam: a click, a double click on another card, on the open one,
-  a click on the open one, and a double click while the cards move.
+  that. Shutting it on its own card is at once too, since the same day.
+  Checked with `TestEvent` in a virtual KWin against the running Steam: a
+  click, a click on the open one, and a double click while the cards move.
 
 - **A ring round a card is a second frame, and it takes the name in with
   it.** The preview already has a band, so an arrow-key highlight drawn as

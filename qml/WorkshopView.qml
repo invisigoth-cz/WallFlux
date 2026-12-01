@@ -78,21 +78,11 @@ Item {
     /// (the library's rule, `secondOfTwo` in Picker.qml).
     property point lastClickAt
 
-    /// A click on a card opens the panel on it at once (1 December, the
-    /// user's word; it used to wait four tenths of a second first). A
-    /// double click there still asks for nothing -- nothing in this tab is
-    /// ours to play -- so its second click is simply let go.
-    ///
-    /// Only putting the panel away by clicking its own card waits out the
-    /// double click: shut at once, a double click on the card being read
-    /// about would take the panel away and bring it back, which reads as a
-    /// flinch.
-    Timer {
-        id: oneClick
-
-        interval: Application.styleHints.mouseDoubleClickInterval
-        onTriggered: shown.open = false
-    }
+    /// A click on a card opens the panel on it at once, or shuts it on the
+    /// card it is about (1 December, the user's word; it used to wait four
+    /// tenths of a second first). A double click there asks for nothing --
+    /// nothing in this tab is ours to play -- so its second click is let go
+    /// and the panel stays as the first one put it, as in the library.
 
     /// Whether the click at `at` is the second of a double click.
     function secondOfTwo(at) {
@@ -117,18 +107,12 @@ Item {
         }
         workshop.lastClickAt = at;
         clickGap.restart();
-        if (shown.open && item && workshop.inspected
-                && workshop.inspected.id === item.id) {
-            oneClick.restart();
-            return;
-        }
         workshop.inspect(item);
     }
 
-    /// And a second click, which takes back a first one that was putting
-    /// the panel away.
+    /// And a second click, which is the end of a double click and asks for
+    /// nothing.
     function neverMind() {
-        oneClick.stop();
         clickGap.stop();
     }
 

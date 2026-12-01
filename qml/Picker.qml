@@ -1212,8 +1212,8 @@ ApplicationWindow {
         steam.item.everythingBy(known.owner);
     }
 
-    /// Which card was clicked last, where, and the wait that tells one
-    /// click from two.
+    /// Which card was clicked last, where, and the time within which a
+    /// second click makes it a double click.
     ///
     /// The double click is counted here rather than left to the card,
     /// because the card may not live long enough to count it: the grid's
@@ -1222,32 +1222,26 @@ ApplicationWindow {
     /// press then lands on a different object, which sees a first click.
     ///
     /// **And it is counted by where the pointer is, not by which card is
-    /// under it** (1 December). The panel opens at the first click, and
-    /// opening it shrinks every card, so the second press of a double
-    /// click often lands on the card beside the first. A second click in
-    /// the same place within the double-click time is the second half of
-    /// a double click whatever card is there now -- the same rule the
-    /// desktop itself uses. Until then the panel waited 400 ms before it
-    /// started to move, so that nothing moved under the pointer, and that
-    /// wait was the delay the user saw after every click.
+    /// under it** (1 December). A click acts at once -- it opens the panel,
+    /// or shuts it on the card it is about -- and the panel moving shrinks
+    /// every card, so the second press of a double click often lands on the
+    /// card beside the first, or between two (`gaps` below). A second click
+    /// in the same place within the double-click time is the second half of
+    /// a double click whatever is there now -- the same rule the desktop
+    /// itself uses. Until 0.48.0 the panel waited 400 ms before it moved,
+    /// so that nothing moved under the pointer, and that wait was the delay
+    /// the user saw after every click.
+    ///
+    /// A double click therefore leaves the panel as its first click put
+    /// it, and plays the wallpaper (the user's choice of 1 December, over
+    /// waiting and over the panel jumping back).
     property string lastChosen: ""
     property point lastClickAt
-
-    /// Whether the click being counted is a click on the card the panel
-    /// is already about, which puts the panel away -- once it is clear that
-    /// no second click is coming. That one alone still waits: put away at
-    /// once, a double click on the card being read about would shut the
-    /// panel and open it again a moment later.
-    property bool closing: false
 
     Timer {
         id: secondClick
 
         interval: Application.styleHints.mouseDoubleClickInterval
-        onTriggered: {
-            if (picker.closing)
-                details.open = false;
-        }
     }
 
     /// Whether a click at `at` is the second of a double click begun by
@@ -1262,25 +1256,24 @@ ApplicationWindow {
     }
 
     /// What a click on a card means: the first picks it out and opens the
-    /// panel on it, a second one in the same place puts it on the desktop
-    /// -- and a click on the one the panel is already about shuts the
-    /// panel again.
+    /// panel on it -- or shuts the panel, on the card it is already about
+    /// -- and a second one in the same place puts it on the desktop.
     function chooseOrApply(id, at) {
         if (picker.secondOfTwo(id, at)) {
-            picker.apply(picker.lastChosen);
+            picker.appliedTwice(picker.lastChosen);
             return;
         }
 
         picker.lastChosen = id;
         picker.lastClickAt = at;
-        picker.closing = details.open && !!picker.inspected
-                         && picker.inspected.id === id;
         // The ring goes where the click landed either way: it says which
         // card the keyboard is on, which is still true with the panel
         // shut. What is in the panel is left alone while it slides away,
         // so it does not empty itself out on the way.
         picker.ringOn = id;
-        if (!picker.closing) {
+        if (details.open && !!picker.inspected && picker.inspected.id === id) {
+            details.open = false;
+        } else {
             picker.inspect(id);
             details.open = true;
             picker.lookUpAuthor(id);
@@ -1288,13 +1281,37 @@ ApplicationWindow {
         secondClick.restart();
     }
 
+    /// The wallpaper a double click asked for, held while the panel its
+    /// first click moved is still sliding. Putting a wallpaper on the
+    /// desktop builds a scene, a page or a player on this thread, and in
+    /// the middle of the slide that stopped the panel and the cards for a
+    /// frame or more: the jerk the user saw. A fifth of a second at most.
+    property string playWhenStill: ""
+
+    Connections {
+        target: details
+
+        function onSlideChanged() {
+            if (picker.playWhenStill === "" || details.slide !== (details.open ? 1 : 0))
+                return;
+            const id = picker.playWhenStill;
+            picker.playWhenStill = "";
+            picker.apply(id);
+        }
+    }
+
     /// A double click on a card. Qt says so on the second press, to
-    /// whichever card is under it by then -- which, with the panel opening
+    /// whichever card is under it by then -- which, with the panel moving
     /// in between, is not always the card the first press was on. Qt only
     /// calls two presses a double click when they were in the same place,
     /// so the card meant is the one the first click picked out.
     function appliedTwice(id) {
-        picker.apply(secondClick.running ? picker.lastChosen : id);
+        const meant = secondClick.running ? picker.lastChosen : id;
+        secondClick.stop();
+        if (details.slide !== (details.open ? 1 : 0))
+            picker.playWhenStill = meant;
+        else
+            picker.apply(meant);
     }
 
     /// Shows one wallpaper in the panel. One click says which wallpaper
@@ -3232,6 +3249,21 @@ ApplicationWindow {
                                     // Over its neighbours, or they would cover
                                     // the glow on two sides.
                                     z: shownCard.current ? 1 : 0
+
+                                    // The margin round the card. The panel
+                                    // moving at a first click shrinks every
+                                    // card, and the second press of a double
+                                    // click can land here, between two: it
+                                    // still plays what the first one chose.
+                                    // Nothing else is done here.
+                                    MouseArea {
+                                        anchors.fill: parent
+                                        onClicked: (mouse) => {
+                                            if (picker.secondOfTwo("", mapToItem(null, mouse.x, mouse.y)))
+                                                picker.appliedTwice(picker.lastChosen);
+                                        }
+                                        onDoubleClicked: picker.appliedTwice(cell.modelData.id)
+                                    }
 
                                     WallpaperCard {
                                         id: shownCard
