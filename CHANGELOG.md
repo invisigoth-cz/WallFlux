@@ -6,6 +6,16 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.48.3] — 2026-12-01
+
+### Changed
+
+- **Settings says how updating and uninstalling go.** Check for updates no
+  longer claims to ask GitHub once: it asks each time the window opens, at
+  most every quarter of an hour, as it has since 0.48.2. Controls tells
+  both step by step -- the questions, the password, what WallFlux does and
+  what stays. The Uninstall button lost its three dots.
+
 ## [0.48.2] — 2026-12-01
 
 ### Added
@@ -2087,7 +2097,8 @@ The first attempt: a renderer of its own in Rust and OpenGL, reading
 Wallpaper Engine's `.tex` and scene formats and drawing the scenes directly.
 Tagged for the record, and not continued — see 0.2.0.
 
-[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.48.2...HEAD
+[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.48.3...HEAD
+[0.48.3]: https://github.com/invisigoth-cz/WallFlux/compare/v0.48.2...v0.48.3
 [0.48.2]: https://github.com/invisigoth-cz/WallFlux/compare/v0.48.1...v0.48.2
 [0.48.1]: https://github.com/invisigoth-cz/WallFlux/compare/v0.48.0...v0.48.1
 [0.48.0]: https://github.com/invisigoth-cz/WallFlux/compare/v0.47.1...v0.48.0

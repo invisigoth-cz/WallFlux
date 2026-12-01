@@ -1529,6 +1529,11 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <translation>Vyšel WallFlux %1, tohle je %2. Aktualizovat otevře terminál, zeptá se, zda pokračovat, řekne si o heslo, sestaví novou verzi a znovu ji spustí. Nebo vlož řádek do terminálu sám.</translation>
     </message>
     <message>
+        <location filename="../qml/SettingsView.qml" line="608"/>
+        <source>Asks GitHub each time the window opens, at most once a quarter of an hour, and only says so. Nothing is installed until Update is pressed.</source>
+        <translation>Zeptá se GitHubu při každém otevření okna, nejvýš jednou za čtvrt hodiny, a jen to oznámí. Nic se nenainstaluje, dokud nestiskneš Aktualizovat.</translation>
+    </message>
+    <message>
         <location filename="../qml/SettingsView.qml" line="645"/>
         <source>Uninstall WallFlux</source>
         <translation>Odinstalovat WallFlux</translation>
@@ -1537,11 +1542,6 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <location filename="../qml/SettingsView.qml" line="646"/>
         <source>Takes WallFlux off this computer in a terminal, the way Update puts it on. The wallpapers stay in Steam.</source>
         <translation>Odebere WallFlux z tohoto počítače v terminálu, stejně jako ho Aktualizovat instaluje. Tapety zůstanou ve Steamu.</translation>
-    </message>
-    <message>
-        <location filename="../qml/SettingsView.qml" line="650"/>
-        <source>Uninstall…</source>
-        <translation>Odinstalovat…</translation>
     </message>
     <message>
         <location filename="../qml/SettingsView.qml" line="1100"/>
@@ -1594,48 +1594,49 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
 • Okno přes jeden monitor nebo jiný program s klávesnicí na něm zastaví jen ten monitor, nebo všechny, podle Výkonu.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1230"/>
-        <source>• The i in the footer says which version this is. It turns yellow when a newer one is out, and a click on it opens General.
-• Update there opens a terminal: it asks whether to go ahead and asks for your password, builds the new version on this computer, which takes a few minutes, and starts WallFlux again.
-• Check for updates (General) switches the asking off.
-• Uninstall WallFlux (General) takes it off the same way, in a terminal, and its settings and cache with it if you like; the wallpapers stay in Steam.</source>
-        <translation>• Ikona i v patičce říká, jaká verze je nainstalovaná. Když vyjde novější, zežloutne a kliknutí na ni otevře Obecné.
-• Aktualizovat tam otevře terminál: zeptá se, zda pokračovat, řekne si o heslo, sestaví novou verzi na tomto počítači, což trvá pár minut, a WallFlux znovu spustí.
-• Kontrolovat aktualizace (Obecné) dotazování vypne.
-• Odinstalovat WallFlux (Obecné) ho stejným způsobem v terminálu odebere, a když chceš, i s nastavením a cache; tapety zůstanou ve Steamu.</translation>
-    </message>
-    <message>
-        <location filename="../qml/SettingsView.qml" line="1421"/>
+        <location filename="../qml/SettingsView.qml" line="1430"/>
         <source>Uninstall WallFlux?</source>
         <translation>Odinstalovat WallFlux?</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1429"/>
+        <location filename="../qml/SettingsView.qml" line="1438"/>
         <source>A terminal opens, asks whether to remove the package and asks for your password. Once it is gone, WallFlux quits and the desktop gets its own wallpaper back.</source>
         <translation>Otevře se terminál, zeptá se, zda balíček odebrat, a řekne si o heslo. Jakmile je pryč, WallFlux se ukončí a plocha dostane zpět svou vlastní tapetu.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1439"/>
+        <location filename="../qml/SettingsView.qml" line="1451"/>
         <source>Delete its settings, playlists, profiles and cache too</source>
         <translation>Smazat i jeho nastavení, playlisty, profily a cache</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1446"/>
+        <location filename="../qml/SettingsView.qml" line="1464"/>
         <source>The wallpapers are Steam&apos;s and stay where they are.</source>
         <translation>Tapety patří Steamu a zůstanou, kde jsou.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1454"/>
+        <location filename="../qml/SettingsView.qml" line="1472"/>
         <source>Konsole could not be opened. To uninstall, paste this line into a terminal.</source>
         <translation>Konsole nešla otevřít. Pro odinstalaci vlož tento řádek do terminálu.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1473"/>
+        <location filename="../qml/SettingsView.qml" line="650"/>
+        <location filename="../qml/SettingsView.qml" line="1491"/>
         <source>Uninstall</source>
         <translation>Odinstalovat</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1485"/>
+        <location filename="../qml/SettingsView.qml" line="1230"/>
+        <source>• The i in the footer says which version this is. It turns yellow when a newer one is out, and a click on it opens General.
+• WallFlux asks GitHub about a newer version each time its window opens, at most once a quarter of an hour. Check for updates (General) switches the asking off.
+• Update (General) opens a terminal. It asks whether to go ahead and asks for your password, perhaps twice; fetches Valve&apos;s Steamworks SDK if it is missing; builds the new version on this computer, which takes a few minutes; and then quits WallFlux and starts the new one. The terminal stays open until a key is pressed.
+• Uninstall WallFlux (General) asks first whether its settings, playlists, profiles and cache go too. Then a terminal opens: pacman asks whether to remove the package and asks for your password. Once it is gone, WallFlux quits, its files are deleted if you said so, and the desktop gets its own wallpaper back. A no in the terminal leaves everything as it was. The wallpapers are Steam&apos;s and stay.</source>
+        <translation>• Ikona i v patičce říká, jaká verze je nainstalovaná. Když vyjde novější, zežloutne a kliknutí na ni otevře Obecné.
+• WallFlux se GitHubu ptá na novou verzi při každém otevření okna, nejvýš jednou za čtvrt hodiny. Kontrolovat aktualizace (Obecné) dotazování vypne.
+• Aktualizovat (Obecné) otevře terminál. Zeptá se, zda pokračovat, a řekne si o heslo, možná dvakrát; když chybí Steamworks SDK od Valve, stáhne ho; sestaví novou verzi na tomto počítači, což trvá pár minut; pak WallFlux ukončí a spustí ten nový. Terminál zůstane otevřený, dokud nestiskneš klávesu.
+• Odinstalovat WallFlux (Obecné) se nejdřív zeptá, jestli smazat i jeho nastavení, playlisty, profily a cache. Pak se otevře terminál: pacman se zeptá, zda balíček odebrat, a řekne si o heslo. Jakmile je pryč, WallFlux se ukončí, jeho soubory se smažou, pokud sis to přál, a plocha dostane zpět svou vlastní tapetu. Odpověď ne v terminálu nechá vše, jak bylo. Tapety patří Steamu a zůstanou.</translation>
+    </message>
+    <message>
+        <location filename="../qml/SettingsView.qml" line="1503"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>
@@ -1775,11 +1776,6 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <location filename="../qml/SettingsView.qml" line="558"/>
         <source>Update</source>
         <translation>Aktualizovat</translation>
-    </message>
-    <message>
-        <location filename="../qml/SettingsView.qml" line="608"/>
-        <source>Asks GitHub once, the first time the window opens after WallFlux starts, and only says so. Nothing is installed until Update is pressed.</source>
-        <translation>Zeptá se GitHubu jednou, když se po spuštění WallFluxu poprvé otevře okno, a jen to oznámí. Nic se nenainstaluje, dokud nestiskneš Aktualizovat.</translation>
     </message>
     <message>
         <location filename="../qml/SettingsView.qml" line="780"/>
@@ -1968,7 +1964,7 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
 • Kvalita v panelu nastaví jen tuto tapetu jinak, než říká Výkon / Zobrazení v Nastavení – těžká scéna na Nízkou, zatímco ostatní zůstanou na Vysoké.</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsView.qml" line="1297"/>
+        <location filename="../qml/SettingsView.qml" line="1304"/>
         <source>Desktop&apos;s</source>
         <translation>Systémové</translation>
     </message>

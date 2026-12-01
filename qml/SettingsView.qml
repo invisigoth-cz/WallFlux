@@ -605,8 +605,8 @@ Item {
                 Setting {
                     home: 0
                     title: qsTr("Check for updates")
-                    about: qsTr("Asks GitHub once, the first time the window opens after WallFlux "
-                                + "starts, and only says so. Nothing is installed until Update is pressed.")
+                    about: qsTr("Asks GitHub each time the window opens, at most once a quarter of an "
+                                + "hour, and only says so. Nothing is installed until Update is pressed.")
 
                     Toggle {
                         value: view.picker.checkUpdates
@@ -647,7 +647,7 @@ Item {
                                 + "it on. The wallpapers stay in Steam.")
 
                     RoundedButton {
-                        text: qsTr("Uninstall…")
+                        text: qsTr("Uninstall")
                         icon.name: "edit-delete"
                         accent: Look.negative
                         onClicked: uninstalling.open()
@@ -1229,13 +1229,20 @@ Item {
                     title: qsTr("Updates of WallFlux")
                     about: qsTr("• The i in the footer says which version this is. It turns yellow "
                                 + "when a newer one is out, and a click on it opens General.\n"
-                                + "• Update there opens a terminal: it asks whether to go ahead and asks "
-                                + "for your password, builds the new version on this computer, which "
-                                + "takes a few minutes, and starts WallFlux again.\n"
-                                + "• Check for updates (General) switches the asking off.\n"
-                                + "• Uninstall WallFlux (General) takes it off the same way, in a "
-                                + "terminal, and its settings and cache with it if you like; the "
-                                + "wallpapers stay in Steam.")
+                                + "• WallFlux asks GitHub about a newer version each time its window "
+                                + "opens, at most once a quarter of an hour. Check for updates (General) "
+                                + "switches the asking off.\n"
+                                + "• Update (General) opens a terminal. It asks whether to go ahead and "
+                                + "asks for your password, perhaps twice; fetches Valve's Steamworks SDK "
+                                + "if it is missing; builds the new version on this computer, which takes "
+                                + "a few minutes; and then quits WallFlux and starts the new one. The "
+                                + "terminal stays open until a key is pressed.\n"
+                                + "• Uninstall WallFlux (General) asks first whether its settings, "
+                                + "playlists, profiles and cache go too. Then a terminal opens: pacman "
+                                + "asks whether to remove the package and asks for your password. Once it "
+                                + "is gone, WallFlux quits, its files are deleted if you said so, and the "
+                                + "desktop gets its own wallpaper back. A no in the terminal leaves "
+                                + "everything as it was. The wallpapers are Steam's and stay.")
                 }
             }
         }

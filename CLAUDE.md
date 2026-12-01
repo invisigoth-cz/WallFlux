@@ -3111,22 +3111,12 @@ released in 0.43.0 after the user tried it on the laptop with a monitor.
 
 **Added by the user on 1 December, end of the day -- take these first:**
 
-- **Settings › General › Check for updates still says it asks once**:
-  "Asks GitHub once, the first time the window opens after WallFlux
-  starts" (`SettingsView.qml`, the card's `about`). Since 0.48.2 it asks
-  each time the window opens, at most every fifteen minutes
-  (`Updater::checkIfDue`). Say so, in both languages.
-- **The Uninstall button reads "Uninstall…" / "Odinstalovat…"**: the
-  user calls the three dots a mistake. Take them off (and the catalogue's
-  entry with them).
-- **Controls should say how updating and uninstalling now go**: the
-  Updates of WallFlux guide card mentions both in a line each; the user
-  wants the process told -- when WallFlux asks GitHub (each opening, every
-  fifteen minutes at most), what Update does step by step, what Uninstall
-  does step by step (pacman's question and the password, WallFlux quits,
-  the switch for its own files, the wallpapers staying in Steam).
-- **Small reservations about 0.48.x** the user said they would bring
-  later -- ask for them.
+- Done on 1 December, next session: **the texts of updating and
+  uninstalling** -- Check for updates says each opening, at most every
+  quarter of an hour; Uninstall has no dots; Controls tells both step by
+  step. Released in 0.48.3.
+- Closed on 1 December, next session: **small reservations about 0.48.x**
+  -- the user's word, nothing more to bring.
 - **Stargate and the wallpaper under Plasma: not yet** (the user's word of
   1 December). Offer it last.
 
