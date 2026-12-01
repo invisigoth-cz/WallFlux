@@ -24,7 +24,7 @@ Item {
     /// Asked for when this card is clicked, whether it can be played or
     /// not: one that cannot be put on the desktop can still be read about
     /// and given back.
-    signal chose(string id, int modifiers)
+    signal chose(string id, int modifiers, point at)
 
     /// Asked for when it is clicked twice, which is what puts a wallpaper
     /// on the desktop. One click used to do it, and with a panel to fill
@@ -203,7 +203,7 @@ Item {
         Behavior on band {
             ColorAnimation { duration: 150 }
         }
-        onClicked: (modifiers) => card.chose(card.wallpaper.id, modifiers)
+        onClicked: (modifiers, at) => card.chose(card.wallpaper.id, modifiers, at)
         onDoubleClicked: card.applied(card.wallpaper.id)
     }
 

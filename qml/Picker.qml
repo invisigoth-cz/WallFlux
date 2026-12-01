@@ -26,6 +26,7 @@ import "selection.js" as Selection
 ApplicationWindow {
     id: picker
 
+
     /// What was clicked. Never emitted for a wallpaper that cannot be played.
     signal chose(string id)
 
@@ -1211,8 +1212,8 @@ ApplicationWindow {
         steam.item.everythingBy(known.owner);
     }
 
-    /// Which card was clicked last, and the wait that tells one click from
-    /// two.
+    /// Which card was clicked last, where, and the wait that tells one
+    /// click from two.
     ///
     /// The double click is counted here rather than left to the card,
     /// because the card may not live long enough to count it: the grid's
@@ -1220,51 +1221,80 @@ ApplicationWindow {
     /// rebuild destroys every delegate and builds new ones. The second
     /// press then lands on a different object, which sees a first click.
     ///
-    /// And the panel waits out that gap before it opens, because opening
-    /// it takes the grid from three columns to two -- every card but the
-    /// first moves, and a card that moves out from under the pointer
-    /// cannot be clicked a second time. The ring moves at once, so the
-    /// first click is still answered immediately.
+    /// **And it is counted by where the pointer is, not by which card is
+    /// under it** (1 December). The panel opens at the first click, and
+    /// opening it shrinks every card, so the second press of a double
+    /// click often lands on the card beside the first. A second click in
+    /// the same place within the double-click time is the second half of
+    /// a double click whatever card is there now -- the same rule the
+    /// desktop itself uses. Until then the panel waited 400 ms before it
+    /// started to move, so that nothing moved under the pointer, and that
+    /// wait was the delay the user saw after every click.
     property string lastChosen: ""
+    property point lastClickAt
 
-    /// What the click being counted will do once it is clear that no
-    /// second one is coming: open the panel, or put it away again.
-    property bool opening: true
+    /// Whether the click being counted is a click on the card the panel
+    /// is already about, which puts the panel away -- once it is clear that
+    /// no second click is coming. That one alone still waits: put away at
+    /// once, a double click on the card being read about would shut the
+    /// panel and open it again a moment later.
+    property bool closing: false
 
     Timer {
         id: secondClick
 
-        interval: 400
-        onTriggered: details.open = picker.opening
+        interval: Application.styleHints.mouseDoubleClickInterval
+        onTriggered: {
+            if (picker.closing)
+                details.open = false;
+        }
     }
 
-    /// What a click on a card means: the first picks it out, a second one
-    /// on the same card puts it on the desktop -- and a click on the one
-    /// the panel is already about shuts the panel again.
-    ///
-    /// Closing waits out the same 400 ms as opening, and for the same
-    /// reason: it moves every card too, and a card that moves out from
-    /// under the pointer cannot be clicked a second time.
-    function chooseOrApply(id) {
-        if (id === picker.lastChosen && secondClick.running) {
-            secondClick.stop();
-            picker.apply(id);
+    /// Whether a click at `at` is the second of a double click begun by
+    /// the one being counted.
+    function secondOfTwo(id, at) {
+        if (!secondClick.running)
+            return false;
+        const near = Application.styleHints.mouseDoubleClickDistance;
+        return id === picker.lastChosen
+            || (Math.abs(at.x - picker.lastClickAt.x) <= near
+                && Math.abs(at.y - picker.lastClickAt.y) <= near);
+    }
+
+    /// What a click on a card means: the first picks it out and opens the
+    /// panel on it, a second one in the same place puts it on the desktop
+    /// -- and a click on the one the panel is already about shuts the
+    /// panel again.
+    function chooseOrApply(id, at) {
+        if (picker.secondOfTwo(id, at)) {
+            picker.apply(picker.lastChosen);
             return;
         }
 
         picker.lastChosen = id;
-        picker.opening = !(details.open && picker.inspected
-                           && picker.inspected.id === id);
+        picker.lastClickAt = at;
+        picker.closing = details.open && !!picker.inspected
+                         && picker.inspected.id === id;
         // The ring goes where the click landed either way: it says which
         // card the keyboard is on, which is still true with the panel
         // shut. What is in the panel is left alone while it slides away,
         // so it does not empty itself out on the way.
         picker.ringOn = id;
-        if (picker.opening) {
+        if (!picker.closing) {
             picker.inspect(id);
+            details.open = true;
             picker.lookUpAuthor(id);
         }
         secondClick.restart();
+    }
+
+    /// A double click on a card. Qt says so on the second press, to
+    /// whichever card is under it by then -- which, with the panel opening
+    /// in between, is not always the card the first press was on. Qt only
+    /// calls two presses a double click when they were in the same place,
+    /// so the card meant is the one the first click picked out.
+    function appliedTwice(id) {
+        picker.apply(secondClick.running ? picker.lastChosen : id);
     }
 
     /// Shows one wallpaper in the panel. One click says which wallpaper
@@ -1280,9 +1310,7 @@ ApplicationWindow {
             }
         }
         picker.ringOn = id;
-        // Opened by `secondClick`, once it is clear that no second click
-        // is coming -- see the note on `lastChosen`. Already open stays
-        // open, and simply shows the new one.
+        // Already open stays open, and simply shows the new one.
         if (details.open)
             picker.lookUpAuthor(id);
     }
@@ -3223,7 +3251,7 @@ ApplicationWindow {
                                         // lets go of them all, as in
                                         // Wallpaper Engine, and opens the
                                         // panel as always.
-                                        onChose: (id, modifiers) => {
+                                        onChose: (id, modifiers, at) => {
                                             grid.forceActiveFocus();
                                             if (modifiers & Qt.ControlModifier) {
                                                 picker.selection = Selection.toggled(picker.selection, id);
@@ -3240,9 +3268,9 @@ ApplicationWindow {
                                                 return;
                                             }
                                             picker.clearSelection();
-                                            picker.chooseOrApply(id);
+                                            picker.chooseOrApply(id, at);
                                         }
-                                        onApplied: (id) => picker.apply(id)
+                                        onApplied: (id) => picker.appliedTwice(id)
                                         ticked: picker.inPlaylist.indexOf(cell.modelData.id) >= 0
                                         outdated: picker.outdated.indexOf(cell.modelData.id) >= 0
                                         showTick: picker.picking

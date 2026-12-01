@@ -532,10 +532,11 @@ Steam has already filled, and nothing of Steam's has to be running for that.
   does the cross in the picture's top right corner, back since 10 November
   at the user's asking, with the heart in the top left (`closeAsked`). It slides rather than appearing, two tenths of a second of
   width, with its contents held at their full width and cut off by the
-  edge so that nothing inside is squashed on the way. In the library both
-  halves wait out the same 400 ms as the double click, because opening
-  and closing each move every card and a card that moves out from under
-  the pointer cannot be clicked a second time. Inside: the picture, the
+  edge so that nothing inside is squashed on the way. In the library it
+  opens at the first click (1 December; it used to wait out the 400 ms of
+  the double click, and that wait was the delay the user saw), and only
+  putting it away by clicking its own card waits, since that click may be
+  the first of a double click on it. Inside: the picture, the
   name, and
   under that a button saying who made it -- their avatar, their name and a
   magnifier -- which turns the workshop grid into everything else they
@@ -2461,9 +2462,20 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
   reaches a different object which sees a first click -- and with the
   model rebuilding as often as it did, a double click on anything but the
   first card was two single clicks. `Picker.qml` counts it instead, over
-  a 400 ms timer, which also waits out the reflow: opening the panel takes
-  the grid from five columns to four, and a card that moves out from under
-  the pointer cannot be clicked a second time.
+  the desktop's double-click time.
+
+  **And by where the pointer is, not by which card is under it** (1
+  December). The panel opens at the first click and every card shrinks
+  as it slides, so the second press often lands on the card beside the
+  first, or between two. A second click within the time and the desktop's
+  double-click distance of the first is the second half (`secondOfTwo`),
+  and a `doubleClicked` from any card while one is being counted means the
+  card the first click picked out (`appliedTwice`): Qt only calls two
+  presses a double click when they were in the same place. Measured with
+  `TestEvent` in a virtual KWin, the panel opening under a double click:
+  the right wallpaper played with nothing at all under the point by then.
+  Until then the panel waited 400 ms before moving, so nothing moved under
+  the pointer -- and that wait was the delay after every click.
 
   **And a double click never reaches that counting.** Qt delivers the
   second press as `doubleClicked`, not as a second `clicked`, so it goes
@@ -2472,7 +2484,8 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
   wallpaper started, the panel did what that first click had decided. With
   the panel open on the card being double clicked, that decision was
   "shut", so playing a wallpaper closed the panel by itself. `apply()`
-  stops the timer, which is what makes a double click mean one thing only.
+  stops the timer, which is what makes a double click mean one thing only
+  -- and shutting is the one decision that still waits for the timer.
   Both paths have to exist: where a model rebuild destroys the delegate
   between the presses, the second press lands on a new object which sees a
   first click and `doubleClicked` never comes at all.
@@ -2999,12 +3012,11 @@ released in 0.43.0 after the user tried it on the laptop with a monitor.
 
 **Added by the user on 30 November, evening, to be offered with the rest:**
 
-- **The details panel slides out less smoothly than the filters.** The
-  filter panel comes out smoother and quicker; the panel saying what a
-  wallpaper is should match it.
-- **A visible delay between clicking a wallpaper and the panel starting
-  to slide out.** (The 400 ms the library waits to tell a click from a
-  double click is the first suspect -- see the double click traps.)
+- Done on 1 December: **the details panel slid out late and less
+  smoothly than the filters** -- the same animation, 220 ms, and each frame
+  costs WallFlux 1 to 6 ms in either; what differed was the 400 ms wait
+  before it moved, the window's tint starting with it. It opens at the
+  click now (see the double click traps).
 - **Icons missing on a clean system without Steam.** A test install found
   icons WallFlux uses that come from elsewhere (Steam's logo is hicolor,
   installed by Steam itself; others may be the theme's). WallFlux must not

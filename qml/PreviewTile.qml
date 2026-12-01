@@ -43,8 +43,10 @@ Item {
     /// Whether a click means anything here.
     property bool clickable: true
 
-    /// With the keys held while it was clicked: Ctrl and Shift choose several.
-    signal clicked(int modifiers)
+    /// With the keys held while it was clicked -- Ctrl and Shift choose
+    /// several -- and where, in the window: the library tells a double
+    /// click by the place, since the card under it may have moved.
+    signal clicked(int modifiers, point at)
     /// Two clicks, which in the library means "put this one on the desktop".
     /// A double click delivers `clicked` first, so one picks the wallpaper
     /// out and the other acts on it, in that order.
@@ -194,7 +196,7 @@ Item {
             cursorShape: tile.clickable ? Qt.PointingHandCursor : Qt.ArrowCursor
             onClicked: (mouse) => {
                 if (tile.clickable)
-                    tile.clicked(mouse.modifiers);
+                    tile.clicked(mouse.modifiers, hover.mapToItem(null, mouse.x, mouse.y));
             }
             onDoubleClicked: {
                 if (tile.clickable)
