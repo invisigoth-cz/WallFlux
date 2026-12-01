@@ -3053,8 +3053,14 @@ released in 0.43.0 after the user tried it on the laptop with a monitor.
   battery** are hidden there, and not found by a search either (the user
   chose hiding over greying out): a `Setting`'s `applies`, bound to
   `Power.hasBattery`. Controls says they are there on a computer with one.
-- **Several workshop downloads at once**: find out whether WallFlux can
-  queue or run several, or whether Steam itself downloads one at a time.
+- Done on 1 December: **several workshop downloads at once.** WallFlux
+  asks for each at once and follows all of them (`m_downloading`); Steam
+  takes every request, subscribes to every item, and downloads them one
+  after another -- one download job for the app at a time, the next
+  starting the second the last finishes. Measured asking for two in the
+  same instant (Black Hawk and Audio Responsive Thunderstorm, which the
+  user wanted back): the second sat at 0 % for five seconds and then
+  came in. Nothing to build.
 - **Stargate and the wallpaper under Plasma** -- the next big step, chosen
   that day: a small Plasma wallpaper plugin drawing a transparent desktop
   so Plasma's icons stay on top, WallFlux still its own process beneath,
