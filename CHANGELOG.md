@@ -6,6 +6,8 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.48.1] — 2026-12-01
+
 ### Changed
 
 - **A double click on a wallpaper plays it and leaves the panel where it
@@ -2069,7 +2071,8 @@ The first attempt: a renderer of its own in Rust and OpenGL, reading
 Wallpaper Engine's `.tex` and scene formats and drawing the scenes directly.
 Tagged for the record, and not continued — see 0.2.0.
 
-[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.48.0...HEAD
+[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.48.1...HEAD
+[0.48.1]: https://github.com/invisigoth-cz/WallFlux/compare/v0.48.0...v0.48.1
 [0.48.0]: https://github.com/invisigoth-cz/WallFlux/compare/v0.47.1...v0.48.0
 [0.47.1]: https://github.com/invisigoth-cz/WallFlux/compare/v0.47.0...v0.47.1
 [0.47.0]: https://github.com/invisigoth-cz/WallFlux/compare/v0.46.0...v0.47.0
