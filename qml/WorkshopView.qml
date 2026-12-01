@@ -72,37 +72,64 @@ Item {
     readonly property url ambient:
         shown.open && workshop.inspected ? workshop.inspected.preview : ""
 
-    /// The card a click is waiting on, while it is being made sure that
-    /// no second click is coming.
-    property var waiting: null
+    /// Where the last click on a card was, while a second could still
+    /// follow it -- the double click is told by the place, since the panel
+    /// opening shrinks the cards and the second press may land on another
+    /// (the library's rule, `secondOfTwo` in Picker.qml).
+    property point lastClickAt
 
-    /// A click out here waits out the double click before it does
-    /// anything, which is what lets a double click mean nothing at all.
+    /// A click on a card opens the panel on it at once (1 December, the
+    /// user's word; it used to wait four tenths of a second first). A
+    /// double click there still asks for nothing -- nothing in this tab is
+    /// ours to play -- so its second click is simply let go.
     ///
-    /// Nothing in this tab is ours to play, so a second click has nothing
-    /// to ask for -- and a click that acted at once would leave a double
-    /// click showing the panel and taking it away again, which reads as a
-    /// flinch. Four tenths of a second is what the library waits too, and
-    /// measured with `QtTest`, it is this machine's own double click
-    /// interval: a double click delivers one `clicked` and then one
-    /// `doubleClicked`, in that order.
+    /// Only putting the panel away by clicking its own card waits out the
+    /// double click: shut at once, a double click on the card being read
+    /// about would take the panel away and bring it back, which reads as a
+    /// flinch.
     Timer {
         id: oneClick
 
-        interval: 400
-        onTriggered: workshop.inspect(workshop.waiting)
+        interval: Application.styleHints.mouseDoubleClickInterval
+        onTriggered: shown.open = false
     }
 
-    /// A click on a card, once it is clear that it was only the one.
-    function choose(item) {
-        workshop.waiting = item;
-        oneClick.restart();
+    /// Whether the click at `at` is the second of a double click.
+    function secondOfTwo(at) {
+        const near = Application.styleHints.mouseDoubleClickDistance;
+        return clickGap.running
+            && Math.abs(at.x - workshop.lastClickAt.x) <= near
+            && Math.abs(at.y - workshop.lastClickAt.y) <= near;
     }
 
-    /// And a second click, which takes the first one back.
+    /// Runs for the double-click time after every click on a card.
+    Timer {
+        id: clickGap
+
+        interval: Application.styleHints.mouseDoubleClickInterval
+    }
+
+    /// A click on a card.
+    function choose(item, at) {
+        if (workshop.secondOfTwo(at)) {
+            workshop.neverMind();
+            return;
+        }
+        workshop.lastClickAt = at;
+        clickGap.restart();
+        if (shown.open && item && workshop.inspected
+                && workshop.inspected.id === item.id) {
+            oneClick.restart();
+            return;
+        }
+        workshop.inspect(item);
+    }
+
+    /// And a second click, which takes back a first one that was putting
+    /// the panel away.
     function neverMind() {
         oneClick.stop();
-        workshop.waiting = null;
+        clickGap.stop();
     }
 
     /// Shuts the panel and the filters, which is what leaving this tab
@@ -564,7 +591,7 @@ Item {
 
         preview: offered.item.preview
         label: offered.item.title
-        onClicked: workshop.choose(offered.item)
+        onClicked: (modifiers, at) => workshop.choose(offered.item, at)
         onDoubleClicked: workshop.neverMind()
 
         readonly property bool favorite: Steamworks.favorites.indexOf(offered.item.id) >= 0
