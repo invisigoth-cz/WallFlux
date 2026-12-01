@@ -6,6 +6,11 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- **Controls says Update asks for the password**, as the rest of Settings
+  does, without "perhaps twice".
+
 ## [0.48.3] — 2026-12-01
 
 ### Changed

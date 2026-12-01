@@ -1233,7 +1233,7 @@ Item {
                                 + "opens, at most once a quarter of an hour. Check for updates (General) "
                                 + "switches the asking off.\n"
                                 + "• Update (General) opens a terminal. It asks whether to go ahead and "
-                                + "asks for your password, perhaps twice; fetches Valve's Steamworks SDK "
+                                + "asks for your password; fetches Valve's Steamworks SDK "
                                 + "if it is missing; builds the new version on this computer, which takes "
                                 + "a few minutes; and then quits WallFlux and starts the new one. The "
                                 + "terminal stays open until a key is pressed.\n"
