@@ -1013,8 +1013,8 @@ ApplicationWindow {
         const grade = picker.compatibility(one);
         told.push({ label: qsTr("Compatibility"),
                     icon: grade === "perfect" ? "dialog-ok-apply"
-                        : grade === "minor" ? "emblem-warning"
-                        : grade === "broken" ? "emblem-error" : "emblem-question",
+                        : grade === "minor" ? "emblem-important-symbolic"
+                        : grade === "broken" ? "dialog-cancel" : "help-hint",
                     value: picker.compatibilityName(grade, language) });
         if (picker.fromWorkshop(one))
             told.push({ label: qsTr("Workshop id"), icon: "documentinfo", value: one.id });

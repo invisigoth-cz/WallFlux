@@ -34,10 +34,10 @@ Item {
     readonly property bool searching: view.query.trim() !== ""
 
     readonly property var sections: [
-        { name: qsTr("General"), icon: "preferences-system" },
+        { name: qsTr("General"), icon: "preferences-system-symbolic" },
         { name: qsTr("Audio"), icon: "audio-volume-high" },
         { name: qsTr("Performance / Display"), icon: "video-display" },
-        { name: qsTr("Appearance"), icon: "preferences-desktop-theme" },
+        { name: qsTr("Appearance"), icon: "draw-brush" },
         { name: qsTr("Controls"), icon: "help-contents" }
     ]
 
@@ -1124,7 +1124,7 @@ Item {
                 }
 
                 Guide {
-                    glyph: "preferences-desktop-wallpaper"
+                    glyph: "viewimage"
                     title: qsTr("The tray icon")
                     about: qsTr("• A click opens this window.\n"
                                 + "• A right click pauses and resumes the wallpaper, goes to the next or "

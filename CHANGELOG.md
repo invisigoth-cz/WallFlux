@@ -6,6 +6,16 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- **Every icon is there on any desktop.** WallFlux carries the icons it
+  uses, for an icon theme that lacks them: without Steam installed the Steam
+  tab was empty, and outside Plasma a third of the buttons were. Where Steam
+  is installed its own logo is still the one shown.
+- **No icon comes out a solid blob on Breeze**: General and Appearance in
+  Settings and the compatibility row of the panel were plain squares and
+  discs there.
+
 ### Changed
 
 - **The panel about a wallpaper opens the moment it is clicked**, where it

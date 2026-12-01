@@ -681,6 +681,9 @@ qml/emblem.js         the tray's icon in the window's colours, as SVG text
 src/tray.h            Tray: the panel's icon and its menu, built with Qt Widgets
 src/tray.cpp          the menu built from QML's list, the icon drawn per size
 icons/wallflux.svg    the application's icon, installed to hicolor
+icons/fallback/       every icon WallFlux names, for a theme without it:
+                      Breeze's and Simple Icons' Steam glyph (README.md);
+                      their licences in icons/licenses/
 fonts/                the seven typefaces and their OFL licences
 qml/DisplaysView.qml  the Displays tab: the layout, the monitors and each
                       one's menu, profiles
@@ -2875,6 +2878,26 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
   in nothing at all.** A `Button` sets it and shows up; a `ToolButton` does
   not, with or without `flat`, `display` or an explicit `icon.width`. Set
   `icon.color` on every one of them. Measured one variant per row.
+- **An icon is the theme's, and a theme may not have it.** Of the 56
+  names WallFlux uses, Breeze has 55, Adwaita lacks 24, and `steam` is put
+  in hicolor by the Steam package -- a clean system without Steam showed an
+  empty Steam tab (1 December). `icons/fallback/` carries every one, and
+  `QIcon::setFallbackSearchPaths` in `main()` makes Qt look there only once
+  the theme and hicolor have nothing, so Steam's own logo still wins where
+  it is installed. **A new icon name wants its file there too.** Checked by
+  grabbing the window in a virtual KWin with `XDG_DATA_DIRS` and
+  `XDG_DATA_HOME` pointed at an empty folder (every icon from the binary),
+  at Breeze alone (Steam's tab the carried glyph) and at `/usr/share`
+  (Steam's own logo).
+
+  **And a tinted icon has to be drawn in one colour.** `icon.color` and an
+  `IconImage`'s `color` fill every pixel that is not transparent, so a
+  coloured icon comes out a blob: on Breeze, General and Appearance in
+  Settings were two squares and the compatibility row's emblems three
+  discs. Those are `preferences-system-symbolic`, `draw-brush`,
+  `emblem-important-symbolic`, `dialog-cancel` and `help-hint` now.
+  Untinted are only Steam's logo and the tray's menu.
+
 - **`weather-clear` and `weather-clear-night` are 48-pixel applet icons.**
   At 16 all that survives is a white disc. `brightness-high` and
   `brightness-low` are the action-sized pair and read properly.
@@ -3017,10 +3040,8 @@ released in 0.43.0 after the user tried it on the laptop with a monitor.
   costs WallFlux 1 to 6 ms in either; what differed was the 400 ms wait
   before it moved, the window's tint starting with it. It opens at the
   click now (see the double click traps).
-- **Icons missing on a clean system without Steam.** A test install found
-  icons WallFlux uses that come from elsewhere (Steam's logo is hicolor,
-  installed by Steam itself; others may be the theme's). WallFlux must not
-  depend on them: carry them or fall back.
+- Done on 1 December: **icons missing on a clean system without Steam.**
+  See the trap about icons a theme does not have.
 - **The battery's low quality setting on a desktop with no battery.**
   Either hidden where `Power.hasBattery` is false, or greyed out with a
   line about it in Controls -- the user's two options.

@@ -180,6 +180,15 @@ qt_add_resources(wallflux "assets"
         icons/wallflux.svg
 )
 
+# The icons WallFlux names, for a theme that does not have them -- Breeze's,
+# under the LGPL, which the package installs beside them. Looked up by name
+# in `:/icons/fallback` once the theme has nothing (src/main.cpp).
+file(GLOB fallback_icons CONFIGURE_DEPENDS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" icons/fallback/*.svg)
+qt_add_resources(wallflux "fallback_icons"
+    PREFIX "/"
+    FILES ${fallback_icons}
+)
+
 target_include_directories(wallflux PRIVATE src)
 
 # Scene wallpapers are drawn by the renderer under crates/, which cargo builds

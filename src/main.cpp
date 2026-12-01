@@ -104,6 +104,14 @@ int main(int argc, char *argv[])
     app.setDesktopFileName(QStringLiteral("wallflux"));
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral("wallflux"), QIcon(QStringLiteral(":/icons/wallflux.svg"))));
 
+    // Every icon the window and the tray ask the theme for, carried in the
+    // binary for a desktop whose theme lacks it: Qt looks here only after
+    // the theme and its parents have nothing. Breeze has them all, but
+    // Adwaita lacks 24 of them, and Steam's own logo comes from the Steam
+    // package -- a clean system without Steam showed empty buttons. Breeze's
+    // drawings (LGPL-3.0-or-later), and for "steam" a neutral globe.
+    QIcon::setFallbackSearchPaths({QStringLiteral(":/icons/fallback")});
+
     // The typefaces Settings > Appearance offers, out of the binary. The
     // desktop's own is the default and needs nothing loading.
     for (QDirIterator font(QStringLiteral(":/fonts"), {QStringLiteral("*.ttf")}); font.hasNext();) {

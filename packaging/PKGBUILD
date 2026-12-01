@@ -8,7 +8,7 @@ arch=('x86_64')
 url='https://github.com/invisigoth-cz/WallFlux'
 # The exception is for the Steamworks SDK and is spelled out in
 # LICENSE-EXCEPTION, which package() installs beside the binary.
-license=('GPL-3.0-or-later' 'custom:Steamworks-SDK-linking-exception' 'OFL-1.1')
+license=('GPL-3.0-or-later' 'custom:Steamworks-SDK-linking-exception' 'OFL-1.1' 'LGPL-3.0-or-later' 'CC0-1.0')
 # No LTO. makepkg's -flto reaches the C of QuickJS through CFLAGS, which
 # Cargo compiles into the renderer's static library as LTO objects the
 # final link cannot read: the build stops on `undefined reference to
@@ -111,4 +111,6 @@ package() {
         "$pkgdir/usr/share/licenses/$pkgname/LICENSE-EXCEPTION"
     # The typefaces built into the binary carry their licence with them.
     install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/fonts" "$pkgname"/fonts/*-OFL.txt
+    # So do the icons carried for a theme that lacks them.
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/icons" "$pkgname"/icons/licenses/*
 }
