@@ -70,8 +70,8 @@ Steam has already filled, and nothing of Steam's has to be running for that.
   with its picture, what is known about it and a green Download; the
   library's grid has the same panel with a red Remove instead. Out here
   the click is the only thing there is -- it opens the panel and closes it
-  again, and a double click does nothing whatever, because nothing in this
-  tab is ours to play.
+  again, and a double click asks for nothing more than one click does,
+  because nothing in this tab is ours to play.
 
   **Anime can be hidden** (10 November), Wallpaper Engine's Show Anime /
   Hide Anime (`filterConfig.Anime` in its `scripts.js`): a switch in
@@ -2493,18 +2493,16 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
   between the presses, the second press lands on a new object which sees a
   first click and `doubleClicked` never comes at all.
 
-  **Which is why a double click can only be ignored by waiting.** The
-  workshop has nothing to play, so a double click there is to do nothing
-  at all -- and since the first `clicked` arrives either way, the only way
-  to take it back is not to have acted on it yet. A click out there waits
-  the four tenths out and `doubleClicked` cancels it. Measured with
-  `QtTest`, which can deliver what a mouse cannot: one click gives one
-  toggle of the panel, a double click gives none, and two clicks 380 ms
-  apart give one -- Qt no longer calls that a double click, and the second
-  click rewinds the wait rather than being counted. The wait cannot lose
-  the race, either: this machine's double click interval is 400 ms
-  measured from the first *press*, and the timer starts at the first
-  *release*, so the cancel is always that much ahead of it.
+  **The workshop opens at the first click as well** (1 December, the
+  user's word). Its double click still asks for nothing, so the first
+  click is what it does -- the panel opens -- and the second is let go,
+  told by the place as in the library. Until then a click out there waited
+  the four tenths out and `doubleClicked` cancelled it, so that a double
+  click did nothing at all; the user chose the panel opening at once over
+  that. Only shutting the panel by clicking its own card still waits, in
+  both tabs. Checked with `TestEvent` in a virtual KWin against the
+  running Steam: a click, a double click on another card, on the open one,
+  a click on the open one, and a double click while the cards move.
 
 - **A ring round a card is a second frame, and it takes the name in with
   it.** The preview already has a band, so an arrow-key highlight drawn as

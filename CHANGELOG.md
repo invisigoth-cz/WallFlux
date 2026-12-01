@@ -26,7 +26,8 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   before it started to slide. A double click still plays the wallpaper it
   began on, even when the panel opening moves the card out from under the
   pointer. A double click on a card with the panel shut now leaves the
-  panel open on what is playing.
+  panel open on what is playing. The Steam tab's panel opens at once too,
+  and a double click there opens it as one click does.
 
 ## [0.47.1] — 2026-11-30
 
