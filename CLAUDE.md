@@ -3042,9 +3042,10 @@ released in 0.43.0 after the user tried it on the laptop with a monitor.
   click now (see the double click traps).
 - Done on 1 December: **icons missing on a clean system without Steam.**
   See the trap about icons a theme does not have.
-- **The battery's low quality setting on a desktop with no battery.**
-  Either hidden where `Power.hasBattery` is false, or greyed out with a
-  line about it in Controls -- the user's two options.
+- Done on 1 December: **the battery's two settings on a desktop with no
+  battery** are hidden there, and not found by a search either (the user
+  chose hiding over greying out): a `Setting`'s `applies`, bound to
+  `Power.hasBattery`. Controls says they are there on a computer with one.
 - **Several workshop downloads at once**: find out whether WallFlux can
   queue or run several, or whether Steam itself downloads one at a time.
 - **Stargate and the wallpaper under Plasma** -- the next big step, chosen

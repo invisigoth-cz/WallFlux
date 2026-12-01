@@ -205,8 +205,13 @@ Item {
         property alias below: under.data
         /// Whether `below` is shown: the update's line, only while there is one.
         property bool belowShown: true
+        /// Whether it means anything on this computer. One that does not is
+        /// not drawn and not found by a search: the battery's two on a
+        /// computer with none (the user's word of 1 December).
+        property bool applies: true
 
-        visible: view.searching ? view.matches(setting.title, setting.about) : setting.home === view.section
+        visible: setting.applies
+                 && (view.searching ? view.matches(setting.title, setting.about) : setting.home === view.section)
         Layout.fillWidth: true
         implicitHeight: Math.max(64, body.implicitHeight + 24)
         radius: 10
@@ -942,9 +947,9 @@ Item {
                 Setting {
                     home: 2
                     title: qsTr("Low quality on battery")
-                    about: (Power.hasBattery ? "" : qsTr("This computer has no battery. "))
-                           + qsTr("On battery every wallpaper is drawn on the Low preset, its own "
-                                  + "preset or not, so the battery lasts longer.")
+                    applies: Power.hasBattery
+                    about: qsTr("On battery every wallpaper is drawn on the Low preset, its own "
+                                + "preset or not, so the battery lasts longer.")
 
                     Toggle {
                         value: view.picker.batteryLow
@@ -955,9 +960,9 @@ Item {
                 Setting {
                     home: 2
                     title: qsTr("Pause on a low battery")
-                    about: (Power.hasBattery ? "" : qsTr("This computer has no battery. "))
-                           + qsTr("Below this much battery the wallpaper stops altogether, until the "
-                                  + "charger is plugged in.")
+                    applies: Power.hasBattery
+                    about: qsTr("Below this much battery the wallpaper stops altogether, until the "
+                                + "charger is plugged in.")
 
                     Choice {
                         options: view.floors
@@ -1180,7 +1185,7 @@ Item {
                                 + "and Performance say: keep playing, mute, pause or stop and free "
                                 + "its memory. It comes back by itself.\n"
                                 + "• On a battery it can drop to Low quality and stop when the battery "
-                                + "runs low (Performance).\n"
+                                + "runs low (Performance, on a computer that has one).\n"
                                 + "• The speaker in the status bar mutes it.")
                 }
 

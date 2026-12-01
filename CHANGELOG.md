@@ -12,6 +12,9 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   uses, for an icon theme that lacks them: without Steam installed the Steam
   tab was empty, and outside Plasma a third of the buttons were. Where Steam
   is installed its own logo is still the one shown.
+- **A computer with no battery is not offered the battery's settings**:
+  Low quality on battery and Pause on a low battery are hidden there, where
+  they used to stand with a line saying they do nothing.
 - **No icon comes out a solid blob on Breeze**: General and Appearance in
   Settings and the compatibility row of the panel were plain squares and
   discs there.

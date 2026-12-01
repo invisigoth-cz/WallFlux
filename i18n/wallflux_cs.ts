@@ -1690,10 +1690,10 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
     <message>
         <location filename="../qml/SettingsView.qml" line="1204"/>
         <source>• The wallpaper goes quiet while another program plays sound, and quiet and still under a maximised window, while you work in another program or while the screens are off or locked -- each as Audio and Performance say: keep playing, mute, pause or stop and free its memory. It comes back by itself.
-• On a battery it can drop to Low quality and stop when the battery runs low (Performance).
+• On a battery it can drop to Low quality and stop when the battery runs low (Performance, on a computer that has one).
 • The speaker in the status bar mutes it.</source>
         <translation>• Tapeta ztichne, když zvuk přehrává jiný program, a pod maximalizovaným oknem, při práci v jiném programu nebo při zhasnutých či zamčených obrazovkách ztichne a zastaví se – vždy podle Zvuku a Výkonu: hrát dál, ztlumit, pozastavit, nebo zastavit a uvolnit paměť. Sama se pak vrátí.
-• Na baterii může přejít na nízkou kvalitu a zastavit se, když je baterie skoro vybitá (Výkon).
+• Na baterii může přejít na nízkou kvalitu a zastavit se, když je baterie skoro vybitá (Výkon, na počítači, který ji má).
 • Reproduktor ve stavovém řádku ji ztlumí.</translation>
     </message>
     <message>
@@ -2062,12 +2062,6 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <location filename="../qml/SettingsView.qml" line="971"/>
         <source>Low quality on battery</source>
         <translation>Nízká kvalita na baterii</translation>
-    </message>
-    <message>
-        <location filename="../qml/SettingsView.qml" line="972"/>
-        <location filename="../qml/SettingsView.qml" line="985"/>
-        <source>This computer has no battery. </source>
-        <translation>Tento počítač nemá baterii. </translation>
     </message>
     <message>
         <location filename="../qml/SettingsView.qml" line="973"/>
