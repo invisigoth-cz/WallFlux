@@ -21,6 +21,10 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **A scene's own music plays as loud as Wallpaper Engine plays it**: its
+  volume squared, as Wallpaper Engine sets it, where it was the square
+  root. Most scenes' music is quieter for it -- about 9 dB at the usual
+  setting of a half.
 - **The panel about a wallpaper opens the moment it is clicked**, where it
   used to wait four tenths of a second, in case a second click was coming,
   before it started to slide. A double click still plays the wallpaper it

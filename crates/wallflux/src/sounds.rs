@@ -21,6 +21,8 @@ pub struct Sound {
     /// The files written out, in the order the scene lists them.
     pub files: Vec<PathBuf>,
     pub mode: String,
+    /// As the scene writes it, which may be over one: Space Marine II's
+    /// soundtrack says 1.9. How loud that plays is the player's business.
     pub volume: f32,
     pub mintime: f32,
     pub maxtime: f32,
@@ -74,7 +76,7 @@ pub fn unpack(folder: &Path, cache: &Path) -> Result<Vec<Sound>, String> {
         sounds.push(Sound {
             files,
             mode: object.playbackmode.clone(),
-            volume: object.volume.value.clamp(0.0, 1.0),
+            volume: object.volume.value.max(0.0),
             mintime: object.mintime.max(0.0),
             maxtime: object.maxtime.max(object.mintime.max(0.0)),
             startsilent: object.startsilent,

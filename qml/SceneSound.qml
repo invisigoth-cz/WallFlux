@@ -73,10 +73,11 @@ Item {
 
         audioOutput: AudioOutput {
             muted: sound.silent
-            // The file's number is how loud it sounds, not how far the samples
-            // reach: Augmentation at 0.5 and a Space Marine at 1.9 play at 0.75
-            // and 1.33 of their files in recordings of Wallpaper Engine.
-            volume: Math.sqrt(sound.volume) * sound.loudness
+            // Squared, as Wallpaper Engine sets it: it hands its own mixer the
+            // object's volume squared times the wallpaper's, so the usual 0.5
+            // plays at a quarter of the file. Qt goes no louder than the file,
+            // so Space Marine II's 1.9 -- 3.6 squared -- plays at the file.
+            volume: Math.min(1, sound.volume * sound.volume) * sound.loudness
         }
 
         // A new source is loaded and left stopped unless asked, the same as

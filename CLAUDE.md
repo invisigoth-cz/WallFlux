@@ -1632,13 +1632,22 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
   `loop`: five soundtracks over one another, which is why it is loud from the first
   second. Not copied. The same function starts `loop` and `single` on a random
   file as well, and so does `SceneSound` since 2 November. It also sets the volume
-  as `volume^2` times the scene's -- against the square root measured below; that
-  is not changed yet.
+  as `volume^2` times the scene's, which is what plays here too since
+  1 December (see below).
 
-- **A scene sound's `volume` goes up as its square root.** Augmentation at 0.5 and a
-  Space Marine at 1.9 play at 0.75 and 1.33 of their files in recordings. Two Alien
-  Isolation recordings at 0.5 and 0.65 say 0.99 and 0.96, so this is the closer of two
-  readings rather than settled; Qt tops out at 1.
+- **A scene sound's `volume` is squared** (1 December, the user's word:
+  as Wallpaper Engine does it, unless something does it better). Wallpaper
+  Engine plays its sounds through its own mixer and hands it the object's
+  volume squared times the wallpaper's own, so the 0.5 that 22 of the 25
+  sound objects here say is a quarter of the file, -12 dB. Until then it
+  was the square root, read off recordings -- Augmentation at 0.5 and a
+  Space Marine at 1.9 at 0.75 and 1.33 of their files -- which the
+  recordings themselves did not bear out: two of Alien Isolation at 0.5
+  and 0.65 said 0.99 and 0.96, the volume not heard at all, and the older
+  ones were YouTube's, whose loudness is evened out. Square root against
+  square was 9 dB louder at 0.5. Qt plays no louder than the file, so
+  Space Marine II's 1.9, which squared is 3.6, plays at the file and is
+  quieter beside the rest than on Windows.
 
 - **`colorchange` multiplies what the particle was born with.** Replacing it
   threw away a scene's tint.
@@ -3524,9 +3533,9 @@ filters' sections in one order (0.39.2), the three wallpapers' minor issues
      the sound read as Wallpaper Engine reads it. The "ceiling" was wrong too:
      ours against ours with the time-driven noise in another phase follows at
      0.84 for the D and 0.86 for the M.
-   - **The volume of a scene's sounds**: Wallpaper Engine sets `volume^2` times the
-     scene's, ours plays the square root measured off recordings. The user finds the
-     volume right as it is; left for later, by the user's word.
+   - Done on 1 December: **the volume of a scene's sounds** is squared, as
+     Wallpaper Engine sets it (see the trap). Left for later on 4 November because
+     the user found the square root right by ear; asked for on 1 December.
    - Done and confirmed on 2 November: Romulus' specks left out, Time Reactor's and
      Dark Core's smoke from nought, Wallpaper Engine's own wallpapers listed and
      removed as it does, Remove after a late Steam, music on a random first track.
