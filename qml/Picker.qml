@@ -153,7 +153,7 @@ ApplicationWindow {
         property color mid: shades.set.mid
         property color highlight: picker.accent !== "" ? picker.accent : shades.set.highlight
         /// White on a dark accent, black on a light one (Hard Dark's yellow).
-        readonly property color onHighlight:
+        readonly property color highlightedText:
             (0.2126 * shades.highlight.r + 0.7152 * shades.highlight.g + 0.0722 * shades.highlight.b) > 0.7
             ? "#000000" : "#ffffff"
 
@@ -1512,7 +1512,7 @@ ApplicationWindow {
         mid: shades.mid
         placeholderText: Qt.alpha(shades.text, 0.5)
         highlight: shades.highlight
-        highlightedText: shades.onHighlight
+        highlightedText: shades.highlightedText
     }
     color: picker.palette.window
 

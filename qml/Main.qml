@@ -79,7 +79,7 @@ Item {
             return [clone];
         const all = [];
         for (let i = 0; i < perMonitor.count; ++i) {
-            const one = perMonitor.objectAt(i);
+            const one = root.monitorAt(i);
             if (one)
                 all.push(one);
         }
@@ -88,12 +88,19 @@ Item {
         return all.sort((a, b) => place(a) - place(b));
     }
 
+    /// The monitor's display the Instantiator built at `i`, as a Display:
+    /// `objectAt` hands back a QObject, which says nothing to qmllint about
+    /// what it holds.
+    function monitorAt(i: int): Display {
+        return perMonitor.objectAt(i) as Display;
+    }
+
     /// The display a key names -- a connector name, or "clone" -- or null.
     function display(key) {
         if (key === "clone")
             return clone;
         for (let i = 0; i < perMonitor.count; ++i) {
-            const one = perMonitor.objectAt(i);
+            const one = root.monitorAt(i);
             if (one && one.key === key)
                 return one;
         }
@@ -152,7 +159,7 @@ Item {
     function settleTransitions() {
         clone.swapNow();
         for (let i = 0; i < perMonitor.count; ++i) {
-            const one = perMonitor.objectAt(i);
+            const one = root.monitorAt(i);
             if (one && one.arriving !== "")
                 one.swapNow();
         }
@@ -208,7 +215,7 @@ Item {
             return;
         }
         for (let i = 0; i < perMonitor.count; ++i) {
-            const one = perMonitor.objectAt(i);
+            const one = root.monitorAt(i);
             if (one)
                 one.clear();
         }
@@ -304,7 +311,7 @@ Item {
         };
         if (root.perDisplay) {
             for (let i = 0; i < perMonitor.count; ++i) {
-                const one = perMonitor.objectAt(i);
+                const one = root.monitorAt(i);
                 if (one && (!keys || keys.indexOf(one.key) >= 0))
                     put(one.key, one);
             }

@@ -2404,12 +2404,18 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
   second -- look for `:/i18n/wallflux_cs.qm` instead. Both of these were
   read as "the package is missing my change" before the method was
   suspected.
-- **`qmllint` is not in `PATH`** on this machine; it is
-  `/usr/lib/qt6/bin/qmllint`. Linting the files in `qml/` warns once, that
-  `Look` is a singleton not declared in a qmldir: there is none in the
-  source folder, and the module CMake builds declares it. Everything else
-  should be clean -- `Application.screens` and `Application.font`, not
-  `Qt.application`'s, which the linter does not know.
+- **Lint the module, not the folder**: `cmake --build build --target
+  wallflux_qmllint`, which lints every file the way the module is built and
+  should say nothing at all (1 December: nought warnings). `qmllint` run on
+  `qml/*.qml` by hand -- it is `/usr/lib/qt6/bin/qmllint`, not in `PATH` --
+  also warns that `Look` is a singleton missing from a qmldir, because the
+  source folder has none; the module CMake builds declares it. Kept clean
+  since 1 December: an Instantiator's `objectAt` is a QObject to the linter,
+  so a display is fetched through `monitorAt(i): Display` in Main.qml; a
+  property is not called `scale` (the item's own) or `on` and a capital
+  (read as a signal handler). And `Application.screens` and
+  `Application.font`, not `Qt.application`'s, which the linter does not
+  know.
 - **A `GridView` puts `currentIndex` back to nought whenever its model
   changes**, and this grid's model is a fresh array every time anything
   about any wallpaper changes -- a video answering with its size, Steam
@@ -2928,7 +2934,7 @@ alone is enough and this problem does not exist.
 
 ```sh
 cmake --build build && ctest --test-dir build --output-on-failure
-/usr/lib/qt6/bin/qmllint -I build/ qml/*.qml   # one warning is expected, below
+cmake --build build --target wallflux_qmllint   # should print no warning
 cargo test --offline     # the scene renderer, when crates/ was touched
 ```
 

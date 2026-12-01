@@ -52,8 +52,9 @@ Item {
         return Qt.rect(left, top, Math.max(1, right - left), Math.max(1, bottom - top));
     }
 
-    /// What one pixel of desktop is worth here.
-    readonly property real scale: Math.min(map.width / map.bounds.width,
+    /// What one pixel of desktop is worth here. Not `scale`, which is the
+    /// item's own transform.
+    readonly property real perPixel: Math.min(map.width / map.bounds.width,
                                            map.height / map.bounds.height)
 
     // As tall as the arrangement is at this width, and no taller than 220.
@@ -77,12 +78,12 @@ Item {
             readonly property bool hasSpeaker: !!shape.shown
                 && (shape.shown.key !== "clone" || shape.shown.screens[0] === shape.modelData)
 
-            x: (map.width - map.bounds.width * map.scale) / 2
-               + (shape.modelData.virtualX - map.bounds.x) * map.scale
-            y: (map.height - map.bounds.height * map.scale) / 2
-               + (shape.modelData.virtualY - map.bounds.y) * map.scale
-            width: Math.max(2, shape.modelData.width * map.scale - 4)
-            height: Math.max(2, shape.modelData.height * map.scale - 4)
+            x: (map.width - map.bounds.width * map.perPixel) / 2
+               + (shape.modelData.virtualX - map.bounds.x) * map.perPixel
+            y: (map.height - map.bounds.height * map.perPixel) / 2
+               + (shape.modelData.virtualY - map.bounds.y) * map.perPixel
+            width: Math.max(2, shape.modelData.width * map.perPixel - 4)
+            height: Math.max(2, shape.modelData.height * map.perPixel - 4)
 
             radius: 6
             clip: true
