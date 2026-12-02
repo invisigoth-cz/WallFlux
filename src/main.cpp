@@ -8,6 +8,7 @@
 
 
 #include <QApplication>
+#include <QDBusConnection>
 #include <QDir>
 #include <QDirIterator>
 #include <QFontDatabase>
@@ -251,5 +252,12 @@ int main(int argc, char *argv[])
         QMetaObject::invokeMethod(root, "showPicker", Qt::QueuedConnection);
 
     quitOnSignals(app);
+
+    // A name the desktop's wallpaper plugin can find WallFlux by -- and
+    // watch, to give the desktop back if WallFlux goes. Taken after the
+    // single-copy lock, so only the copy that runs ever holds it.
+    if (!QDBusConnection::sessionBus().registerService(QStringLiteral("cz.invisigoth.WallFlux")))
+        qWarning("wallflux: cannot take the name cz.invisigoth.WallFlux on the session bus");
+
     return app.exec();
 }

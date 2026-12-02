@@ -62,3 +62,24 @@ inline bool fromKWin(const QDBusContext &call)
     qWarning("a D-Bus call from %s, which is not KWin: refused", qPrintable(sender));
     return false;
 }
+
+/// Whether a call came from plasmashell -- which the desktop's wallpaper
+/// plugin runs in -- or was not made over D-Bus at all. As `fromKWin`, and
+/// for the same reason: anybody in the session could otherwise click into
+/// the wallpaper.
+inline bool fromPlasma(const QDBusContext &call)
+{
+    if (!call.calledFromDBus())
+        return true;
+    static QString plasma;
+    const QString sender = call.message().service();
+    if (!plasma.isEmpty() && sender == plasma)
+        return true;
+    const QDBusReply<QString> owner =
+        call.connection().interface()->serviceOwner(QStringLiteral("org.kde.plasmashell"));
+    plasma = owner.isValid() ? owner.value() : QString();
+    if (!plasma.isEmpty() && sender == plasma)
+        return true;
+    qWarning("a D-Bus call from %s, which is not plasmashell: refused", qPrintable(sender));
+    return false;
+}

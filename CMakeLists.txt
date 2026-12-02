@@ -140,6 +140,8 @@ qt_add_qml_module(wallflux
         src/mirror.cpp
         src/pointer.h
         src/pointer.cpp
+        src/plasmadesktop.h
+        src/plasmadesktop.cpp
         src/desktop.h
         src/desktop.cpp
         src/sceneview.h
@@ -389,6 +391,18 @@ if(Qt6Test_FOUND)
     target_link_libraries(tst_pointer PRIVATE Qt6::DBus Qt6::Qml Qt6::Test)
     add_test(NAME pointer COMMAND tst_pointer)
     set_tests_properties(pointer PROPERTIES
+        ENVIRONMENT "DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent/wallflux-no-bus")
+
+    qt_add_executable(tst_plasmadesktop
+        tests/tst_plasmadesktop.cpp
+        src/plasmadesktop.cpp
+        src/kwinscript.cpp
+    )
+    target_include_directories(tst_plasmadesktop PRIVATE src)
+    target_link_libraries(tst_plasmadesktop PRIVATE Qt6::DBus Qt6::Gui Qt6::Qml Qt6::Test)
+    add_test(NAME plasmadesktop COMMAND tst_plasmadesktop)
+    # No bus, so a test cannot switch the wallpaper of whoever runs it.
+    set_tests_properties(plasmadesktop PROPERTIES
         ENVIRONMENT "DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent/wallflux-no-bus")
 endif()
 
