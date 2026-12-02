@@ -6,6 +6,23 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **The wallpaper under Plasma's icons.** On Plasma the desktop's icons,
+  folders and widgets now sit above the wallpaper, and the desktop behaves
+  as before -- a click selects, a double click opens, the right button
+  gives the menus. A left click on the empty desktop also reaches a web
+  wallpaper, so interactive ones such as Stargate Dialing Computer can be
+  used. Whenever no wallpaper plays on a screen, Plasma shows its own
+  again, slideshow and all. Settings › Performance / Display › *Icons
+  above the wallpaper*, on by default; switched off, WallFlux is as it was.
+  It comes with a small Plasma wallpaper plugin, which WallFlux puts on a
+  desktop and takes off by itself.
+
+### Changed
+
+- WallFlux takes the name `cz.invisigoth.WallFlux` on the session bus.
+
 ## [0.48.4] — 2026-12-01
 
 ### Changed

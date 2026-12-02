@@ -47,6 +47,18 @@ Steam has already filled, and nothing of Steam's has to be running for that.
   covers the screen; both come back on their own. Both became settings on 9
   November, at the user's asking, on by default; with the second off the
   wallpaper goes on playing -- and drawing -- behind the window.
+- **The wallpaper under Plasma's icons** (2 December, the user's last big
+  feature). On Plasma the desktop's icons, folders and widgets are above
+  WallFlux's wallpaper, and the desktop behaves exactly as it did: a click
+  selects, a double click opens, the right button gives the file's or the
+  desktop's menu, a drag draws the band. A left click on the **empty**
+  desktop also reaches a web wallpaper, and the pointer's hover with it:
+  Stargate Dialing Computer's symbols, glyphs and iris work. Whenever
+  WallFlux does not play on a screen -- Off, quit, crashed, not started --
+  Plasma has its own wallpaper back with its own settings (the user's is a
+  slideshow of folders). Settings › Performance / Display › *Icons above
+  the wallpaper*, on by default and shown only on Plasma; off is the
+  program as it was. How it is done is under Decisions and Traps.
 - **A tray icon** that opens a grid of every installed wallpaper and plays
   the one that is clicked. Its menu (10 November) also pauses -- the
   wallpaper stands still and quiet as under a window, and a playlist is held
@@ -662,7 +674,16 @@ src/mirror.h          Mirror: the first screen's picture on another screen
 src/mirror.cpp        a texture shared between two windows' contexts, fenced
 src/pointer.h         Pointer: where the mouse is, for the scenes
 src/pointer.cpp       another KWin script, loaded only while it is watched
-src/kwinscript.h      KWinScript: a script run inside KWin, shared by both
+src/kwinscript.h      KWinScript: a script run inside KWin, shared by all
+                      three; and fromKWin / fromPlasma, who may call us
+src/plasmadesktop.h   PlasmaDesktop: the wallpaper under Plasma's icons --
+                      which desktop gets our plugin, and the clicks it sends
+src/plasmadesktop.cpp Plasma's scripting over D-Bus, and a third KWin script
+src/clicks.h          Clicks: a mouse event put into a surface by hand
+src/clicks.cpp        QCoreApplication::sendEvent, the button kept for a drag
+plasma/cz.invisigoth.wallflux/  the Plasma wallpaper plugin, QML only:
+                      transparent desktop, clicks out, and handback.js,
+                      which KWin runs to give the desktop back
 src/kwinscript.cpp    written to a file, unloaded first, loaded, started
 qml/Main.qml          the program: the tray icon, the picker, a Display per
                       monitor or one cloned, and what is done across them
@@ -738,6 +759,8 @@ tests/tst_wallpapercore.cpp   QtTest against a fake Steam tree in a temp dir
 tests/tst_otheraudio.cpp      reading pw-dump's answer, no sound card needed
 tests/tst_screencover.cpp     the states, with the session bus pointed nowhere
 tests/tst_pointer.cpp         known only while watched, the same way
+tests/tst_plasmadesktop.cpp   Plasma's and KWin's scripts run against fakes
+tests/tst_clicks.cpp          a click reaching a window that takes no input
 tests/tst_profiles.cpp        a profile kept whole, monitors away included
 tests/tst_playlists.cpp       what a playlist remembers and how long a
                               wallpaper stays -- fourteen seconds of suite
@@ -916,7 +939,12 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
   playlist is written to a file and is there at the next start -- but it is
   not started at the next start, which keeps the rule above intact.
 - **The tray icon is the whole interface.** Not a CLI, not a Plasma plugin;
-  both were considered and turned down. **It can be switched off** (the
+  both were considered and turned down. **One Plasma plugin exists, and is
+  not an interface**: the wallpaper under the icons needed Plasma's desktop
+  made transparent from inside, which only a wallpaper plugin can do --
+  asked for by the user on 30 November and built on 2 December. It has no
+  settings page and nothing to choose; WallFlux puts it on a desktop and
+  takes it off. **It can be switched off** (the
   user's word, 9 November): then starting WallFlux again from the menu shows
   the window of the copy already running -- `main()` listens on
   `wallflux.socket` beside its lock, and a second start knocks and leaves.
@@ -2060,10 +2088,82 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
   The package itself is 15 MB, the binary stripped and the seven typefaces
   1.9 MB of it; `steamworks-sdk` adds 41 MB (26 of them Valve's tools).
 
-- **`LayerBottom`, never `LayerBackground`.** Plasma draws its own desktop
-  into a background-layer surface, and clicking the desktop raises it above
-  anything else in that layer — the wallpaper vanished and the system one
-  came back. Layers are a fixed order; bottom is still below ordinary windows.
+- **`LayerBottom`, unless KWin says the order.** Plasma draws its own
+  desktop into a background-layer surface, and clicking the desktop raises
+  it above anything else in that layer — the wallpaper vanished and the
+  system one came back (19 October). Where PlasmaDesktop runs, the surfaces
+  are in the background layer after all, and `workspace.constrain` holds
+  them above Plasma's desktop -- or below it, under the icons -- whatever
+  is clicked (measured both ways). Elsewhere, bottom as before.
+
+- **Plasma's desktop can be made see-through, and it takes two things.**
+  The wallpaper plugin sets `Window.window.color = "transparent"`
+  (`DesktopView` is `#000000`); and KWin has to blend the window, because
+  **a Qt window born opaque keeps an opaque region that changing its colour
+  never takes back** -- measured with a window born black and made
+  transparent two seconds later: black. Only private QtWaylandClient API
+  clears it, so KWin's `opacity` 0.99 does: everything below shows, icons
+  at full strength. **0.99 over Plasma's own picture lets what is below
+  show through** -- three levels in 255, which the user saw as a ghost of
+  the wallpaper's text -- so only desktops with our plugin are blended.
+
+- **A wallpaper plugin must never call plasmashell's `evaluateScript`
+  itself.** A call from inside plasmashell to its own service is handled on
+  the spot; the script switches the wallpaper, which destroys the plugin
+  while its handler is still running, and plasmashell crashes -- and since
+  the config still names our plugin, it crashes again at every start until
+  systemd's start limit leaves the session with no desktop and no panel
+  (2 December, three times). The plugin has KWin load `handback.js` out of
+  its own package and KWin makes the call. KWin 6 scripts have
+  `new QTimer()`.
+
+- **A surface under an opaque window is not drawn.** KWin sends it no
+  frame callbacks, so it keeps the last frame it drew -- after being made,
+  an empty one, black. So a desktop is blended first and given our plugin
+  300 ms later, by which time the surface underneath has drawn.
+
+- **A layer-shell surface on the screen does not change layer.**
+  `setLayer` on a shown surface did nothing (measured); hidden and shown
+  again it does, and Plasma's own wallpaper was seen in between. So the
+  surfaces never move: switching "Icons above the wallpaper" is the KWin
+  script turned round -- on, our plugin first while the wallpaper still
+  hides the desktop, the wallpaper under it 500 ms later; off, the
+  wallpaper above first, Plasma's own put back underneath it.
+
+- **Off under the icons waits for Plasma.** Plasma's picture takes a moment
+  to load once it is put back, and until then the desktop window is empty;
+  so the wallpaper goes on drawing a second after Off (`handingBack` in
+  Display.qml), and the desktop is unblended 800 ms after its plugin goes.
+
+- **A KWin script picking our windows by pid takes the library's window
+  too.** Held under Plasma's transparent desktop it was seen and could not
+  be clicked (the user). Our surfaces are the ones KWin calls desktop
+  windows; anything else of ours is `unconstrain`ed.
+
+- **Which click is on the empty desktop is Plasma's own rule**, from
+  `FolderView.qml`: `hoveredItem` that is not `blank` is an icon, a point
+  inside an `AppletContainer` is a widget (the Trash on the user's desktop
+  was one), anything else is the empty desktop. A `PointHandler` over the
+  whole desktop sees every press and takes nothing -- icons, the band and
+  the menus go on working. `FolderView` is made after the plugin, so it is
+  looked for at the click. And a page's `:hover` wants a run of moves, not
+  one jump.
+
+- **Plasma's desktops are matched to Qt's screens by their top-left
+  corner** -- `screenGeometry(d.screen)` against `QScreen::geometry()`,
+  equal on the VM. Plasma's scripting has no connector names. On several
+  monitors, check it on the real machine.
+
+- **plasmashell keeps a plugin's QML once loaded**: a changed file is read
+  after `systemctl --user restart plasma-plasmashell`, and five restarts in
+  a minute trip systemd's start limit (`reset-failed`, then `start`).
+  `sed` on `wallpaperplugin=` in `plasma-org.kde.plasma.desktop-appletsrc`
+  hits the panels too. And "Show Desktop" hides layer-shell surfaces that
+  are not desktops -- for a screenshot, minimise windows with a script.
+
+- **`flatMap` is not there on a list QML hands over.** `root.displays`
+  reaches a binding as Qt's list; `.flatMap` threw a TypeError on every
+  change and nothing was ever taken over. A loop.
 - **Qt's own messages do not reach a redirected stderr.** Pipe the output
   anywhere and `qCInfo`/`console.log` go to the journal instead, leaving only
   raw ffmpeg noise in the file. Use `QT_FORCE_STDERR_LOGGING=1` (the older
@@ -2985,13 +3085,20 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
 
 ## Known limitation, deliberately accepted
 
-While a wallpaper is playing, our window covers whatever plasmashell draws
-on the desktop — icons and widgets. Measured twice (13 and 15 October): on
-Plasma the wallpaper and the icons are one opaque surface, and there is no
-"between" to slip into. The only real fix is a Plasma wallpaper plugin.
-**Do not go back to KWin stacking tricks**; they were measured and lead
-nowhere. On wlroots compositors (Hyprland, sway, niri, labwc) layer-shell
-alone is enough and this problem does not exist.
+Until 2 December our window covered Plasma's icons and widgets; the plugin
+ended that (see the traps). What is left:
+
+- **A plugin missing while it is on a desktop is a black desktop**, with
+  the icons on it and no message from Plasma (measured). Our plugin is on a
+  desktop only while WallFlux plays there, WallFlux takes it off at Off and
+  at quit, and the plugin hands the desktop back itself through KWin when
+  WallFlux is gone -- also at the next login. Black stays only after
+  `pacman -R wallflux` (not Uninstall in Settings, which quits WallFlux)
+  *and* a hard power-off while a wallpaper played.
+- **About two seconds of black after WallFlux crashes**, until the plugin
+  notices (1.5 s of grace) and KWin hands back.
+- On wlroots compositors (Hyprland, sway, niri, labwc) none of this runs:
+  layer-shell alone puts the wallpaper under the icons there.
 
 ## How to check a change
 
@@ -3125,13 +3232,12 @@ wanted will show after the Plasma one):
 1. **The wallpaper backlog's formats and Blue Dawn** (item 1 of the
    numbered list below): to be gone through together. Which of the two
    comes first is the user's to say.
-2. **The wallpaper under Plasma, with Stargate in it** -- one item now,
-   the user's word: an interactive Stargate needs the click on the
-   desktop to reach the wallpaper, which is the same thing the plugin is
-   for (Plasma's icons, folders and files on a see-through desktop above
-   ours, a click on the empty desktop reported by KWin and handed to the
-   wallpaper; for Stargate, a page, on into the web view). Plan in the
-   30 November list below.
+2. Done on 2 December in the VM, confirmed by the user: **the wallpaper
+   under Plasma, with Stargate in it** (see What works today; spec and
+   plan in `docs/superpowers/`). The clicks come from the plugin, not from
+   KWin. Still to see on the real machine: several monitors (desktops
+   matched by corner), the slideshow coming back, and the cost of the
+   blend there.
 
 "Further improvements and changes as the user brings them" is dropped
 from the list.
