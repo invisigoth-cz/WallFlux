@@ -107,8 +107,13 @@ Window {
     // afterwards does nothing at all: by then it is an ordinary surface.
     visible: false
 
+    /// Below Plasma's desktop, whose icons are then above the wallpaper;
+    /// see PlasmaDesktop.
+    property bool underIcons: false
+    onUnderIconsChanged: Desktop.setUnderIcons(surface, surface.underIcons)
+
     Component.onCompleted: {
-        Desktop.asWallpaper(surface);
+        Desktop.asWallpaper(surface, surface.underIcons);
         surface.visible = true;
     }
     // Transparent always, so the desktop's own wallpaper shows through

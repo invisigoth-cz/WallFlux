@@ -153,6 +153,8 @@ Item {
     /// wallpaper instead: left to finish, it put the playlist's back over
     /// a wallpaper somebody had just chosen (25 November, seen by the user).
     function select(id) {
+        clearWhenPlasmaIsBack.stop();
+        display.handingBack = false;
         if (display.arriving !== "") {
             display.arriving = id;
             display.swapNow();
@@ -168,9 +170,44 @@ Item {
         const midway = display.arriving !== "";
         display.arriving = "";
         playlist.stop();
+        if (display.underIcons && display.playing && !midway) {
+            display.handingBack = true;
+            clearWhenPlasmaIsBack.restart();
+            return;
+        }
         shown.clear();
         if (midway)
             display.swapNow();
+    }
+
+    /// Set by Main.qml: whether this display's screens are under Plasma's
+    /// icons.
+    property bool underIcons: false
+
+    /// Under the icons, Off first gives Plasma its own wallpaper back and
+    /// only then stops drawing: stopped at once, the desktop would be black
+    /// until Plasma's picture has loaded. True while that is happening.
+    property bool handingBack: false
+
+    Timer {
+        id: clearWhenPlasmaIsBack
+        // PlasmaDesktop's 800 ms and a little: by then Plasma's picture is
+        // drawn and the desktop window whole again.
+        interval: 1000
+        onTriggered: {
+            display.handingBack = false;
+            shown.clear();
+        }
+    }
+
+    /// The surface drawing on the screen of this connector name, or null.
+    function surfaceOn(name: string): WallpaperSurface {
+        for (let i = 0; i < surfaces.count; ++i) {
+            const s = surfaces.objectAt(i) as WallpaperSurface;
+            if (s && s.onScreen && s.onScreen.name === name)
+                return s;
+        }
+        return null;
     }
 
     /// What is on show.
@@ -252,6 +289,7 @@ Item {
             required property int index
 
             onScreen: modelData
+            underIcons: display.underIcons
             run: playlist
             showing: shown
             // The first screen works the wallpaper out and the others show

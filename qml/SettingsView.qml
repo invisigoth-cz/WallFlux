@@ -877,6 +877,20 @@ Item {
 
                 Setting {
                     home: 2
+                    title: qsTr("Icons above the wallpaper")
+                    applies: PlasmaDesktop.available
+                    about: qsTr("Plasma's icons, folders and widgets stay on top, and a click on "
+                                + "the empty desktop reaches a web wallpaper. While no wallpaper "
+                                + "plays, Plasma shows its own.")
+
+                    Toggle {
+                        value: view.picker.underIcons
+                        onChanged: (to) => view.picker.underIcons = to
+                    }
+                }
+
+                Setting {
+                    home: 2
                     title: qsTr("Parallax")
                     about: qsTr("Layers of a scene that lean as the mouse moves, for depth.")
 

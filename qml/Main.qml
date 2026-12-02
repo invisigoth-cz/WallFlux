@@ -371,6 +371,7 @@ Item {
         mutedAll: picker.muted
         mutedHere: root.isMuted("clone", root.mutedKeys)
         anyCovered: root.anyCovered
+        underIcons: root.underIcons
         order: picker.shown
         screens: {
             if (root.perDisplay)
@@ -399,6 +400,7 @@ Item {
             mutedAll: picker.muted
             mutedHere: root.isMuted(name, root.mutedKeys)
             anyCovered: root.anyCovered
+            underIcons: root.underIcons
             order: picker.shown
             screens: root.perDisplay ? Application.screens.filter(s => s.name === name) : []
         }
@@ -409,7 +411,81 @@ Item {
     Binding {
         target: Pointer
         property: "watching"
-        value: picker.mouse && root.displays.some(d => d.connected && d.showingScene && !d.covered)
+        value: (picker.mouse && root.displays.some(d => d.connected && d.showingScene && !d.covered))
+               || (root.underIcons && root.displays.some(d => d.connected && d.showingWeb && !d.covered))
+    }
+
+    // ---- Under Plasma's icons ------------------------------------------
+
+    /// Plasma's icons above the wallpaper: asked for, and possible here.
+    readonly property bool underIcons: picker.underIcons && PlasmaDesktop.available
+
+    /// The screens a wallpaper is drawn on now, by connector name. A
+    /// display handing back -- Off under the icons -- is not drawing any
+    /// more as far as Plasma is concerned, while it still is on the screen.
+    readonly property var drawnOn: root.displays
+        .filter(d => d.connected && d.playing && !d.stopped && !d.handingBack)
+        .flatMap(d => d.screens.map(s => s.name))
+
+    Binding {
+        target: PlasmaDesktop
+        property: "active"
+        value: root.underIcons
+    }
+    onDrawnOnChanged: PlasmaDesktop.setDrawing(root.drawnOn)
+
+    /// Where a point on a screen lands on the web page that works the
+    /// wallpaper out: that screen's own surface, or the first one when this
+    /// screen mirrors it -- scaled, and turned back where it is flipped.
+    function webTarget(name, at) {
+        const d = root.displayOn(name);
+        if (!d || !d.showingWeb || d.covered)
+            return null;
+        const here = d.surfaceOn(name);
+        const first = d.firstSurface();
+        if (!here || !first)
+            return null;
+        if (here === first)
+            return { window: first, at: at };
+        let x = at.x * first.width / here.width;
+        if (here.flipped)
+            x = first.width - x;
+        return { window: first, at: Qt.point(x, at.y * first.height / here.height) };
+    }
+
+    // A left click on the empty desktop, passed on by WallFlux's Plasma
+    // wallpaper.
+    Connections {
+        target: PlasmaDesktop
+        function onPressed(screen, at) {
+            const t = root.webTarget(screen, at);
+            if (t)
+                Clicks.press(t.window, t.at);
+        }
+        function onReleased(screen, at) {
+            const t = root.webTarget(screen, at);
+            if (t)
+                Clicks.release(t.window, t.at);
+        }
+    }
+
+    // And where the pointer is, as KWin tells it, which is what a page's
+    // :hover needs.
+    Connections {
+        target: Pointer
+        enabled: root.underIcons
+        function onPositionChanged() {
+            if (!Pointer.known)
+                return;
+            const p = Pointer.position;
+            const s = Application.screens.find(s => p.x >= s.virtualX && p.x < s.virtualX + s.width
+                                                    && p.y >= s.virtualY && p.y < s.virtualY + s.height);
+            if (!s)
+                return;
+            const t = root.webTarget(s.name, Qt.point(p.x - s.virtualX, p.y - s.virtualY));
+            if (t)
+                Clicks.move(t.window, t.at);
+        }
     }
 
     // How strongly the music is heard, for scenes and pages alike.

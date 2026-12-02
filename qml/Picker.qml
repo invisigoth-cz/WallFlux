@@ -173,6 +173,9 @@ ApplicationWindow {
     property bool music: true
     /// Whether a scene may follow the mouse: lean its layers, push its particles.
     property bool mouse: true
+    /// On Plasma: the desktop's icons above the wallpaper, and a click on
+    /// the empty desktop into a web wallpaper. Off is the program as it was.
+    property bool underIcons: true
     property bool parallax: true
     property bool particles: true
     /// Whether the Steam tab shows Anime; see `showAnime` in WorkshopView.
@@ -480,6 +483,7 @@ ApplicationWindow {
         property alias fps: picker.fps
         property alias music: picker.music
         property alias mouse: picker.mouse
+        property alias underIcons: picker.underIcons
         property alias parallax: picker.parallax
         property alias particles: picker.particles
         property alias showAnime: picker.showAnime
