@@ -24,6 +24,16 @@ constexpr auto ObjectPath = "/PlasmaDesktop";
 // has, the desktop window has nothing in it, and unblended that is black
 // (measured on the VM).
 constexpr int HandBackMs = 800;
+// A surface under an opaque window is not asked for frames by KWin, so it
+// shows whatever it last drew -- after being moved under, an empty frame,
+// black. Blended, the window is no longer opaque to KWin and the surface
+// is drawn again; this long is a few of the 15 frames a second a wallpaper
+// draws, so that what shows when our plugin comes is the wallpaper.
+// Measured as a black blink, seen by the user, when both came at once.
+constexpr int TakeOverMs = 300;
+// Switched on, how long our plugin has to load in Plasma's desktop, hidden
+// behind the wallpaper, before the wallpaper goes under it.
+constexpr int GoUnderMs = 500;
 
 QString cornersJs(const QList<QPoint> &corners)
 {
@@ -68,15 +78,22 @@ QString PlasmaDesktop::handBackScript(const QList<QPoint> &corners)
                      .arg(QLatin1StringView(Plugin)));
 }
 
-QString PlasmaDesktop::kwinScript(qint64 pid, const QStringList &blended)
+QString PlasmaDesktop::kwinScript(qint64 pid, const QStringList &blended, bool under)
 {
     QStringList quoted;
     for (const QString &s : blended)
         quoted << u'"' + s + u'"';
-    // `constrain` holds whatever activates what afterwards: a click on the
+    // Our surfaces and Plasma's desktop are in the same layer, the
+    // background, and which is above is said here: under, the wallpaper is
+    // below Plasma's desktop and its icons; not under, above it, which is
+    // what WallFlux always did. Said rather than moved between layers: a
+    // surface can only change layer by being hidden and shown again, and
+    // in between Plasma's own wallpaper was seen (2 December, the user).
+    //
+    // `constrain` holds whatever activates what afterwards -- a click on the
     // desktop raises Plasma's window, a surface made later would come up
-    // above it. Measured: after a surface was made again and after
-    // plasmashell restarted, both on windowAdded.
+    // above it. Measured both ways round: after a click on the desktop, a
+    // surface made again and plasmashell restarted (windowAdded).
     //
     // Only the wallpaper's surfaces, which KWin calls desktop windows. The
     // library's window has the same pid, and held under Plasma's desktop it
@@ -86,6 +103,7 @@ QString PlasmaDesktop::kwinScript(qint64 pid, const QStringList &blended)
     return QStringLiteral(R"JS(
 var ours = %1;
 var blended = [%2];
+var under = %3;
 function plasmaDesktop(w) { return w.desktopWindow && w.resourceClass === "plasmashell"; }
 function wallpaper(w) { return w.pid === ours && w.desktopWindow; }
 function otherOfOurs(w) { return w.pid === ours && !w.desktopWindow; }
@@ -95,8 +113,15 @@ function arrange() {
     for (var i = 0; i < plasma.length; ++i) {
         var p = plasma[i];
         p.opacity = p.output && blended.indexOf(p.output.name) >= 0 ? 0.99 : 1.0;
-        for (var j = 0; j < mine.length; ++j)
-            workspace.constrain(mine[j], p);
+        for (var j = 0; j < mine.length; ++j) {
+            if (under) {
+                workspace.unconstrain(p, mine[j]);
+                workspace.constrain(mine[j], p);
+            } else {
+                workspace.unconstrain(mine[j], p);
+                workspace.constrain(p, mine[j]);
+            }
+        }
         for (var k = 0; k < rest.length; ++k)
             workspace.unconstrain(rest[k], p);
     }
@@ -105,7 +130,8 @@ workspace.windowAdded.connect(function (w) { if (plasmaDesktop(w) || w.pid === o
 arrange();
 )JS")
         .arg(pid)
-        .arg(quoted.join(u','));
+        .arg(quoted.join(u','))
+        .arg(under ? QStringLiteral("true") : QStringLiteral("false"));
 }
 
 PlasmaDesktop::PlasmaDesktop(QObject *parent)
@@ -114,6 +140,19 @@ PlasmaDesktop::PlasmaDesktop(QObject *parent)
     m_settle.setSingleShot(true);
     m_settle.setInterval(HandBackMs);
     connect(&m_settle, &QTimer::timeout, this, [this] { blend(m_drawing); });
+    m_takeOver.setSingleShot(true);
+    m_takeOver.setInterval(TakeOverMs);
+    connect(&m_takeOver, &QTimer::timeout, this, [this] {
+        if (!m_pending.isEmpty())
+            runInPlasma(takeOverScript(cornersOf(m_pending)));
+        m_pending.clear();
+    });
+    m_goUnder.setSingleShot(true);
+    m_goUnder.setInterval(GoUnderMs);
+    connect(&m_goUnder, &QTimer::timeout, this, [this] {
+        m_under = true;
+        arrange();
+    });
 
     QDBusConnection bus = QDBusConnection::sessionBus();
     if (!bus.isConnected())
@@ -129,6 +168,9 @@ PlasmaDesktop::PlasmaDesktop(QObject *parent)
     m_available = plasma && plugin;
     qCInfo(lcPlasma) << "the wallpaper under Plasma's icons:" << (m_available ? "possible" : "not here")
                      << "-- plasmashell" << plasma << "plugin" << plugin;
+    // Our surfaces are in Plasma's layer wherever this is possible, so they
+    // are held above Plasma's desktop from the start, until they go under.
+    arrange();
 
     connect(qApp, &QCoreApplication::aboutToQuit, this, &PlasmaDesktop::handBackAll);
 }
@@ -143,10 +185,25 @@ void PlasmaDesktop::setActive(bool active)
     m_active = active;
     // QML may say what is drawn before it says the mode is on, or after;
     // the list is kept either way and applied here.
-    if (active)
+    if (active) {
+        // Our plugin goes on while the wallpaper is still above Plasma's
+        // desktop and hides it; the wallpaper goes under once it has.
         apply();
-    else
-        handBackAll();
+        m_goUnder.start();
+    } else {
+        // The other way round: the wallpaper above first, then Plasma's
+        // own back underneath it, where it is not seen being put back.
+        m_goUnder.stop();
+        m_under = false;
+        arrange();
+        m_takeOver.stop();
+        m_settle.stop();
+        m_pending.clear();
+        if (!m_drawing.isEmpty())
+            runInPlasma(handBackScript(cornersOf(m_drawing)));
+        m_drawing.clear();
+        blend({});
+    }
     emit activeChanged();
 }
 
@@ -173,11 +230,21 @@ void PlasmaDesktop::apply()
                      << lost;
 
     if (!gained.isEmpty()) {
-        // Blended first: our plugin in an unblended window is black.
+        // Blended first: our plugin in an unblended window is black, and a
+        // surface under an unblended window is not drawn (TakeOverMs). Not
+        // under yet, the wallpaper hides Plasma's desktop and there is
+        // nothing to wait for.
         blend(m_blended + gained);
-        runInPlasma(takeOverScript(cornersOf(gained)));
+        if (m_under) {
+            m_pending += gained;
+            m_takeOver.start();
+        } else {
+            runInPlasma(takeOverScript(cornersOf(gained)));
+        }
     }
     if (!lost.isEmpty()) {
+        for (const QString &s : std::as_const(lost))
+            m_pending.removeAll(s);
         runInPlasma(handBackScript(cornersOf(lost)));
         m_settle.start();
     }
@@ -186,25 +253,34 @@ void PlasmaDesktop::apply()
 void PlasmaDesktop::handBackAll()
 {
     m_settle.stop();
+    m_takeOver.stop();
+    m_goUnder.stop();
+    m_pending.clear();
     if (!m_drawing.isEmpty()) {
         qCInfo(lcPlasma) << "Plasma's own wallpaper back on" << m_drawing;
         runInPlasma(handBackScript(cornersOf(m_drawing)));
     }
     m_drawing.clear();
-    if (!m_blended.isEmpty()) {
+    if (m_available) {
         // Unloading the script leaves what it set; one last run sets 1.0.
         m_blended.clear();
-        m_kwin.load(kwinScript(QCoreApplication::applicationPid(), {}));
+        m_under = false;
+        arrange();
+        m_kwin.unload();
     }
-    m_kwin.unload();
 }
 
 void PlasmaDesktop::blend(const QStringList &screens)
 {
     m_blended = screens;
     m_blended.removeDuplicates();
-    if (m_active)
-        m_kwin.load(kwinScript(QCoreApplication::applicationPid(), m_blended));
+    arrange();
+}
+
+void PlasmaDesktop::arrange()
+{
+    if (m_available)
+        m_kwin.load(kwinScript(QCoreApplication::applicationPid(), m_blended, m_under));
 }
 
 void PlasmaDesktop::runInPlasma(const QString &script)

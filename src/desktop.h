@@ -37,16 +37,10 @@ public:
     /// ordinary one, which is what the fullscreen fallback in Main.qml is
     /// for.
     ///
-    /// Under Plasma's icons it lies in the background layer instead, below
-    /// Plasma's desktop window -- see `setUnderIcons`.
-    Q_INVOKABLE bool asWallpaper(QQuickWindow *window, bool underIcons = false);
-
-    /// Under Plasma's icons a surface lies in the background layer, below
-    /// Plasma's desktop window, which WallFlux's Plasma wallpaper has made
-    /// transparent and a KWin script keeps above it (PlasmaDesktop). Not
-    /// under them, it is in the bottom layer, above that window, as it has
-    /// always been.
-    Q_INVOKABLE void setUnderIcons(QQuickWindow *window, bool underIcons);
+    /// `besidePlasma`: in the background layer with Plasma's desktop, where
+    /// a KWin script says which of the two is above (PlasmaDesktop) --
+    /// rather than in the bottom layer, always above it.
+    Q_INVOKABLE bool asWallpaper(QQuickWindow *window, bool besidePlasma = false);
 
     /// Gives back what a wallpaper that has just left this window used,
     /// two seconds on, once its scene, page or player has been let go.

@@ -436,6 +436,8 @@ Item {
         return names;
     }
 
+    // PlasmaDesktop blends Plasma's desktop at once and puts our plugin on
+    // it a moment later, so the surface moved under it has drawn again.
     Binding {
         target: PlasmaDesktop
         property: "active"

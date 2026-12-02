@@ -53,8 +53,8 @@ public:
     /// Kept whether or not the mode is on, and applied while it is.
     Q_INVOKABLE void setDrawing(const QStringList &screens);
 
-    /// Every screen back to Plasma's own wallpaper, at once: at quit, and
-    /// when the mode is switched off.
+    /// Every screen back to Plasma's own wallpaper and every desktop window
+    /// whole, at once: at quit.
     void handBackAll();
 
     /// Plasma desktop scripts, for the desktops whose screen's top-left
@@ -62,9 +62,10 @@ public:
     /// positions, measured, where Plasma has no connector names to match.
     static QString takeOverScript(const QList<QPoint> &corners);
     static QString handBackScript(const QList<QPoint> &corners);
-    /// The KWin script: Plasma's desktop windows above every window of
-    /// process `pid`, and blended where their screen is in `blended`.
-    static QString kwinScript(qint64 pid, const QStringList &blended);
+    /// The KWin script: Plasma's desktop windows above the wallpaper
+    /// surfaces of process `pid` when `under`, below them when not, and
+    /// blended where their screen is in `blended`.
+    static QString kwinScript(qint64 pid, const QStringList &blended, bool under);
 
 public slots:
     /// Called by the plugin over D-Bus: a left press and release on the
@@ -82,6 +83,8 @@ private:
     void apply();
     void runInPlasma(const QString &script);
     void blend(const QStringList &screens);
+    /// The KWin script again, with what is blended and which way round.
+    void arrange();
     static QList<QPoint> cornersOf(const QStringList &screens);
 
     /// Named as the plugin unloads it when WallFlux is gone.
@@ -93,4 +96,10 @@ private:
     QStringList m_blended;   // what KWin blends
     /// Plasma's picture back first, unblended only once it has loaded.
     QTimer m_settle;
+    /// Blended first, our plugin only a moment later; see `apply`.
+    QTimer m_takeOver;
+    QStringList m_pending;   // blended, our plugin still to come
+    /// Whether the wallpaper is under Plasma's desktop, or above it.
+    bool m_under = false;
+    QTimer m_goUnder;
 };

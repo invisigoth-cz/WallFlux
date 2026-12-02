@@ -24,7 +24,7 @@ Desktop::Desktop(QObject *parent)
 {
 }
 
-bool Desktop::asWallpaper(QQuickWindow *window, bool underIcons)
+bool Desktop::asWallpaper(QQuickWindow *window, bool besidePlasma)
 {
     if (!window)
         return false;
@@ -44,11 +44,12 @@ bool Desktop::asWallpaper(QQuickWindow *window, bool underIcons)
     // Layers are a fixed order the compositor will not reshuffle, and
     // bottom is still below every ordinary window.
     //
-    // Under the icons it is the background layer after all, and now below
-    // Plasma's desktop on purpose: WallFlux's Plasma wallpaper makes that
-    // window transparent, and a KWin script holds it above ours however it
-    // is activated (PlasmaDesktop).
-    layer->setLayer(underIcons ? Layer::LayerBackground : Layer::LayerBottom);
+    // Where PlasmaDesktop can run, the background layer after all: there a
+    // KWin script holds ours above Plasma's desktop however it is activated,
+    // or below it while the wallpaper is under the icons. Moving a surface
+    // between layers means hiding it and showing it again, and Plasma's own
+    // wallpaper was seen in between (2 December, the user).
+    layer->setLayer(besidePlasma ? Layer::LayerBackground : Layer::LayerBottom);
 
     // Anchored to all four edges, which is what makes the compositor give
     // it the whole screen.
@@ -74,29 +75,6 @@ bool Desktop::asWallpaper(QQuickWindow *window, bool underIcons)
     qCInfo(lcDesktop) << "wallpaper surface asked for on"
                       << (window->screen() ? window->screen()->name() : QStringLiteral("no screen"));
     return true;
-}
-
-void Desktop::setUnderIcons(QQuickWindow *window, bool underIcons)
-{
-    LayerShellQt::Window *layer = window ? LayerShellQt::Window::get(window) : nullptr;
-    if (!layer)
-        return;
-    const auto wanted = underIcons ? LayerShellQt::Window::LayerBackground
-                                   : LayerShellQt::Window::LayerBottom;
-    if (layer->layer() == wanted)
-        return;
-    // A surface already on the screen keeps the layer it was made with:
-    // measured, setLayer alone left it where it was. Hidden and shown again
-    // it is made anew, and in the layer asked for.
-    const bool shown = window->isVisible();
-    if (shown)
-        window->hide();
-    layer->setLayer(wanted);
-    if (shown)
-        window->show();
-    qCInfo(lcDesktop) << "wallpaper surface on"
-                      << (window->screen() ? window->screen()->name() : QStringLiteral("no screen"))
-                      << (underIcons ? "under Plasma's icons" : "over Plasma's desktop");
 }
 
 namespace {

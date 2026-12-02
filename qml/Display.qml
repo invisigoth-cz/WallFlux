@@ -289,7 +289,6 @@ Item {
             required property int index
 
             onScreen: modelData
-            underIcons: display.underIcons
             run: playlist
             showing: shown
             // The first screen works the wallpaper out and the others show

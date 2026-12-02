@@ -39,6 +39,35 @@ static QString runAgainst(const QString &script, const QString &desktopsJson)
         .toString();
 }
 
+// Runs the KWin script against a fake KWin: Plasma's desktop, a
+// wallpaper surface and the library window (both ours, pid 4242), and
+// somebody else's window. Says what was constrained and unconstrained.
+static QString arrangedBy(bool under, double *opacity)
+{
+    QJSEngine js;
+    js.evaluate(QStringLiteral(R"JS(
+        var log = [];
+        var plasma = { desktopWindow: true, resourceClass: "plasmashell", output: { name: "DP-1" },
+                       opacity: 1, name: "plasma" };
+        var surface = { desktopWindow: true, resourceClass: "wallflux", pid: 4242, name: "surface" };
+        var picker = { desktopWindow: false, normalWindow: true, resourceClass: "wallflux", pid: 4242,
+                       name: "picker" };
+        var other = { desktopWindow: false, normalWindow: true, resourceClass: "konsole", pid: 7,
+                      name: "other" };
+        var workspace = {
+            stackingOrder: [plasma, surface, picker, other],
+            constrain: function (below, above) { log.push("constrain " + below.name + " " + above.name); },
+            unconstrain: function (below, above) { log.push("unconstrain " + below.name + " " + above.name); },
+            windowAdded: { connect: function () {} },
+        };
+    )JS"));
+    const QJSValue run = js.evaluate(PlasmaDesktop::kwinScript(4242, {QStringLiteral("DP-1")}, under));
+    if (run.isError())
+        return run.toString();
+    *opacity = js.evaluate(QStringLiteral("plasma.opacity")).toNumber();
+    return js.evaluate(QStringLiteral("log.join(', ')")).toString();
+}
+
 class TestPlasmaDesktop : public QObject
 {
     Q_OBJECT
@@ -82,8 +111,7 @@ private slots:
 
     void blendsOnlyTheScreensNamed()
     {
-        const QString s = PlasmaDesktop::kwinScript(4242, {QStringLiteral("DP-1")});
-        QVERIFY(s.contains(QStringLiteral("workspace.constrain")));
+        const QString s = PlasmaDesktop::kwinScript(4242, {QStringLiteral("DP-1")}, true);
         QVERIFY(s.contains(QStringLiteral("4242")));
         QVERIFY(s.contains(QStringLiteral("[\"DP-1\"]")));
         QVERIFY(s.contains(QStringLiteral("0.99")));
@@ -96,28 +124,22 @@ private slots:
         // desktop it was visible through it and took no click at all
         // (2 December, the user). Only the wallpaper's surfaces go under,
         // and anything else of ours is let go of.
-        QJSEngine js;
-        js.evaluate(QStringLiteral(R"JS(
-            var log = [];
-            var plasma = { desktopWindow: true, resourceClass: "plasmashell", output: { name: "DP-1" },
-                           opacity: 1, name: "plasma" };
-            var surface = { desktopWindow: true, resourceClass: "wallflux", pid: 4242, name: "surface" };
-            var picker = { desktopWindow: false, normalWindow: true, resourceClass: "wallflux", pid: 4242,
-                           name: "picker" };
-            var other = { desktopWindow: false, normalWindow: true, resourceClass: "konsole", pid: 7,
-                          name: "other" };
-            var workspace = {
-                stackingOrder: [plasma, surface, picker, other],
-                constrain: function (below, above) { log.push("constrain " + below.name + " " + above.name); },
-                unconstrain: function (below, above) { log.push("unconstrain " + below.name + " " + above.name); },
-                windowAdded: { connect: function () {} },
-            };
-        )JS"));
-        const QJSValue run = js.evaluate(PlasmaDesktop::kwinScript(4242, {QStringLiteral("DP-1")}));
-        QVERIFY2(!run.isError(), qPrintable(run.toString()));
-        QCOMPARE(js.evaluate(QStringLiteral("log.join(', ')")).toString(),
-                 QStringLiteral("constrain surface plasma, unconstrain picker plasma"));
-        QCOMPARE(js.evaluate(QStringLiteral("plasma.opacity")).toNumber(), 0.99);
+        double opacity = 0;
+        QCOMPARE(arrangedBy(true, &opacity),
+                 QStringLiteral("unconstrain plasma surface, constrain surface plasma, "
+                                "unconstrain picker plasma"));
+        QCOMPARE(opacity, 0.99);
+    }
+
+    void keepsTheWallpaperOverPlasmaWhenNotUnder()
+    {
+        // The other way round, in the same layer -- what the bottom layer
+        // used to do, without moving a surface between layers, which showed
+        // Plasma's own wallpaper for a moment (2 December, the user).
+        double opacity = 0;
+        QCOMPARE(arrangedBy(false, &opacity),
+                 QStringLiteral("unconstrain surface plasma, constrain plasma surface, "
+                                "unconstrain picker plasma"));
     }
 
     void keepsWhatIsDrawnUntilTheModeIsOn()
