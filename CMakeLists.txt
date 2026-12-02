@@ -142,6 +142,8 @@ qt_add_qml_module(wallflux
         src/pointer.cpp
         src/plasmadesktop.h
         src/plasmadesktop.cpp
+        src/clicks.h
+        src/clicks.cpp
         src/desktop.h
         src/desktop.cpp
         src/sceneview.h
@@ -404,6 +406,15 @@ if(Qt6Test_FOUND)
     # No bus, so a test cannot switch the wallpaper of whoever runs it.
     set_tests_properties(plasmadesktop PROPERTIES
         ENVIRONMENT "DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent/wallflux-no-bus")
+
+    qt_add_executable(tst_clicks
+        tests/tst_clicks.cpp
+        src/clicks.cpp
+    )
+    target_include_directories(tst_clicks PRIVATE src)
+    target_link_libraries(tst_clicks PRIVATE Qt6::Quick Qt6::Qml Qt6::Test)
+    add_test(NAME clicks COMMAND tst_clicks)
+    set_tests_properties(clicks PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endif()
 
 include(GNUInstallDirs)

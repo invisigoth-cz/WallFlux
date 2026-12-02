@@ -24,7 +24,7 @@ Desktop::Desktop(QObject *parent)
 {
 }
 
-bool Desktop::asWallpaper(QQuickWindow *window)
+bool Desktop::asWallpaper(QQuickWindow *window, bool underIcons)
 {
     if (!window)
         return false;
@@ -43,7 +43,12 @@ bool Desktop::asWallpaper(QQuickWindow *window)
     // within the same layer, which took the wallpaper off the screen.
     // Layers are a fixed order the compositor will not reshuffle, and
     // bottom is still below every ordinary window.
-    layer->setLayer(Layer::LayerBottom);
+    //
+    // Under the icons it is the background layer after all, and now below
+    // Plasma's desktop on purpose: WallFlux's Plasma wallpaper makes that
+    // window transparent, and a KWin script holds it above ours however it
+    // is activated (PlasmaDesktop).
+    layer->setLayer(underIcons ? Layer::LayerBackground : Layer::LayerBottom);
 
     // Anchored to all four edges, which is what makes the compositor give
     // it the whole screen.
@@ -69,6 +74,29 @@ bool Desktop::asWallpaper(QQuickWindow *window)
     qCInfo(lcDesktop) << "wallpaper surface asked for on"
                       << (window->screen() ? window->screen()->name() : QStringLiteral("no screen"));
     return true;
+}
+
+void Desktop::setUnderIcons(QQuickWindow *window, bool underIcons)
+{
+    LayerShellQt::Window *layer = window ? LayerShellQt::Window::get(window) : nullptr;
+    if (!layer)
+        return;
+    const auto wanted = underIcons ? LayerShellQt::Window::LayerBackground
+                                   : LayerShellQt::Window::LayerBottom;
+    if (layer->layer() == wanted)
+        return;
+    // A surface already on the screen keeps the layer it was made with:
+    // measured, setLayer alone left it where it was. Hidden and shown again
+    // it is made anew, and in the layer asked for.
+    const bool shown = window->isVisible();
+    if (shown)
+        window->hide();
+    layer->setLayer(wanted);
+    if (shown)
+        window->show();
+    qCInfo(lcDesktop) << "wallpaper surface on"
+                      << (window->screen() ? window->screen()->name() : QStringLiteral("no screen"))
+                      << (underIcons ? "under Plasma's icons" : "over Plasma's desktop");
 }
 
 namespace {
