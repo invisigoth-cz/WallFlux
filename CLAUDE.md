@@ -3117,8 +3117,24 @@ released in 0.43.0 after the user tried it on the laptop with a monitor.
   step. Released in 0.48.3.
 - Closed on 1 December, next session: **small reservations about 0.48.x**
   -- the user's word, nothing more to bring.
-- **Stargate and the wallpaper under Plasma: not yet** (the user's word of
-  1 December). Offer it last.
+
+**What is left, as the user cut it down on 1 December** (two items, and
+nothing else to be offered: "we are nearing the finale", and what else is
+wanted will show after the Plasma one):
+
+1. **The wallpaper backlog's formats and Blue Dawn** (item 1 of the
+   numbered list below): to be gone through together. Which of the two
+   comes first is the user's to say.
+2. **The wallpaper under Plasma, with Stargate in it** -- one item now,
+   the user's word: an interactive Stargate needs the click on the
+   desktop to reach the wallpaper, which is the same thing the plugin is
+   for (Plasma's icons, folders and files on a see-through desktop above
+   ours, a click on the empty desktop reported by KWin and handed to the
+   wallpaper; for Stargate, a page, on into the web view). Plan in the
+   30 November list below.
+
+"Further improvements and changes as the user brings them" is dropped
+from the list.
 
 **Added by the user on 30 November, evening, to be offered with the rest:**
 
@@ -3158,7 +3174,8 @@ released in 0.43.0 after the user tried it on the laptop with a monitor.
   Computer* (a page, 1795132779) has
   interactive parts -- the right sequence opens the gate -- and the
   wallpaper's surfaces take no input, so whether and how it can be played
-  with is the question.
+  with is the question. **Folded into the wallpaper under Plasma** (1
+  December).
 - **Wallpapers against Windows**: none open. Space Visualizer closed on 30
   November by the user's word, after watching it beside the Windows
   recording with the same sound and seeing no difference. What was measured
@@ -3196,7 +3213,8 @@ released in 0.43.0 after the user tried it on the laptop with a monitor.
   Radeonsi with OpenGL 4.6 was never the trouble. 0.42.2 was released from
   the laptop with two things found there: the details panel on a short
   screen, and wallpapers listed twice from two Steam libraries.
-- **Further improvements and changes** as the user brings them.
+- Dropped on 1 December, the user's word: **further improvements and
+  changes** as an item of its own.
 
 Done on 16 November: playlists gone through with the user (0.39.1), the
 filters' sections in one order (0.39.2), the three wallpapers' minor issues
