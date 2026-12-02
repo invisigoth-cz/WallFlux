@@ -21,7 +21,7 @@
 - The mode: `picker.underIcons`, default **true**, remembered; in effect only where `PlasmaDesktop.available` (plasmashell on the bus and our plugin installed). Off → exactly today's behaviour (`LayerBottom`, no plugin switching, no KWin script).
 - Nothing plays at program start (CLAUDE.md, Decisions). Quitting WallFlux hands every screen back.
 - Every user-visible string through `qsTr`, Czech in `i18n/wallflux_cs.ts` (`cmake --build build --target update_translations`, then fill the entries).
-- Checks for every task: `cmake --build build && ctest --test-dir build --output-on-failure` and `/usr/lib/qt6/bin/qmllint -I build/ qml/*.qml`. Commit messages say why and end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Commit only; the user decides about pushing and releases.
+- Checks for every task: `cmake --build build && ctest --test-dir build --output-on-failure` and `cmake --build build --target wallflux_qmllint` (lint the module, not the folder: by hand on `qml/*.qml` it warns that `Look` is a singleton missing from a qmldir, because the source folder has none). Commit messages say why and end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Commit only; the user decides about pushing and releases.
 - Restarting plasmashell more than ~4 times in a minute trips systemd's start limit and leaves the session without desktop and panel: `systemctl --user reset-failed plasma-plasmashell && systemctl --user start plasma-plasmashell`. Wait 15 s between restarts. `pkill -f <pattern>` kills your own shell if the command line holds the pattern — anchor it (`'^/usr/lib/qt6/bin/qml .*/x\.qml$'`).
 
 ## Review Focus
