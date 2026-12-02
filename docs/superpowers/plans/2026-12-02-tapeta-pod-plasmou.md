@@ -79,6 +79,8 @@
 </kcfg>
 ```
 
+> **Changed while building (2 December):** the plugin must not call plasmashell's `evaluateScript` itself. A call from inside plasmashell to its own service is handled on the spot, the switch destroys the wallpaper while its handler is still running, and plasmashell crashes (three crashes in a row, then systemd's start limit: no desktop, no panel). The hand-back goes through KWin instead: the package carries `contents/handback.js`, which the plugin has KWin unload, load and start (`unloadScript` of `wallflux-under-icons` and `wallflux-handback` first); the script calls `evaluateScript` from KWin and sets every Plasma desktop window back to opacity 1.0 after 800 ms (`new QTimer()` works in KWin 6 scripts). Measured: hand-back within 2 s, no crash, also when plasmashell starts with our plugin set and WallFlux absent. The code below is the first version; the committed file is the truth.
+
 - [ ] **Step 3: contents/ui/main.qml**
 
 ```qml

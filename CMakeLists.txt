@@ -425,3 +425,9 @@ endif()
 install(FILES wallflux.desktop
     DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart
 )
+
+# The Plasma wallpaper WallFlux puts on a desktop while it plays there, so
+# the desktop's icons stay above the wallpaper. QML only, read by plasmashell.
+install(DIRECTORY plasma/cz.invisigoth.wallflux
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/plasma/wallpapers
+)

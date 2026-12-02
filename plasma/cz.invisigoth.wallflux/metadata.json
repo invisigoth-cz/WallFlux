@@ -1,0 +1,11 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Id": "cz.invisigoth.wallflux",
+        "Name": "WallFlux",
+        "Description": "The wallpaper WallFlux is playing, under the desktop's icons",
+        "Icon": "wallflux",
+        "License": "GPL-3.0-or-later"
+    },
+    "X-KDE-ParentApp": "org.kde.plasmashell"
+}
