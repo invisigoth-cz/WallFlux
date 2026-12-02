@@ -77,22 +77,31 @@ QString PlasmaDesktop::kwinScript(qint64 pid, const QStringList &blended)
     // desktop raises Plasma's window, a surface made later would come up
     // above it. Measured: after a surface was made again and after
     // plasmashell restarted, both on windowAdded.
+    //
+    // Only the wallpaper's surfaces, which KWin calls desktop windows. The
+    // library's window has the same pid, and held under Plasma's desktop it
+    // was seen through it and took no click at all (2 December, the user);
+    // anything of ours that is not a surface is let go of, in case it was
+    // held before.
     return QStringLiteral(R"JS(
 var ours = %1;
 var blended = [%2];
 function plasmaDesktop(w) { return w.desktopWindow && w.resourceClass === "plasmashell"; }
-function wallpaper(w) { return w.pid === ours; }
+function wallpaper(w) { return w.pid === ours && w.desktopWindow; }
+function otherOfOurs(w) { return w.pid === ours && !w.desktopWindow; }
 function arrange() {
     var all = workspace.stackingOrder;
-    var plasma = all.filter(plasmaDesktop), mine = all.filter(wallpaper);
+    var plasma = all.filter(plasmaDesktop), mine = all.filter(wallpaper), rest = all.filter(otherOfOurs);
     for (var i = 0; i < plasma.length; ++i) {
         var p = plasma[i];
         p.opacity = p.output && blended.indexOf(p.output.name) >= 0 ? 0.99 : 1.0;
         for (var j = 0; j < mine.length; ++j)
             workspace.constrain(mine[j], p);
+        for (var k = 0; k < rest.length; ++k)
+            workspace.unconstrain(rest[k], p);
     }
 }
-workspace.windowAdded.connect(function (w) { if (plasmaDesktop(w) || wallpaper(w)) arrange(); });
+workspace.windowAdded.connect(function (w) { if (plasmaDesktop(w) || w.pid === ours) arrange(); });
 arrange();
 )JS")
         .arg(pid)

@@ -423,9 +423,18 @@ Item {
     /// The screens a wallpaper is drawn on now, by connector name. A
     /// display handing back -- Off under the icons -- is not drawing any
     /// more as far as Plasma is concerned, while it still is on the screen.
-    readonly property var drawnOn: root.displays
-        .filter(d => d.connected && d.playing && !d.stopped && !d.handingBack)
-        .flatMap(d => d.screens.map(s => s.name))
+    ///
+    /// A loop rather than flatMap: `displays` reaches here as Qt's list,
+    /// which has no flatMap -- measured, a TypeError on every change.
+    readonly property var drawnOn: {
+        const names = [];
+        for (const d of root.displays) {
+            if (d.connected && d.playing && !d.stopped && !d.handingBack)
+                for (const s of d.screens)
+                    names.push(s.name);
+        }
+        return names;
+    }
 
     Binding {
         target: PlasmaDesktop

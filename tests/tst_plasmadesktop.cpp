@@ -90,6 +90,36 @@ private slots:
         QVERIFY(s.contains(QStringLiteral("windowAdded")));
     }
 
+    void ordersOnlyTheWallpaperUnderPlasma()
+    {
+        // The library's window is ours too, by pid; held under Plasma's
+        // desktop it was visible through it and took no click at all
+        // (2 December, the user). Only the wallpaper's surfaces go under,
+        // and anything else of ours is let go of.
+        QJSEngine js;
+        js.evaluate(QStringLiteral(R"JS(
+            var log = [];
+            var plasma = { desktopWindow: true, resourceClass: "plasmashell", output: { name: "DP-1" },
+                           opacity: 1, name: "plasma" };
+            var surface = { desktopWindow: true, resourceClass: "wallflux", pid: 4242, name: "surface" };
+            var picker = { desktopWindow: false, normalWindow: true, resourceClass: "wallflux", pid: 4242,
+                           name: "picker" };
+            var other = { desktopWindow: false, normalWindow: true, resourceClass: "konsole", pid: 7,
+                          name: "other" };
+            var workspace = {
+                stackingOrder: [plasma, surface, picker, other],
+                constrain: function (below, above) { log.push("constrain " + below.name + " " + above.name); },
+                unconstrain: function (below, above) { log.push("unconstrain " + below.name + " " + above.name); },
+                windowAdded: { connect: function () {} },
+            };
+        )JS"));
+        const QJSValue run = js.evaluate(PlasmaDesktop::kwinScript(4242, {QStringLiteral("DP-1")}));
+        QVERIFY2(!run.isError(), qPrintable(run.toString()));
+        QCOMPARE(js.evaluate(QStringLiteral("log.join(', ')")).toString(),
+                 QStringLiteral("constrain surface plasma, unconstrain picker plasma"));
+        QCOMPARE(js.evaluate(QStringLiteral("plasma.opacity")).toNumber(), 0.99);
+    }
+
     void keepsWhatIsDrawnUntilTheModeIsOn()
     {
         // Without plasmashell the mode never comes on, so nothing may be
