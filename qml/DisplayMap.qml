@@ -6,7 +6,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls.Fusion
-import QtQuick.Controls.impl
 import WallFlux
 
 /// The monitors as they are arranged, drawn to scale, each with the
