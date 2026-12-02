@@ -111,8 +111,9 @@ instanci):
   v režimu pod ikonami.
 - **Vrstva:** v režimu pod ikonami `LayerBackground` místo `LayerBottom`,
   a KWin skript (stejný mechanismus jako `ScreenCover`/`Pointer`) drží okna
-  plochy plasmashellu nad našimi povrchy a nastaví jim `opacity` 0.99;
-  při vypnutí režimu nebo konci WallFluxu vrátí 1.0. Jak přesně držet
+  plochy plasmashellu nad našimi povrchy (`workspace.constrain`) a těm, na
+  kterých je náš plugin, nastaví `opacity` 0.99; ostatním a při konci
+  vrátí 1.0 (viz Změřeno, bod 2). Jak přesně držet
   pořadí (`workspace.constrain`, aktivace, nebo jen pořadí vzniku) se
   **změří jako první krok** — viz Rizika.
 - **Přepínání pluginu** (`evaluateScript`, pro plochu té obrazovky): když
@@ -139,6 +140,40 @@ instanci):
    chybová hláška, nebo černá? Podle toho se rozhodne, jestli `install.sh`
    a Uninstall musí plochu vracet i jinou cestou.
 5. **Výkon** prolínání plochy v 0.99 — na VM i na reálném stroji.
+
+## Změřeno po schválení návrhu (2. 12.)
+
+1. **Pořadí vrstev drží** trvalý KWin skript: při startu a na každé nové
+   okno (`windowAdded`) dá `workspace.constrain(náš, plocha Plasmy)` a ploše
+   `opacity` 0.99. Ověřeno: povrch vzniklý po Plasmě, povrch zavřený
+   a znovu otevřený (Off → zapnutí), restart plasmashellu. Připojení
+   monitoru ve VM nezkoušeno, jde stejnou cestou (`windowAdded`).
+   **Po vyložení skriptu zůstane 0.99** — WallFlux ji vrací sám.
+2. **Přepnutí pluginu neblikne černě** — pět cyklů obrázek → náš plugin →
+   obrázek, s podkladem pod plochou, uživatel sledoval očima. **Ale 0.99
+   nad obrázkem prosvítá**: nápis podkladu slabě vidět (max 3 úrovně
+   z 255 při 0.99, 0 při 1.0). Takže **0.99 jen, když je na té ploše náš
+   plugin**; při vypnutí pořadí: plugin zpět → počkat na načtení → 1.0 →
+   schovat povrch (1.0 dřív, než se obrázek načte, by bliklo černě).
+
+3. **Syntetický klik došel.** Pokusný program: okno s
+   `WindowTransparentForInput`, v něm `WebEngineView` se Stargate, události
+   myši poslané `QCoreApplication::sendEvent` oknu. Klik na iris ji zavřel
+   (`close`, zpráva „CLOSED“). **`:hover` chce proud pohybů**: jeden skok
+   na místo nestačil, jedenáct kroků ano — `Pointer` jich posílá šedesát
+   za sekundu, takže v programu to tak bude.
+4. **Chybějící plugin = černá plocha**, bez hlášky, ikony zůstanou
+   (`Error loading the wallpaper, no valid package loaded`). Proto náš
+   plugin na ploše jen, když tapeta hraje; vrací ho WallFlux (konec, Off,
+   Uninstall) i plugin sám, když WallFlux neběží — i po tvrdém vypnutí,
+   při dalším přihlášení. Původní plugin si pamatuje ve vlastním nastavení,
+   aby to uměl sám. Černá zůstane jen po `pacman -R` *a* tvrdém konci
+   během hraní.
+5. **Výkon:** KWin s animací 60 fps na celé obrazovce, VM (virgl),
+   3 × 15 s: dnes (tapeta nad plochou) 5,1–5,2 % CPU, nově (pod plochou
+   v 0.99) 5,3–5,8 %. GPU ve VM změřit nejde; na reálném stroji ověřit.
+   Pozor při měření: obrazovka se po nečinnosti zamkne a KWin pak nekreslí
+   (0,2 %) — `kde-inhibit --screenSaver`.
 
 ## Jak se to ověří
 
