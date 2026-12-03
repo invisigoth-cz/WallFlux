@@ -6,6 +6,16 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.49.2] — 2026-12-03
+
+### Changed
+
+- **Building WallFlux is quiet again.** Every configure printed some three
+  hundred warnings that Plasma's QML plugins "will not be linked", because
+  Qt's import scanner read the Plasma wallpaper plugin's files along with
+  the program's. Nothing was ever missing from the program; the warnings
+  only buried any real one. The program built is the same as before.
+
 ## [0.49.1] — 2026-12-03
 
 ### Fixed
@@ -2135,7 +2145,8 @@ The first attempt: a renderer of its own in Rust and OpenGL, reading
 Wallpaper Engine's `.tex` and scene formats and drawing the scenes directly.
 Tagged for the record, and not continued — see 0.2.0.
 
-[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.49.1...HEAD
+[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.49.2...HEAD
+[0.49.2]: https://github.com/invisigoth-cz/WallFlux/compare/v0.49.1...v0.49.2
 [0.49.1]: https://github.com/invisigoth-cz/WallFlux/compare/v0.49.0...v0.49.1
 [0.49.0]: https://github.com/invisigoth-cz/WallFlux/compare/v0.48.4...v0.49.0
 [0.48.4]: https://github.com/invisigoth-cz/WallFlux/compare/v0.48.3...v0.48.4
