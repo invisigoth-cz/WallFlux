@@ -6,6 +6,18 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.49.1] — 2026-12-03
+
+### Fixed
+
+- **Turn off in the footer no longer leaves the desktop black for a
+  moment** under Plasma's icons. It stopped the wallpaper at once, where
+  the Monitors tab's Off goes on drawing until Plasma's own picture is
+  back; on a fast PC the gap was too short to see, on a slower laptop it
+  was a second of black on every monitor.
+- Unplugging a monitor no longer hands Plasma a screen named `undefined`
+  for a moment. Nothing came of it, but it was in the log.
+
 ## [0.49.0] — 2026-12-02
 
 ### Added
@@ -2123,7 +2135,8 @@ The first attempt: a renderer of its own in Rust and OpenGL, reading
 Wallpaper Engine's `.tex` and scene formats and drawing the scenes directly.
 Tagged for the record, and not continued — see 0.2.0.
 
-[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.49.0...HEAD
+[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.49.1...HEAD
+[0.49.1]: https://github.com/invisigoth-cz/WallFlux/compare/v0.49.0...v0.49.1
 [0.49.0]: https://github.com/invisigoth-cz/WallFlux/compare/v0.48.4...v0.49.0
 [0.48.4]: https://github.com/invisigoth-cz/WallFlux/compare/v0.48.3...v0.48.4
 [0.48.3]: https://github.com/invisigoth-cz/WallFlux/compare/v0.48.2...v0.48.3

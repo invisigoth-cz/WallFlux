@@ -3702,12 +3702,13 @@ ApplicationWindow {
                     // Nothing to turn off until something plays, which is the
                     // state the program starts in.
                     enabled: picker.showing.current.playable
-                    // A playlist too, or its clock would put the next one
-                    // on the desktop by itself a moment later.
-                    onClicked: {
-                        picker.run.stop();
-                        picker.showing.clear();
-                    }
+                    // The monitor's own Off, as the Monitors tab's: it
+                    // stops the playlist too, and under Plasma's icons it
+                    // gives Plasma its picture back before it stops
+                    // drawing. Clearing `showing` here skipped that, and
+                    // the desktop was black until Plasma's picture loaded
+                    // -- unseen on a fast PC, a second on the laptop.
+                    onClicked: picker.selected.clear()
                 }
 
                 RoundedTool {

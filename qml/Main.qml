@@ -430,8 +430,12 @@ Item {
         const names = [];
         for (const d of root.displays) {
             if (d.connected && d.playing && !d.stopped && !d.handingBack)
+                // A monitor being unplugged is still in the list for a
+                // moment after its screen is gone, and its name then
+                // reads undefined (3 December, the laptop).
                 for (const s of d.screens)
-                    names.push(s.name);
+                    if (s.name)
+                        names.push(s.name);
         }
         return names;
     }

@@ -2134,6 +2134,10 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
   to load once it is put back, and until then the desktop window is empty;
   so the wallpaper goes on drawing a second after Off (`handingBack` in
   Display.qml), and the desktop is unblended 800 ms after its plugin goes.
+  **Every Off goes through `Display.clear()`**: the footer's cleared
+  `showing` itself until 0.49.1 and skipped all of it -- black for a
+  second on the laptop, where a 6016x6016 picture takes Plasma that long,
+  and unseen on the PC (3 December).
 
 - **A KWin script picking our windows by pid takes the library's window
   too.** Held under Plasma's transparent desktop it was seen and could not
