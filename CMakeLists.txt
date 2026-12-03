@@ -456,3 +456,15 @@ install(FILES wallflux.desktop
 install(DIRECTORY plasma/cz.invisigoth.wallflux
     DESTINATION ${CMAKE_INSTALL_DATADIR}/plasma/wallpapers
 )
+
+# Qt is linked shared here, so qmlimportscanner finds nothing a target
+# needs -- and it scans the whole source folder, plasma/ included, whose
+# imports of Plasma's own modules came out as some three hundred warnings
+# that no plugin would be linked. Off for every program built here.
+get_property(built DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
+foreach(target IN LISTS built)
+    get_target_property(kind ${target} TYPE)
+    if(kind STREQUAL "EXECUTABLE")
+        set_target_properties(${target} PROPERTIES QT_QML_MODULE_NO_IMPORT_SCAN TRUE)
+    endif()
+endforeach()

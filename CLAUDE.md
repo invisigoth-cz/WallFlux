@@ -3239,9 +3239,12 @@ wanted will show after the Plasma one):
 2. Done on 2 December in the VM, confirmed by the user: **the wallpaper
    under Plasma, with Stargate in it** (see What works today; spec and
    plan in `docs/superpowers/`). The clicks come from the plugin, not from
-   KWin. Still to see on the real machine: several monitors (desktops
-   matched by corner), the slideshow coming back, and the cost of the
-   blend there.
+   KWin. Seen on the real machines on 3 December: several monitors on the
+   laptop (desktops matched by corner, and 0.49.1's Off); on the PC, with
+   one monitor, the slideshow coming back with its folders after Off and
+   after the switch, and the blend costing nothing -- 40 s of Battlefield
+   uncovered, KWin 1 % of a core and the GPU 3 % busy under the icons,
+   7 % and 4 % without.
 
 "Further improvements and changes as the user brings them" is dropped
 from the list.
