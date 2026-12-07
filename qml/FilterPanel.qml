@@ -35,6 +35,14 @@ Rectangle {
     /// How many wallpapers have each grade, by grade, for the numbers on
     /// the compatibility chips. The picker counts them.
     property var gradeCounts: ({})
+    /// How many of the whole library are of each kind, by `WallpaperKind`.
+    property var kindCounts: ({})
+
+    /// A kind's count for its chip: shown only once the kind is ticked
+    /// (the user's word of 7 December), -1 hides it.
+    function kindCount(kind) {
+        return panel.kinds.indexOf(kind) >= 0 ? (panel.kindCounts[kind] || 0) : -1;
+    }
 
     /// How many chips are on, for the button that opens this.
     readonly property int chosen: panel.tags.length + panel.ratings.length
@@ -212,10 +220,11 @@ Rectangle {
                 // only the library has.
                 ChipSection {
                     title: qsTr("TYPE")
-                    values: [{ v: WallpaperKind.Scene, l: qsTr("Scene") },
-                             { v: WallpaperKind.Video, l: qsTr("Video") },
-                             { v: WallpaperKind.Web, l: qsTr("Web") },
-                             { v: WallpaperKind.Application, l: qsTr("Application") }]
+                    values: [{ v: WallpaperKind.Scene, l: qsTr("Scene"), n: panel.kindCount(WallpaperKind.Scene) },
+                             { v: WallpaperKind.Video, l: qsTr("Video"), n: panel.kindCount(WallpaperKind.Video) },
+                             { v: WallpaperKind.Web, l: qsTr("Web"), n: panel.kindCount(WallpaperKind.Web) },
+                             { v: WallpaperKind.Application, l: qsTr("Application"),
+                               n: panel.kindCount(WallpaperKind.Application) }]
                     picked: panel.kinds
                     onAsked: (value) => panel.kinds = panel.toggled(panel.kinds, value)
                 }

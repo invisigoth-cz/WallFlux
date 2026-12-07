@@ -324,6 +324,15 @@ ApplicationWindow {
         return counts;
     }
 
+    /// How many wallpapers of the library are of each kind, by
+    /// `WallpaperKind`, for the type filter's chips.
+    readonly property var kindCounts: {
+        const counts = {};
+        for (const one of Wallpapers.wallpapers)
+            counts[one.kind] = (counts[one.kind] || 0) + 1;
+        return counts;
+    }
+
     function compatibilityName(grade, language) {
         switch (grade) {
         case "perfect": return qsTr("Works");
@@ -2843,6 +2852,7 @@ ApplicationWindow {
 
                         knownTags: picker.workshopTags
                         gradeCounts: picker.gradeCounts
+                        kindCounts: picker.kindCounts
                         Layout.fillHeight: true
                         Layout.bottomMargin: 8
                     }
