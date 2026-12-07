@@ -7,39 +7,54 @@ X11.
 A purchased copy of Wallpaper Engine on Steam is required: WallFlux reads the
 wallpapers from your Steam workshop folder and ships no assets of its own.
 
+![WallFlux's library over a scene wallpaper playing on the desktop](docs/screenshots/library.jpg)
+
 ## What it does
 
 WallFlux sits in the panel as a tray icon. The icon opens a window with:
 
 - **Your library** -- every installed wallpaper, with search, filters,
-  favourites and a panel saying what each one is, and playlists along the
-  bottom: wallpapers that take turns, with fades between them.
+  favourites and a panel saying what each one is, with its own settings
+  and quality. Playlists along the bottom: wallpapers that take turns,
+  with fades between them.
 - **The Steam Workshop** -- browse, search and download without leaving
-  the window.
-- **Displays** -- one wallpaper on every screen you tick.
+  the window; a new download turns up in the library by itself.
+- **Displays** -- a wallpaper of its own on each monitor, or one wallpaper
+  cloned onto all of them, and profiles that remember an arrangement.
 - **Settings** -- language (English, Czech), quality presets, sound,
-  themes, starting at login.
+  themes and typefaces, starting at login, a guide to every part of the
+  window, and a report of any wallpaper that does not play whole and why.
 
 All three kinds of Wallpaper Engine wallpaper play: **web**, **video** and
-**scene**, scenes with their music, particles, scripts and the mouse. The
-wallpaper knows when it is not being looked at -- a window over it, another
-program with the keyboard or playing sound, the screens off or locked -- and
-you choose in Settings whether it then keeps playing, mutes, pauses or stops.
+**scene**, scenes with their music, particles, scripts and the mouse, and
+those that follow the music you are playing. On Plasma the wallpaper sits
+under the desktop's icons and widgets, and the desktop works as it always
+did; a click on the empty desktop also reaches an interactive web
+wallpaper. The wallpaper knows when it is not being looked at -- a window
+over it, another program with the keyboard or playing sound, the screens
+off or locked -- and you choose in Settings whether it then keeps playing,
+mutes, pauses or stops.
+
+![Two monitors, each with a wallpaper of its own](docs/screenshots/displays.jpg)
+
+![Settings, Appearance: six themes, eight typefaces and an accent colour](docs/screenshots/settings.jpg)
 
 ## System requirements
 
-- **Wallpaper Engine**, purchased on Steam, and the **Steam client** to
-  download it and its wallpapers. Steam has to be running only for the Steam
+- **Wallpaper Engine**, purchased on Steam and installed through the
+  **Steam client**, which also downloads its wallpapers. Scene wallpapers
+  use the shaders that come with Wallpaper Engine, so it has to be
+  installed, not only owned. Steam has to be running only for the Steam
   Workshop tab; wallpapers already downloaded play without it.
 - **Arch Linux** or a system built on it -- CachyOS, EndeavourOS, Manjaro
   and the like. WallFlux is a pacman package.
 - **KDE Plasma 6 on Wayland.** Not X11; other desktops are not supported.
-- **A 64-bit x86 processor with SSE4.2** (x86-64-v2). Without it WallFlux
-  does not start at all.
+- **A 64-bit x86 processor with SSE3**, which is any from the last fifteen
+  years or so.
 - **A graphics card and driver with OpenGL 3.3.** Video and web wallpapers
-  are light; **scene** wallpapers are drawn by WallFlux itself and ask far
-  more of the machine. They are known to play on a current desktop graphics
-  card, and on an older laptop (AMD A8-6410, 2014) they do not play yet.
+  are light. Scene wallpapers are drawn by WallFlux itself and the heaviest
+  ask a good deal of the processor; Settings › Performance has Wallpaper
+  Engine's Low to Ultra presets to match the machine.
 - **PipeWire** with its PulseAudio server, which is what Plasma uses by
   default -- for the wallpapers' sound and for the ones that follow your
   music.
@@ -89,8 +104,13 @@ clone of this repository:
 
 ## Uninstall
 
-One line removes WallFlux, whatever it needed that nothing else does, its
-settings, its playlists and its cache:
+**Uninstall WallFlux** in Settings › General asks whether its settings,
+playlists, profiles and cache go too, and then removes the package in a
+terminal, asking for your password. The desktop gets its own wallpaper
+back. The wallpapers are Steam's and stay.
+
+Or by hand -- this line removes WallFlux, whatever it needed that nothing
+else does, its settings, its playlists and its cache:
 
     sudo pacman -Rns wallflux; rm -rf ~/.config/WallFlux ~/.cache/WallFlux ~/.config/autostart/wallflux.desktop
 
@@ -107,6 +127,12 @@ those, so WallFlux has a renderer of its own for them, in Rust and OpenGL,
 under `crates/`. It reads the packages, translates the shaders and draws
 into the same window as the other two kinds, linked into the program rather
 than run beside it.
+
+On Plasma, WallFlux also carries a small Plasma wallpaper plugin. It makes
+the desktop see-through, so the icons and widgets stay above the wallpaper,
+and passes a click on the empty desktop to a web wallpaper. WallFlux puts
+it on a desktop while it plays there and takes it off again; whenever
+WallFlux is not playing, Plasma has its own wallpaper back.
 
 ## Thanks
 
