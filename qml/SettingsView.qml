@@ -38,8 +38,32 @@ Item {
         { name: qsTr("Audio"), icon: "audio-volume-high" },
         { name: qsTr("Performance / Display"), icon: "video-display" },
         { name: qsTr("Appearance"), icon: "draw-brush" },
-        { name: qsTr("Controls"), icon: "help-contents" }
+        { name: qsTr("Controls"), icon: "help-contents" },
+        { name: qsTr("Report"), icon: "emblem-important-symbolic" }
     ]
+
+    /// The wallpapers that played with something left out or did not play
+    /// at all, broken first, each `{ title, grade, why }` -- `why` being
+    /// what WallFlux found, a line to a thing. The Report section's cards.
+    readonly property var troubled: view.troubleIn(Wallpapers.wallpapers, view.picker.tried, Language.czech)
+
+    function troubleIn(all, tried, language) {
+        const out = [];
+        for (const one of all) {
+            const grade = view.picker.compatibility(one);
+            if (grade !== "minor" && grade !== "broken")
+                continue;
+            const was = tried[one.id];
+            let why = was && was.why ? was.why : [];
+            if (!one.playable)
+                why = [!one.hasFile ? qsTr("Its file is missing from the disk.")
+                       : one.kind === WallpaperKind.Application ? qsTr("An application: WallFlux runs no programs.")
+                       : qsTr("One of Wallpaper Engine's own scenes that is not drawn here.")];
+            out.push({ title: one.title, grade: grade, why: why });
+        }
+        return out.sort((a, b) => a.grade === b.grade ? a.title.localeCompare(b.title)
+                                                       : a.grade === "broken" ? -1 : 1);
+    }
 
     /// What the wallpaper can do when something else needs the screen or
     /// the speakers, Wallpaper Engine's four; the words never reach a file.
@@ -1235,7 +1259,9 @@ Item {
                                 + "first time the wallpaper plays.\n"
                                 + "• Test the library (Performance) tries every wallpaper at once, "
                                 + "unseen and unheard; run it again after downloading new ones.\n"
-                                + "• Filters › Compatibility finds them by it.")
+                                + "• Filters › Compatibility finds them by it.\n"
+                                + "• Report lists every wallpaper with Minor issues or Broken, and what "
+                                + "WallFlux found wrong with it.")
                 }
 
                 Guide {
@@ -1250,13 +1276,66 @@ Item {
                                 + "asks for your password; fetches Valve's Steamworks SDK "
                                 + "if it is missing; builds the new version on this computer, which takes "
                                 + "a few minutes; and then quits WallFlux and starts the new one. The "
-                                + "terminal stays open until a key is pressed.\n"
-                                + "• Uninstall WallFlux (General) asks first whether its settings, "
+                                + "terminal stays open until a key is pressed.")
+                }
+
+                Guide {
+                    glyph: "edit-delete"
+                    title: qsTr("Uninstalling WallFlux")
+                    about: qsTr("• Uninstall WallFlux (General) asks first whether its settings, "
                                 + "playlists, profiles and cache go too. Then a terminal opens: pacman "
                                 + "asks whether to remove the package and asks for your password. Once it "
                                 + "is gone, WallFlux quits, its files are deleted if you said so, and the "
                                 + "desktop gets its own wallpaper back. A no in the terminal leaves "
                                 + "everything as it was. The wallpapers are Steam's and stay.")
+                }
+
+                // Report: what WallFlux found wrong with each wallpaper it
+                // could not play whole -- the user's word of 7 December, so
+                // that it is known why and can be fixed.
+
+                Setting {
+                    home: 5
+                    title: view.troubled.length > 0 ? qsTr("Wallpapers with trouble: %1").arg(view.troubled.length)
+                                                    : qsTr("Nothing to report")
+                    about: qsTr("Wallpapers that played with something left out, or did not play at all, "
+                                + "and what WallFlux found. Filled in when a wallpaper plays; Test the "
+                                + "library (Performance) tries them all at once.")
+                }
+
+                Repeater {
+                    model: view.troubled
+
+                    delegate: Setting {
+                        id: trouble
+
+                        required property var modelData
+
+                        home: 5
+                        title: trouble.modelData.title
+                        about: trouble.modelData.why.length > 0 ? trouble.modelData.why.join("\n")
+                                                                : qsTr("Nothing more was said.")
+
+                        RowLayout {
+                            Layout.alignment: Qt.AlignTop
+                            spacing: 6
+
+                            IconImage {
+                                Layout.preferredWidth: 16
+                                Layout.preferredHeight: 16
+                                sourceSize.width: 16
+                                sourceSize.height: 16
+                                name: trouble.modelData.grade === "broken" ? "dialog-cancel"
+                                                                          : "emblem-important-symbolic"
+                                color: trouble.palette.windowText
+                            }
+
+                            Label {
+                                text: view.picker.compatibilityName(trouble.modelData.grade, Language.czech)
+                                font.pixelSize: 12
+                            }
+                        }
+                    }
                 }
             }
         }
