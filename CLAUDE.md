@@ -416,7 +416,15 @@ Steam has already filled, and nothing of Steam's has to be running for that.
   section filters by it, and the grid reads `tried` only while it does.
   Each of its chips says how many of the whole library have that grade
   (`gradeCounts`, a binding of its own, so that playing a wallpaper does
-  not rebuild the grid; 30 November, the user's word).
+  not rebuild the grid; 30 November, the user's word). The TYPE chips say
+  the same of the kind, but only once ticked (`kindCounts`, 7 December,
+  the user's word; checked in all six themes).
+
+  **Settings › Report** (7 December, the user's choice over a tab of its
+  own) lists every wallpaper graded Minor issues or Broken, broken first,
+  with its `why` -- what the renderer left out, the error, or why it
+  cannot be played at all -- one card each, found by the settings search.
+  Only what WallFlux found; no notes of the user's.
   Kept and not removed, by the user's choice of 10 November, because the
   renderer does not draw everything: 3D models, applications and 15 of
   Wallpaper Engine's 19 own scenes, whatever the workshop sends next.
@@ -2362,6 +2370,15 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
   `pactl subscribe` still says when to look, since a node pausing or waking
   is a `change` on its sink-input -- measured with a silent `pacat
   --client-name=speech-dispatcher-test`.
+- **A system sound is not another program playing.** Plasma's click on
+  a volume change -- libcanberra from kded6 -- went through OtherAudio as
+  a program, and the wallpaper went quiet and came back under the user's
+  hand: reported as a "pop" of the volume (7 December). That click, from
+  kded6 (the keys) and plasmashell (the tray's slider), carries
+  `media.role` "alert" -- read off pw-mon on the user's desktop; a test
+  with `canberra-gtk-play` showed "Notification" instead and the first fix
+  missed it. Streams with "alert", "Notification" or "event" are passed
+  over, KDE's notification sounds with them.
 - **The wallpaper's own sound stream carries no pid.** Qt plays a video as a
   native PipeWire client, and the stream has no `application.process.id` at
   all -- only `client.id` and a `node.name` of `wallflux`. `othersPlaying()`
@@ -2371,6 +2388,14 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
   reason never goes away. Matching on the application name is why the sound
   works at all. A web wallpaper is the other case and does carry a pid -- of
   a QtWebEngine child process, hence the walk up `/proc`.
+- **A volume changed at once is a click.** Qt's PipeWire sink takes a
+  new `AudioOutput.volume` at the start of its next buffer of 2048
+  samples (43 ms) and applies it in one step: on a tone, the wave jumps
+  by the change at a single sample, no samples lost. 50 to 30 % at once
+  was a jump of 48 % of the signal. `Display.volume` eases it over 0.4 s
+  (5 %); 0.2 s was no better, the steps being rounded to buffers anyway.
+  Muting is still one step. Measured with `parec` off the sink's monitor
+  and a sine fitted per block.
 - **`Video.muted` mutes in software, and `pactl` reports `mute: no` the whole
   time.** Do not read that flag to decide whether muting works. Record the
   sink instead: `parec --format=s16le --rate=16000 --channels=1 -d
