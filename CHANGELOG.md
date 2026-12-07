@@ -6,6 +6,34 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.50.0] — 2026-12-07
+
+### Added
+
+- **Settings › Report** lists every wallpaper that played with something
+  left out (Minor issues) or did not play at all (Broken), broken first,
+  with what WallFlux found: what the renderer left out, the error, or why
+  it cannot be played. The settings search finds them too.
+- **The library's filter says how many wallpapers of a kind there are**:
+  tick Scene, Video, Web or Application and its chip shows the count of
+  the whole library, as the compatibility chips do.
+
+### Changed
+
+- Settings › Controls has a card of its own for uninstalling WallFlux,
+  where it used to be the end of the updates card.
+
+### Fixed
+
+- **Changing the volume no longer makes the wallpaper drop out for a
+  moment.** Plasma plays a short click when the volume is changed with the
+  keys or the tray's slider, and WallFlux took it for another program
+  playing and quietened the wallpaper. System sounds and notifications no
+  longer count as another program.
+- **The wallpaper's own volume slider no longer clicks.** The volume of a
+  video or a scene's music eases to the new value over 0.4 s instead of
+  jumping to it.
+
 ## [0.49.2] — 2026-12-03
 
 ### Changed
@@ -2145,7 +2173,8 @@ The first attempt: a renderer of its own in Rust and OpenGL, reading
 Wallpaper Engine's `.tex` and scene formats and drawing the scenes directly.
 Tagged for the record, and not continued — see 0.2.0.
 
-[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.49.2...HEAD
+[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.0...HEAD
+[0.50.0]: https://github.com/invisigoth-cz/WallFlux/compare/v0.49.2...v0.50.0
 [0.49.2]: https://github.com/invisigoth-cz/WallFlux/compare/v0.49.1...v0.49.2
 [0.49.1]: https://github.com/invisigoth-cz/WallFlux/compare/v0.49.0...v0.49.1
 [0.49.0]: https://github.com/invisigoth-cz/WallFlux/compare/v0.48.4...v0.49.0
