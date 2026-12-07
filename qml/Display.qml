@@ -39,6 +39,15 @@ Item {
     property bool mutedHere: false
     property bool mutedAll: false
 
+    /// The volume the video and the scene's music play at, eased over 0.4 s
+    /// towards the setting. Qt changes a stream's volume in one step at the
+    /// start of its next buffer of about 43 ms, and the step is a click:
+    /// measured on a tone, 50 to 30 % at once was a jump of 48 % of the
+    /// signal, and eased this way 5 %; a five per cent notch of the wheel
+    /// went from 10 % to under 2 %.
+    property real volume: display.options.volume
+    Behavior on volume { NumberAnimation { duration: 400 } }
+
     /// Whether a window covers any screen that shows a wallpaper, this
     /// display's or another's: what "pause all" and "stop all" answer to.
     property bool anyCovered: false
@@ -303,7 +312,7 @@ Item {
             playing: display.playing
             silent: display.silent
             covered: display.covered
-            volume: display.options.volume
+            volume: display.volume
             fps: display.drawn.fps
             msaa: display.drawn.msaa
             bloom: display.drawn.bloom
@@ -337,7 +346,7 @@ Item {
             startsilent: modelData.startsilent
             silent: display.silent
             covered: display.covered
-            loudness: display.options.volume
+            loudness: display.volume
         }
     }
 
