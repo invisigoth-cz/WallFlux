@@ -120,6 +120,19 @@ bool OtherAudio::othersPlaying(const QByteArray &pwDumpJson, qint64 ourPid,
         if (info.value(QLatin1StringView("state")).toString() != QLatin1StringView("running"))
             continue;
 
+        // A system sound is not a program playing: Plasma clicks when the
+        // volume is changed, and the wallpaper went quiet and came back
+        // under the user's hand (7 December). That click is libcanberra in
+        // kded6 (the keys) or plasmashell (the tray's slider) with the role
+        // "alert", read off pw-mon on the user's desktop; a libcanberra
+        // event of anybody else's is "Notification" there, "event" as the
+        // PulseAudio interface spells it.
+        const QString role = properties.value(QLatin1StringView("media.role")).toString();
+        if (role.compare(QLatin1StringView("alert"), Qt::CaseInsensitive) == 0
+            || role.compare(QLatin1StringView("notification"), Qt::CaseInsensitive) == 0
+            || role.compare(QLatin1StringView("event"), Qt::CaseInsensitive) == 0)
+            continue;
+
         // A stream we cannot place is somebody else's by default: better to
         // quieten the wallpaper than to talk over whatever it is.
         if (isOurs(properties, ourPid, ourName))

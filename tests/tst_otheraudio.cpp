@@ -129,6 +129,26 @@ private slots:
     }
 
     void staysQuietWhenItSaysSomethingUnreadable() { QVERIFY(!heard("not json at all")); }
+
+    // Plasma's click when the volume is changed, as pw-mon showed it on the
+    // user's desktop on 7 December ("alert"), and libcanberra's other events
+    // as PipeWire and the PulseAudio interface name them.
+    void ignoresASystemSound()
+    {
+        for (const auto role : {"alert", "Notification", "event"}) {
+            QVERIFY2(!heard(stream(QStringLiteral("running"),
+                                   QStringLiteral(R"("application.process.id":"1","media.role":"%1",)"
+                                                  R"("application.name":"libcanberra")").arg(QLatin1StringView(role)))),
+                     role);
+        }
+    }
+
+    // A program playing music says so, and is heard.
+    void hearsMusic()
+    {
+        QVERIFY(heard(stream(QStringLiteral("running"),
+                             QStringLiteral(R"("application.process.id":"1","media.role":"Music")"))));
+    }
 };
 
 QTEST_MAIN(TestOtherAudio)
