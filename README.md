@@ -35,9 +35,38 @@ over it, another program with the keyboard or playing sound, the screens
 off or locked -- and you choose in Settings whether it then keeps playing,
 mutes, pauses or stops.
 
-![Two monitors, each with a wallpaper of its own](docs/screenshots/displays.jpg)
+## Screenshots
+
+The library is the picture at the top. The window's other three tabs:
+
+**Steam** -- the workshop, searched and filtered, with a wallpaper's
+details and Download beside the grid.
+
+![The Steam tab: workshop wallpapers found by a search, one of them open with Download](docs/screenshots/workshop.jpg)
+
+**Displays** -- which wallpaper plays on which monitor; right-click a
+monitor for more.
+
+![The Displays tab: two monitors, each with a wallpaper of its own](docs/screenshots/displays.jpg)
+
+**Settings** -- here Appearance: six themes, eight typefaces and an accent
+colour.
 
 ![Settings, Appearance: six themes, eight typefaces and an accent colour](docs/screenshots/settings.jpg)
+
+### More of it
+
+Click a picture to see it full size.
+
+| | |
+| --- | --- |
+| [<img src="docs/screenshots/gallery/properties.jpg" width="400" alt="A wallpaper's own settings in its panel">](docs/screenshots/gallery/properties.jpg)<br>A wallpaper's own settings: colours, switches and sliders its author put in, and the quality it plays at. | [<img src="docs/screenshots/gallery/library-filters.jpg" width="400" alt="The library's filters">](docs/screenshots/gallery/library-filters.jpg)<br>The library's filters: type, age rating, resolution, genre, tags, favourites and whether each wallpaper played whole here. |
+| [<img src="docs/screenshots/gallery/playlist-strip.jpg" width="400" alt="Wallpapers ticked into a playlist">](docs/screenshots/gallery/playlist-strip.jpg)<br>A playlist: tick wallpapers in the grid and they line up along the bottom. | [<img src="docs/screenshots/gallery/playlist-configure.jpg" width="400" alt="A playlist's settings">](docs/screenshots/gallery/playlist-configure.jpg)<br>How a playlist runs: how long each wallpaper stays, the order and the transition. |
+| [<img src="docs/screenshots/gallery/selection.jpg" width="400" alt="Several wallpapers chosen at once">](docs/screenshots/gallery/selection.jpg)<br>Several wallpapers chosen at once -- Ctrl, Shift or a band dragged over the grid -- and removed together. | [<img src="docs/screenshots/gallery/light.jpg" width="400" alt="The library in the Light theme">](docs/screenshots/gallery/light.jpg)<br>The Light theme. The window takes on the colours of the wallpaper whose details are open. |
+| [<img src="docs/screenshots/gallery/discover.jpg" width="400" alt="Discover in the Steam tab">](docs/screenshots/gallery/discover.jpg)<br>Discover: rows of workshop wallpapers picked for you, more of them as you scroll. | [<img src="docs/screenshots/gallery/workshop-filters.jpg" width="400" alt="The workshop's filters">](docs/screenshots/gallery/workshop-filters.jpg)<br>The whole workshop, filtered and sorted, fifty to a page. |
+| [<img src="docs/screenshots/gallery/choose-monitor.jpg" width="400" alt="Choosing a monitor in the library">](docs/screenshots/gallery/choose-monitor.jpg)<br>With several monitors, the library works on the one chosen here. | [<img src="docs/screenshots/gallery/monitor-menu.jpg" width="400" alt="A monitor's menu in Displays">](docs/screenshots/gallery/monitor-menu.jpg)<br>A monitor's menu: change, remove, copy to another monitor, swap, mute. |
+| [<img src="docs/screenshots/gallery/two-monitors.jpg" width="400" alt="Two monitors on the desktop">](docs/screenshots/gallery/two-monitors.jpg)<br>Two monitors, each playing its own wallpaper. | [<img src="docs/screenshots/gallery/performance.jpg" width="400" alt="Settings, Performance">](docs/screenshots/gallery/performance.jpg)<br>Performance: Wallpaper Engine's Low to Ultra presets, frame rate, smooth edges, and a test of the whole library. |
+| [<img src="docs/screenshots/gallery/audio.jpg" width="400" alt="Settings, Audio">](docs/screenshots/gallery/audio.jpg)<br>Audio: volume, following your music and what happens when another program plays sound. | [<img src="docs/screenshots/gallery/controls.jpg" width="400" alt="Settings, Controls">](docs/screenshots/gallery/controls.jpg)<br>Controls: a guide to every part of the window, in English and Czech. |
 
 ## System requirements
 
