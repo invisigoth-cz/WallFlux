@@ -65,9 +65,20 @@ TextField {
         visible: field.text.length > 0
         ToolTip.visible: hovered
         ToolTip.text: qsTr("Clear the search")
-        onClicked: {
-            field.clear();
-            field.cleared();
-        }
+        onClicked: field.empty()
+    }
+
+    function empty() {
+        field.clear();
+        field.cleared();
+    }
+
+    // Escape does what the cross does. With nothing typed it is not the
+    // field's: it goes on, to a popup or to letting go of the chosen ones.
+    Keys.onEscapePressed: event => {
+        if (field.text.length > 0)
+            field.empty();
+        else
+            event.accepted = false;
     }
 }

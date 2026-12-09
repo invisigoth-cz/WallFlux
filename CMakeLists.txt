@@ -315,6 +315,8 @@ if(Qt6Test_FOUND)
     find_program(QMLTESTRUNNER qmltestrunner HINTS "${QT6_INSTALL_PREFIX}/${QT6_INSTALL_BINS}" /usr/lib/qt6/bin)
     add_test(NAME selection COMMAND ${QMLTESTRUNNER} -input ${CMAKE_SOURCE_DIR}/tests/tst_selection.qml)
     set_tests_properties(selection PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+    add_test(NAME searchfield COMMAND ${QMLTESTRUNNER} -input ${CMAKE_SOURCE_DIR}/tests/tst_searchfield.qml)
+    set_tests_properties(searchfield PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
     # No panel is needed to check what the menu holds, and none is touched.
     set_tests_properties(tray PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 

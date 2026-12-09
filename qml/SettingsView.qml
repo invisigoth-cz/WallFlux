@@ -1206,7 +1206,8 @@ Item {
                                 + "• Ctrl and Space chooses it among several, Shift and an arrow "
                                 + "chooses everything along the way; Delete then removes all of them, "
                                 + "after one question.\n"
-                                + "• Escape lets go of the chosen ones, or closes whatever popup is open.")
+                                + "• Escape empties the search you are typing in; otherwise it lets go of "
+                                + "the chosen ones, or closes whatever popup is open.")
                 }
 
                 Guide {

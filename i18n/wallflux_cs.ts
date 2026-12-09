@@ -1605,10 +1605,10 @@ Složka s tapetami Wallpaper Engine je prázdná nebo chybí.</translation>
         <location filename="../qml/SettingsView.qml" line="1203"/>
         <source>• Arrows walk the library&apos;s grid; Enter puts the wallpaper on the desktop; Space ticks it for a playlist; Delete removes it, after asking.
 • Ctrl and Space chooses it among several, Shift and an arrow chooses everything along the way; Delete then removes all of them, after one question.
-• Escape lets go of the chosen ones, or closes whatever popup is open.</source>
+• Escape empties the search you are typing in; otherwise it lets go of the chosen ones, or closes whatever popup is open.</source>
         <translation>• Šipkami se pohybuješ po mřížce knihovny; Enter nastaví tapetu na plochu; Mezerník ji zaškrtne do playlistu; Delete ji po potvrzení odebere.
 • Ctrl a Mezerník ji přidá do výběru, Shift a šipka vybere všechny po cestě; Delete pak po jednom potvrzení odebere všechny vybrané.
-• Escape zruší výběr, nebo zavře otevřené vyskakovací okno.</translation>
+• Escape vymaže hledání, do kterého píšeš; jinak zruší výběr, nebo zavře otevřené vyskakovací okno.</translation>
     </message>
     <message>
         <location filename="../qml/SettingsView.qml" line="1215"/>
