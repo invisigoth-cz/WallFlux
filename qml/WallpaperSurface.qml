@@ -84,12 +84,73 @@ Window {
     onCoveredChanged: {
         if (surface.covered) {
             player.pause();
+            surface.freeze();
             return;
         }
+        surface.thaw();
         // Asked for only where there is a video to resume: play() with
         // nothing loaded is how this player ends up stopped for good.
         if (surface.showingVideo)
             player.play();
+    }
+
+    /// Whether a paused page is hidden and its last frame, `still`, shown in
+    /// its place. Chromium freezes only a page that is not on screen, so a
+    /// paused page has to be hidden -- and hidden with nothing over it, the
+    /// screen went black, which under Plasma's icons, paused because a
+    /// window as small as a terminal had the keyboard, was in plain sight
+    /// (9 December). A scene and a video stand still on their last frame by
+    /// themselves.
+    property bool frozen: false
+
+    /// Which freeze a grab belongs to: one that comes back after the page
+    /// was woken or changed must not hang over what is there now.
+    property int freezing: 0
+
+    function freeze() {
+        if (!surface.showingWeb || surface.frozen)
+            return;
+        const mine = ++surface.freezing;
+        // The grab never comes back while the window is not being drawn,
+        // which a screen covered whole is; nobody sees the black there.
+        freezeAnyway.restart();
+        if (!content.grabToImage(result => {
+            if (mine !== surface.freezing)
+                return;
+            still.source = result.url;
+            surface.frozen = true;
+        }))
+            surface.frozen = true;
+    }
+
+    function thaw() {
+        surface.freezing++;
+        freezeAnyway.stop();
+        freezeLoaded.stop();
+        surface.frozen = false;
+        still.source = "";
+    }
+
+    Timer {
+        id: freezeAnyway
+
+        interval: 400
+        onTriggered: if (surface.covered) surface.frozen = true
+    }
+
+    /// A page loaded while paused has drawn nothing yet when it says so.
+    Timer {
+        id: freezeLoaded
+
+        interval: 1000
+        onTriggered: if (surface.covered) surface.freeze()
+    }
+
+    // Another wallpaper while paused -- a playlist told to turn regardless:
+    // the old one's frame goes, and a new page is frozen once it has loaded.
+    Connections {
+        target: surface.showing
+        function onCurrentChanged() { surface.thaw(); }
     }
 
     // Layer-shell takes the size from its anchors, so no fullscreen state is
@@ -279,7 +340,7 @@ Window {
                 id: web
 
                 anchors.fill: parent
-                visible: surface.showingWeb && !surface.covered
+                visible: surface.showingWeb && !surface.frozen
                 // A web wallpaper is a page and can make noise of its own, so the
                 // switch has to reach this one too, not just the video.
                 audioMuted: surface.silent
@@ -360,6 +421,8 @@ Window {
                         surface.tried(surface.showing.current.id, "broken", [request.errorString]);
                     if (request.status !== WebEngineView.LoadSucceededStatus || !surface.showingWeb)
                         return;
+                    if (surface.covered)
+                        freezeLoaded.restart();
                     web.told = surface.properties || "{}";
                     web.runJavaScript("window.wallpaperPropertyListener && window.wallpaperPropertyListener.applyUserProperties && window.wallpaperPropertyListener.applyUserProperties("
                                       + web.told + "); !!window.wallfluxHear",
@@ -542,6 +605,17 @@ Window {
         // Neither takes any input -- the whole window is a background surface
         // that takes none -- and both are nothing at all until a transition
         // runs.
+        // A paused page's last frame, in its place while it is frozen.
+        Image {
+            id: still
+
+            anchors.fill: parent
+            visible: surface.frozen && still.source !== ""
+            fillMode: Image.PreserveAspectCrop
+            smooth: false
+            cache: false
+        }
+
         Image {
             id: leaving
 

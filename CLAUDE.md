@@ -2432,7 +2432,12 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
   one that calls a bus name nobody answers to any more. Unload first, always.
 - **Chromium will not freeze a page that is on screen.** `lifecycleState`
   follows the view's visibility rather than the cover itself, which is why
-  `onVisibleChanged` sets it.
+  `onVisibleChanged` sets it. **And a hidden page is a black screen**, seen
+  once a pause no longer meant a window over everything: paused because
+  Konsole had the keyboard, under Plasma's icons, Starfield went black (9
+  December). `freeze()` in `WallpaperSurface.qml` grabs the page first and
+  shows the grab (`still`) while it is hidden; measured in a virtual KWin,
+  the clock on the page stood still behind Konsole and ran on after.
 - **A `Popup` already has a `locale`, and it is FINAL.** Declaring one on a
   component that derives from Popup does not shadow it or warn in passing:
   the file fails to load, and with it everything that uses the file, so the
