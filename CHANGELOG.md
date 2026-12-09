@@ -6,6 +6,22 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.50.1] — 2026-12-09
+
+### Added
+
+- **Escape empties the search**, as the cross at its end does, in the
+  library, the Steam tab and Settings. With nothing typed it does what it
+  did before: lets go of the chosen wallpapers or closes a popup.
+
+### Fixed
+
+- **A web wallpaper no longer goes black while it is paused.** Paused
+  because another program had the keyboard -- a terminal opened over the
+  desktop, say -- a page was hidden and the screen behind the icons went
+  black. It now stands still on its last frame, as a scene and a video do,
+  and goes on from there when the pause ends.
+
 ## [0.50.0] — 2026-12-07
 
 ### Added
@@ -2173,7 +2189,8 @@ The first attempt: a renderer of its own in Rust and OpenGL, reading
 Wallpaper Engine's `.tex` and scene formats and drawing the scenes directly.
 Tagged for the record, and not continued — see 0.2.0.
 
-[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.0...HEAD
+[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.1...HEAD
+[0.50.1]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.0...v0.50.1
 [0.50.0]: https://github.com/invisigoth-cz/WallFlux/compare/v0.49.2...v0.50.0
 [0.49.2]: https://github.com/invisigoth-cz/WallFlux/compare/v0.49.1...v0.49.2
 [0.49.1]: https://github.com/invisigoth-cz/WallFlux/compare/v0.49.0...v0.49.1
