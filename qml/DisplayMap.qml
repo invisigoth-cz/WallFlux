@@ -116,6 +116,7 @@ Item {
                     text: map.stage.monitorNumber(shape.modelData.name, map.stage.connectedNames)
                     color: "white"
                     font.weight: Font.Bold
+                    font.variableAxes: ({ "wght": 700 })
                 }
             }
 
@@ -131,6 +132,7 @@ Item {
                 style: Text.Outline
                 styleColor: Qt.rgba(0, 0, 0, 0.7)
                 font.weight: Font.DemiBold
+                font.variableAxes: ({ "wght": 600 })
             }
 
             MouseArea {

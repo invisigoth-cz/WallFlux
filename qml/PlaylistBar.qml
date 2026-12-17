@@ -77,6 +77,7 @@ Rectangle {
                 text: qsTr("Playlists")
                 font.pixelSize: 15
                 font.weight: Font.Bold
+                font.variableAxes: ({ "wght": 700 })
             }
 
             RoundedButton {

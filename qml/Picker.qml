@@ -16,6 +16,7 @@ import QtQuick.Layouts
 import WallFlux
 import "steamprofile.js" as Steam
 import "selection.js" as Selection
+import "contrast.js" as Contrast
 
 /// The window for choosing a wallpaper: everything installed, in a grid of
 /// previews, and what the one that is playing sounds like.
@@ -104,6 +105,11 @@ ApplicationWindow {
     /// own -- Noto Sans on Plasma unless somebody changed it there.
     property string typeface: ""
     font.family: picker.typeface !== "" ? picker.typeface : Application.font.family
+    // The carried typefaces are variable fonts: Qt draws them at their default
+    // instance, which is 200 for Manrope and 300 for Figtree, and ignores
+    // font.weight. So the weight is set on the axis -- here regular, and
+    // beside every font.weight in the window the same weight again.
+    font.variableAxes: ({ "wght": 400 })
     /// Whether the colours are the dark kind, whichever theme gave them.
     readonly property bool dark: shades.dark
     /// The desktop's own colours, for the System theme's tile.
@@ -153,9 +159,7 @@ ApplicationWindow {
         property color mid: shades.set.mid
         property color highlight: picker.accent !== "" ? picker.accent : shades.set.highlight
         /// White on a dark accent, black on a light one (Hard Dark's yellow).
-        readonly property color highlightedText:
-            (0.2126 * shades.highlight.r + 0.7152 * shades.highlight.g + 0.0722 * shades.highlight.b) > 0.7
-            ? "#000000" : "#ffffff"
+        readonly property color highlightedText: Contrast.ink(shades.highlight)
 
         Behavior on window { ColorAnimation { duration: 250; easing.type: Easing.OutCubic } }
         Behavior on base { ColorAnimation { duration: 250; easing.type: Easing.OutCubic } }
@@ -914,6 +918,7 @@ ApplicationWindow {
                 text: "✓"
                 font.pixelSize: 16
                 font.weight: Font.Bold
+                font.variableAxes: ({ "wght": 700 })
                 visible: check.checked
                 color: "#ffffff"
             }
@@ -1562,7 +1567,8 @@ ApplicationWindow {
         button: shades.button
         buttonText: shades.text
         mid: shades.mid
-        placeholderText: Qt.alpha(shades.text, 0.5)
+        // Faded text, but never below 4.5 to 1 on the window or a field.
+        placeholderText: Contrast.muted(shades.text, [shades.base, shades.window])
         highlight: shades.highlight
         highlightedText: shades.highlightedText
     }
@@ -1653,6 +1659,7 @@ ApplicationWindow {
                 text: qsTr("Playlist settings")
                 font.pixelSize: 17
                 font.weight: Font.Bold
+                font.variableAxes: ({ "wght": 700 })
             }
 
             GridLayout {
@@ -1882,6 +1889,7 @@ ApplicationWindow {
                 text: qsTr("Open a playlist")
                 font.pixelSize: 17
                 font.weight: Font.Bold
+                font.variableAxes: ({ "wght": 700 })
             }
 
             Rectangle {
@@ -2145,6 +2153,7 @@ ApplicationWindow {
                                                : qsTr("Remove the wallpaper?")
                 font.pixelSize: 17
                 font.weight: Font.Bold
+                font.variableAxes: ({ "wght": 700 })
             }
 
             Label {
@@ -2237,6 +2246,7 @@ ApplicationWindow {
                 text: qsTr("Save the playlist")
                 font.pixelSize: 17
                 font.weight: Font.Bold
+                font.variableAxes: ({ "wght": 700 })
             }
 
             GridLayout {
@@ -2477,6 +2487,7 @@ ApplicationWindow {
                     text: picker.sections[tabs.currentIndex].name
                     font.pixelSize: 30
                     font.weight: Font.Bold
+                    font.variableAxes: ({ "wght": 700 })
                 }
                 Label {
                     text: picker.sections[tabs.currentIndex].blurb
@@ -2546,6 +2557,7 @@ ApplicationWindow {
                                 Label {
                                     text: qsTr("Choose monitor")
                                     font.weight: Font.Bold
+                                    font.variableAxes: ({ "wght": 700 })
                                 }
 
                                 DisplayMap {
@@ -2710,6 +2722,7 @@ ApplicationWindow {
                                 font.pixelSize: 11
                                 font.letterSpacing: 1.2
                                 font.weight: Font.Bold
+                                font.variableAxes: ({ "wght": 700 })
                                 opacity: 0.55
                             }
 
@@ -2873,6 +2886,7 @@ ApplicationWindow {
                             Label {
                                 text: qsTr("Chosen: %1").arg(picker.selection.length)
                                 font.weight: Font.Bold
+                                font.variableAxes: ({ "wght": 700 })
                             }
 
                             Item { Layout.fillWidth: true }
@@ -3656,6 +3670,7 @@ ApplicationWindow {
                     component Name: Label {
                         color: picker.palette.highlight
                         font.weight: Font.Bold
+                        font.variableAxes: ({ "wght": 700 })
                     }
                     component Figure: Label {
                         font.features: { "tnum": 1 }

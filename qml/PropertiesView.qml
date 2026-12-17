@@ -100,6 +100,7 @@ ColumnLayout {
             Layout.fillWidth: true
             text: qsTr("Properties")
             font.weight: Font.Bold
+            font.variableAxes: ({ "wght": 700 })
             font.capitalization: Font.AllUppercase
             opacity: 0.6
         }

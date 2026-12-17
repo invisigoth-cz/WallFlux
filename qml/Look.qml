@@ -5,6 +5,7 @@
 pragma Singleton
 
 import QtQuick
+import "contrast.js" as Contrast
 
 /// What a theme is besides its palette: the colours a palette has no role
 /// for, and how the card the keyboard is on is marked. The user's word of
@@ -63,8 +64,9 @@ QtObject {
     readonly property string tags: current.tags
     readonly property string ring: current.ring
 
-    /// Black or white, whichever reads on `c`.
+    /// Black or white, whichever reads on `c`, by WCAG's contrast: on
+    /// Breeze's blue that is black (8.4 to 1), where white gave 2.5.
     function ink(c) {
-        return (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b) > 0.6 ? "#000000" : "#ffffff";
+        return Contrast.ink(c);
     }
 }

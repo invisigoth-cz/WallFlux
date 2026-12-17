@@ -275,6 +275,7 @@ Item {
                     text: view.sections[setting.home].name.toUpperCase()
                     font.pixelSize: 10
                     font.weight: Font.Bold
+                    font.variableAxes: ({ "wght": 700 })
                     font.letterSpacing: 0.8
                     color: setting.palette.highlight
                 }
@@ -286,6 +287,7 @@ Item {
                     text: setting.title
                     font.pixelSize: 15
                     font.weight: Font.Bold
+                    font.variableAxes: ({ "wght": 700 })
                 }
 
                 Label {
@@ -409,6 +411,7 @@ Item {
                     icon.name: entry.modelData.icon
                     icon.color: entry.chosen ? entry.palette.highlight : entry.palette.windowText
                     font.weight: entry.chosen ? Font.DemiBold : Font.Normal
+                    font.variableAxes: ({ "wght": entry.chosen ? 600 : 400 })
                     onClicked: {
                         search.clear();
                         view.section = entry.index;
@@ -462,6 +465,7 @@ Item {
                     text: view.searching ? qsTr("Results") : view.sections[view.section].name
                     font.pixelSize: 26
                     font.weight: Font.Bold
+                    font.variableAxes: ({ "wght": 700 })
                 }
 
                 Label {
@@ -1095,6 +1099,7 @@ Item {
                                     text: "A"
                                     font.pixelSize: 11
                                     font.weight: Font.DemiBold
+                                    font.variableAxes: ({ "wght": 600 })
                                 }
 
                                 HoverHandler { id: dotHover; cursorShape: Qt.PointingHandCursor }
@@ -1383,6 +1388,7 @@ Item {
                         font.family: face.family
                         font.pixelSize: 28
                         font.weight: Font.Bold
+                        font.variableAxes: ({ "wght": 700 })
                     }
                 }
 
@@ -1399,6 +1405,7 @@ Item {
                     font.family: face.family
                     font.pixelSize: 12
                     font.weight: face.chosen ? Font.DemiBold : Font.Normal
+                    font.variableAxes: ({ "wght": face.chosen ? 600 : 400 })
                 }
 
                 HoverHandler { id: faceHover; cursorShape: Qt.PointingHandCursor }
@@ -1477,6 +1484,7 @@ Item {
                     text: tile.modelData.name
                     font.pixelSize: 12
                     font.weight: tile.chosen ? Font.DemiBold : Font.Normal
+                    font.variableAxes: ({ "wght": tile.chosen ? 600 : 400 })
                 }
 
                 HoverHandler { id: tileHover; cursorShape: Qt.PointingHandCursor }
@@ -1524,6 +1532,7 @@ Item {
                 text: qsTr("Uninstall WallFlux?")
                 font.pixelSize: 17
                 font.weight: Font.Bold
+                font.variableAxes: ({ "wght": 700 })
             }
 
             Label {

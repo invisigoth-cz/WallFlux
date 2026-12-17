@@ -178,6 +178,7 @@ Item {
             elide: Text.ElideRight
             maximumLineCount: 1
             font.weight: Font.DemiBold
+            font.variableAxes: ({ "wght": 600 })
         }
 
         MouseArea {

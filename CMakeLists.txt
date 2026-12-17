@@ -67,6 +67,7 @@ set_source_files_properties(qml/PropertiesView.qml PROPERTIES QT_RESOURCE_ALIAS 
 set_source_files_properties(qml/steamprofile.js PROPERTIES QT_RESOURCE_ALIAS steamprofile.js)
 set_source_files_properties(qml/emblem.js PROPERTIES QT_RESOURCE_ALIAS emblem.js)
 set_source_files_properties(qml/selection.js PROPERTIES QT_RESOURCE_ALIAS selection.js)
+set_source_files_properties(qml/contrast.js PROPERTIES QT_RESOURCE_ALIAS contrast.js)
 set_source_files_properties(qml/Display.qml PROPERTIES QT_RESOURCE_ALIAS Display.qml)
 set_source_files_properties(qml/DisplayMap.qml PROPERTIES QT_RESOURCE_ALIAS DisplayMap.qml)
 
@@ -110,6 +111,7 @@ qt_add_qml_module(wallflux
         qml/PropertiesView.qml
         qml/steamprofile.js
         qml/selection.js
+        qml/contrast.js
         qml/emblem.js
     SOURCES
         src/autostart.h
@@ -317,6 +319,9 @@ if(Qt6Test_FOUND)
     set_tests_properties(selection PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
     add_test(NAME searchfield COMMAND ${QMLTESTRUNNER} -input ${CMAKE_SOURCE_DIR}/tests/tst_searchfield.qml)
     set_tests_properties(searchfield PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+    # Text must read on what it is drawn on: WCAG's 4.5 to 1.
+    add_test(NAME contrast COMMAND ${QMLTESTRUNNER} -input ${CMAKE_SOURCE_DIR}/tests/tst_contrast.qml)
+    set_tests_properties(contrast PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
     # No panel is needed to check what the menu holds, and none is touched.
     set_tests_properties(tray PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 

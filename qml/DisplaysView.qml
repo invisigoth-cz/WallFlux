@@ -193,6 +193,7 @@ Item {
                                       : row.modelData.name
                                 font.pixelSize: 15
                                 font.weight: Font.Bold
+                                font.variableAxes: ({ "wght": 700 })
                             }
 
                             Label {
@@ -374,6 +375,7 @@ Item {
                 text: qsTr("Save a profile")
                 font.pixelSize: 17
                 font.weight: Font.Bold
+                font.variableAxes: ({ "wght": 700 })
             }
 
             Label {
@@ -494,6 +496,7 @@ Item {
                 text: qsTr("Load a profile")
                 font.pixelSize: 17
                 font.weight: Font.Bold
+                font.variableAxes: ({ "wght": 700 })
             }
 
             Rectangle {

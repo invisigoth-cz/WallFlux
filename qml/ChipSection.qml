@@ -123,6 +123,7 @@ ColumnLayout {
                 font.pixelSize: 14
                 font.letterSpacing: 1.1
                 font.weight: Font.Bold
+                font.variableAxes: ({ "wght": 700 })
                 font.capitalization: Font.AllUppercase
                 opacity: 0.85
                 elide: Text.ElideRight
@@ -144,6 +145,7 @@ ColumnLayout {
                     text: section.chosenHere
                     font.pixelSize: 11
                     font.weight: Font.Bold
+                    font.variableAxes: ({ "wght": 700 })
                     color: Look.ink(head.palette.highlight)
                 }
             }

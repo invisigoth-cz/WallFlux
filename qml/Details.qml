@@ -292,6 +292,7 @@ Rectangle {
                                 textFormat: Text.PlainText   // off the workshop: never HTML
                                 wrapMode: Text.Wrap
                                 font.weight: Font.DemiBold
+                                font.variableAxes: ({ "wght": 600 })
                             }
                         }
 
@@ -312,6 +313,7 @@ Rectangle {
                     font.pixelSize: 11
                     font.letterSpacing: 1.1
                     font.weight: Font.Bold
+                    font.variableAxes: ({ "wght": 700 })
                     font.capitalization: Font.AllUppercase
                     opacity: 0.6
                     visible: panel.tags.length > 0
@@ -461,6 +463,7 @@ Rectangle {
             textFormat: Text.PlainText   // off the workshop: never HTML
             font.pixelSize: 15
             font.weight: Font.Bold
+            font.variableAxes: ({ "wght": 700 })
             wrapMode: Text.Wrap
             maximumLineCount: 3
             elide: Text.ElideRight

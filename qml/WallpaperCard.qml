@@ -232,6 +232,7 @@ Item {
                 text: "✓"
                 font.pixelSize: 13
                 font.weight: Font.Bold
+                font.variableAxes: ({ "wght": 700 })
                 color: Look.ink(Look.highlight)
             }
         }
@@ -269,6 +270,7 @@ Item {
             text: "✓"
             font.pixelSize: 11
             font.weight: Font.Bold
+            font.variableAxes: ({ "wght": 700 })
             visible: card.ticked
             color: Look.ink(Look.highlight)
         }
@@ -321,6 +323,7 @@ Item {
             text: qsTr("Update")
             font.pixelSize: 11
             font.weight: Font.Bold
+            font.variableAxes: ({ "wght": 700 })
             color: Look.ink(Look.highlight)
         }
     }

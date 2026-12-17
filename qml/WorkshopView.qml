@@ -664,6 +664,7 @@ Item {
                 text: row.section.title
                 font.pixelSize: 17
                 font.weight: Font.Bold
+                font.variableAxes: ({ "wght": 700 })
             }
 
             RoundedButton {
@@ -907,6 +908,7 @@ Item {
                 text: qsTr("The workshop is not available")
                 font.pixelSize: 20
                 font.weight: Font.Bold
+                font.variableAxes: ({ "wght": 700 })
             }
 
             Label {
@@ -1040,6 +1042,7 @@ Item {
                                 text: workshop.section ? workshop.section.title : ""
                                 font.pixelSize: 17
                                 font.weight: Font.Bold
+                                font.variableAxes: ({ "wght": 700 })
                             }
 
                             Item { Layout.fillWidth: true }

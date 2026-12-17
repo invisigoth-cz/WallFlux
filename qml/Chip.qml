@@ -63,6 +63,7 @@ Control {
                 text: chip.count
                 font.pixelSize: 11
                 font.weight: Font.Bold
+                font.variableAxes: ({ "wght": 700 })
                 // Black or white by the accent's brightness: the palette's
                 // highlighted text was black on Hard Light's dark blue.
                 color: chip.on ? chip.palette.highlight : Look.ink(chip.palette.highlight)
