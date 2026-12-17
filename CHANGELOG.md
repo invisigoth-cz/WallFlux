@@ -6,6 +6,21 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.50.2] — 2026-12-17
+
+### Fixed
+
+- **The carried typefaces are drawn at their real weight.** Manrope and
+  Figtree came out thin even for ordinary text, and bold labels stayed thin
+  in all seven carried typefaces. Body text is now regular and bold is bold.
+- **Text on the accent colour reads.** Buttons, switches and tags in
+  Breeze's blue had white text at 2.5 to 1; black or white is now chosen by
+  WCAG's contrast, which gives black there, 8.4 to 1. A dark accent keeps
+  white text.
+- **Faded text is readable in every theme.** Hints and secondary text were
+  the text at half strength, below WCAG's 4.5 to 1 in Light, Steam and Hard
+  Light; they are now faded only as far as 4.5 to 1 allows.
+
 ## [0.50.1] — 2026-12-09
 
 ### Added
@@ -2189,7 +2204,8 @@ The first attempt: a renderer of its own in Rust and OpenGL, reading
 Wallpaper Engine's `.tex` and scene formats and drawing the scenes directly.
 Tagged for the record, and not continued — see 0.2.0.
 
-[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.1...HEAD
+[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.2...HEAD
+[0.50.2]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.1...v0.50.2
 [0.50.1]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.0...v0.50.1
 [0.50.0]: https://github.com/invisigoth-cz/WallFlux/compare/v0.49.2...v0.50.0
 [0.49.2]: https://github.com/invisigoth-cz/WallFlux/compare/v0.49.1...v0.49.2
