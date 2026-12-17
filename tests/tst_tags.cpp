@@ -60,9 +60,9 @@ void TestTags::callsATagWhatValveCallsIt()
         QSKIP("Wallpaper Engine is not installed, so there is no catalogue to read");
 
     QCOMPARE(m_tags.name(QStringLiteral("Cartoon"), QStringLiteral("cs-cz")),
-             QStringLiteral("Skica"));
+             QStringLiteral("Kreslené"));
     QCOMPARE(m_tags.name(QStringLiteral("Vehicle"), QStringLiteral("cs-cz")),
-             QStringLiteral("Dopravní Prostředky"));
+             QStringLiteral("Dopravní prostředky"));
     // Two words, so the underscore in the key has to be put there.
     QCOMPARE(m_tags.name(QStringLiteral("Audio responsive"), QStringLiteral("cs-cz")),
              QStringLiteral("Reaguje na zvuk"));
