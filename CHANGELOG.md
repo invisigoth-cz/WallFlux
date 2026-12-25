@@ -6,6 +6,8 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.50.3] — 2026-12-25
+
 ### Fixed
 
 - **WallFlux no longer crashes at login when MangoHud is on for the whole
@@ -2211,7 +2213,8 @@ The first attempt: a renderer of its own in Rust and OpenGL, reading
 Wallpaper Engine's `.tex` and scene formats and drawing the scenes directly.
 Tagged for the record, and not continued — see 0.2.0.
 
-[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.2...HEAD
+[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.3...HEAD
+[0.50.3]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.2...v0.50.3
 [0.50.2]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.1...v0.50.2
 [0.50.1]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.0...v0.50.1
 [0.50.0]: https://github.com/invisigoth-cz/WallFlux/compare/v0.49.2...v0.50.0
