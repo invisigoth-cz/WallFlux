@@ -6,6 +6,13 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- **WallFlux no longer crashes at login when MangoHud is on for the whole
+  session.** With `MANGOHUD=1` in the session's environment, MangoHud was
+  loaded into WallFlux too and crashed it the moment the first video surface
+  was made. WallFlux now keeps MangoHud out of itself; games are not affected.
+
 ## [0.50.2] — 2026-12-17
 
 ### Fixed

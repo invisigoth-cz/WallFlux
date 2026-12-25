@@ -422,6 +422,16 @@ if(Qt6Test_FOUND)
     target_link_libraries(tst_clicks PRIVATE Qt6::Quick Qt6::Qml Qt6::Test)
     add_test(NAME clicks COMMAND tst_clicks)
     set_tests_properties(clicks PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+    # A session that asks for MangoHud everywhere must not bring WallFlux
+    # down (see main.cpp). The file need not exist: the player opens a Vulkan
+    # device before it looks. Without MangoHud installed this passes unproven.
+    add_test(NAME mangohud COMMAND sh -c
+        "echo '{\"id\":\"t\",\"kind\":\"video\",\"source\":\"file:///nonexistent.mp4\"}' | \"$1\" --grade"
+        sh $<TARGET_FILE:wallflux>)
+    set_tests_properties(mangohud PROPERTIES
+        TIMEOUT 30
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;MANGOHUD=1")
 endif()
 
 include(GNUInstallDirs)

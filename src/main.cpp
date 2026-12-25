@@ -104,9 +104,17 @@ void quitOnSignals(QCoreApplication &app)
 
 int main(int argc, char *argv[])
 {
+    // A game overlay has no business in a wallpaper, and MangoHud brings the
+    // program down: ffmpeg 9, which QtMultimedia opens a Vulkan device with,
+    // creates its queues with a flag, vkGetDeviceQueue answers null for such
+    // a queue, and MangoHud 0.8.4 uses the answer unchecked. A session with
+    // MANGOHUD=1 for its games loads it here as well. Said before anything
+    // starts a thread, since the environment is not safe to change after.
+    qputenv("DISABLE_MANGOHUD", "1");
+
     // Chromium wants a shared OpenGL context that exists before any window
     // does. Called after QGuiApplication is built, this aborts at startup
-    // instead of failing quietly, so it stays the first line of the program.
+    // instead of failing quietly, so it stays ahead of everything of Qt's.
     QtWebEngineQuick::initialize();
 
     // Scene wallpapers are drawn with OpenGL into the scene graph's own
