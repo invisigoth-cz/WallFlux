@@ -493,6 +493,10 @@ Window {
                       : VideoOutput.PreserveAspectCrop
         }
 
+        MediaDevices {
+            id: devices
+        }
+
         MediaPlayer {
             id: player
 
@@ -504,6 +508,8 @@ Window {
             loops: surface.run.changesOnVideoEnd ? 1 : MediaPlayer.Infinite
 
             audioOutput: AudioOutput {
+                // Followed, as a scene's sounds are (SceneSound.qml).
+                device: devices.defaultAudioOutput
                 muted: surface.silent
                 // Set from the slider on the wallpaper's own card in the picker.
                 volume: surface.volume

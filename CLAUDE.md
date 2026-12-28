@@ -2388,6 +2388,16 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
   reason never goes away. Matching on the application name is why the sound
   works at all. A web wallpaper is the other case and does carry a pid -- of
   a QtWebEngine child process, hence the walk up `/proc`.
+- **An `AudioOutput` keeps the device it was made with** (28 December). It
+  takes the default output then and never follows: headphones unplugged
+  after a wallpaper was put on over them left it silent, Qt saying `Cannot
+  find device` some forty times a second while the player went on as if it
+  played, and headphones plugged in later got none of it. Both outputs
+  (`SceneSound.qml`, the video's in `WallpaperSurface.qml`) bind `device` to
+  `MediaDevices.defaultAudioOutput`. Checked against a PipeWire of its own
+  with two null sinks, under a virtual KWin: unplug and plug back, scene and
+  video, each heard on the default's monitor.
+
 - **A volume changed at once is a click.** Qt's PipeWire sink takes a
   new `AudioOutput.volume` at the start of its next buffer of 2048
   samples (43 ms) and applies it in one step: on a tone, the wave jumps

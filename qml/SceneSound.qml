@@ -63,6 +63,10 @@ Item {
         sound.start();
     }
 
+    MediaDevices {
+        id: devices
+    }
+
     MediaPlayer {
         id: player
 
@@ -72,6 +76,9 @@ Item {
         loops: sound.mode === "loop" && sound.files.length === 1 ? MediaPlayer.Infinite : 1
 
         audioOutput: AudioOutput {
+            // Followed, or Qt keeps the output that was the default when this
+            // was made and goes on writing to it after it is unplugged.
+            device: devices.defaultAudioOutput
             muted: sound.silent
             // Squared, as Wallpaper Engine sets it: it hands its own mixer the
             // object's volume squared times the wallpaper's, so the usual 0.5
