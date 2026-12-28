@@ -6,6 +6,15 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.50.4] — 2026-12-28
+
+### Fixed
+
+- **A wallpaper is heard again after headphones are unplugged.** Its sound
+  stayed with the output that was the default when the wallpaper was put on,
+  silent once that was gone. It now goes wherever the system's sound goes,
+  headphones plugged in later included.
+
 ## [0.50.3] — 2026-12-25
 
 ### Fixed
@@ -2213,7 +2222,8 @@ The first attempt: a renderer of its own in Rust and OpenGL, reading
 Wallpaper Engine's `.tex` and scene formats and drawing the scenes directly.
 Tagged for the record, and not continued — see 0.2.0.
 
-[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.3...HEAD
+[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.4...HEAD
+[0.50.4]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.3...v0.50.4
 [0.50.3]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.2...v0.50.3
 [0.50.2]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.1...v0.50.2
 [0.50.1]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.0...v0.50.1
