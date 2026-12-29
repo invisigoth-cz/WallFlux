@@ -38,7 +38,8 @@ WallpaperItem {
     }
 
     // At login this plugin may load before WallFlux, and nothing plays at
-    // WallFlux's start, so handing back is right then too.
+    // WallFlux's start, so handing back is right then too. Where WallFlux
+    // is up already, or comes up within the grace, it is told below.
     readonly property bool gone: !wallflux.registered
 
     Timer {
@@ -48,6 +49,20 @@ WallpaperItem {
         interval: 1500
         running: root.gone
         onTriggered: if (!wallflux.registered) root.askKWinToHandBack()
+    }
+
+    // WallFlux there: it may be drawing nothing here, when this was left on
+    // the desktop from the last login -- only WallFlux knows, and it hands
+    // the desktop back then. A moment later, when this screen has its name.
+    Timer {
+        interval: 200
+        running: wallflux.registered
+        onTriggered: DBus.SessionBus.asyncCall({
+            service: root.service, path: "/PlasmaDesktop",
+            iface: "cz.invisigoth.WallFlux.PlasmaDesktop", member: "loaded",
+            arguments: [new DBus.string(root.Screen.name)],
+            signature: "(s)"
+        })
     }
 
     function kwin(member, args, then) {

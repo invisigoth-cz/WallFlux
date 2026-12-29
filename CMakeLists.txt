@@ -414,6 +414,17 @@ if(Qt6Test_FOUND)
     set_tests_properties(plasmadesktop PROPERTIES
         ENVIRONMENT "DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent/wallflux-no-bus")
 
+    # With a bus of its own, where the test stands in for plasmashell.
+    qt_add_executable(tst_plasmahandback
+        tests/tst_plasmahandback.cpp
+        src/plasmadesktop.cpp
+        src/kwinscript.cpp
+    )
+    target_include_directories(tst_plasmahandback PRIVATE src)
+    target_link_libraries(tst_plasmahandback PRIVATE Qt6::DBus Qt6::Gui Qt6::Qml Qt6::Test)
+    add_test(NAME plasmahandback COMMAND dbus-run-session -- $<TARGET_FILE:tst_plasmahandback>)
+    set_tests_properties(plasmahandback PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
     qt_add_executable(tst_clicks
         tests/tst_clicks.cpp
         src/clicks.cpp

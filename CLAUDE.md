@@ -768,6 +768,7 @@ tests/tst_otheraudio.cpp      reading pw-dump's answer, no sound card needed
 tests/tst_screencover.cpp     the states, with the session bus pointed nowhere
 tests/tst_pointer.cpp         known only while watched, the same way
 tests/tst_plasmadesktop.cpp   Plasma's and KWin's scripts run against fakes
+tests/tst_plasmahandback.cpp  whose desktop it is after a logout and a login
 tests/tst_clicks.cpp          a click reaching a window that takes no input
 tests/tst_profiles.cpp        a profile kept whole, monitors away included
 tests/tst_playlists.cpp       what a playlist remembers and how long a
@@ -2125,6 +2126,21 @@ readonly property bool silent: display.mutedHere || display.mutedAll || display.
   its own package and KWin makes the call. KWin 6 scripts have
   `new QTimer()`.
 
+- **At a logout Plasma may be gone before WallFlux, and at the next login
+  WallFlux may be up before the plugin gives up on it** (29 December, a
+  black desktop on the PC). The hand-back at quit then reached nobody
+  ("No such object path '/PlasmaShell'"), our plugin stayed in Plasma's
+  settings, and at login it saw WallFlux on the bus within its 1.5 s and
+  left the desktop to it -- while WallFlux played nothing. So the plugin says
+  `loaded(screen)` once both are there, whichever came first, and WallFlux
+  hands back a screen it draws nothing on. Likeliest after an update: the
+  WallFlux it starts is a `systemd-run` service, not part of the session's,
+  and ends only when the compositor does. And `handBackAll` is for good:
+  the screens going while it quit made it ask for the desktop again.
+  `tst_plasmahandback` stands in for plasmashell on a bus of its own; the
+  whole login was replayed with a real plasmashell and kactivitymanagerd
+  in a virtual KWin (`~/WallFlux-ukazky/2026-12-29/vk/run.sh`).
+
 - **A surface under an opaque window is not drawn.** KWin sends it no
   frame callbacks, so it keeps the last frame it drew -- after being made,
   an empty one, black. So a desktop is blended first and given our plugin
@@ -3136,7 +3152,8 @@ ended that (see the traps). What is left:
   the icons on it and no message from Plasma (measured). Our plugin is on a
   desktop only while WallFlux plays there, WallFlux takes it off at Off and
   at quit, and the plugin hands the desktop back itself through KWin when
-  WallFlux is gone -- also at the next login. Black stays only after
+  WallFlux is gone -- also at the next login, where WallFlux does it if it
+  is up first (see the trap). Black stays only after
   `pacman -R wallflux` (not Uninstall in Settings, which quits WallFlux)
   *and* a hard power-off while a wallpaper played.
 - **About two seconds of black after WallFlux crashes**, until the plugin

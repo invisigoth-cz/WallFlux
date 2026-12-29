@@ -72,6 +72,9 @@ public slots:
     /// empty desktop of `screen`, in that screen's pixels.
     void press(const QString &screen, int x, int y);
     void release(const QString &screen, int x, int y);
+    /// Called by the plugin over D-Bus once it is on the desktop of `screen`
+    /// and WallFlux is on the bus, whichever came first.
+    void loaded(const QString &screen);
 
 signals:
     void availableChanged();

@@ -252,6 +252,9 @@ void PlasmaDesktop::apply()
 
 void PlasmaDesktop::handBackAll()
 {
+    // For good: at a logout the screens go while this quits, and what is
+    // drawn is said once more.
+    m_active = false;
     m_settle.stop();
     m_takeOver.stop();
     m_goUnder.stop();
@@ -316,4 +319,16 @@ void PlasmaDesktop::release(const QString &screen, int x, int y)
 {
     if (fromPlasma(*this))
         emit released(screen, QPointF(x, y));
+}
+
+void PlasmaDesktop::loaded(const QString &screen)
+{
+    if (!fromPlasma(*this) || m_drawing.contains(screen))
+        return;
+    // Left in Plasma's settings by a WallFlux that could not take it away:
+    // at a logout plasmashell may be gone first, and after a power cut
+    // nobody was asked. The plugin hands back by itself only where WallFlux
+    // is not running, and at a login the two come up together.
+    qCInfo(lcPlasma) << "nothing is drawn on" << screen << "-- Plasma's own wallpaper back";
+    runInPlasma(handBackScript(cornersOf({screen})));
 }
