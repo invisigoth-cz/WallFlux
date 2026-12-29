@@ -6,6 +6,16 @@ numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.50.5] — 2026-12-29
+
+### Fixed
+
+- **No more black desktop after logging in.** Shutting down with a wallpaper
+  playing could leave Plasma's desktop see-through, if Plasma closed before
+  WallFlux; at the next login nothing was playing under it, and it stayed
+  black until WallFlux was quit. Plasma's own wallpaper is now put back at
+  login.
+
 ## [0.50.4] — 2026-12-28
 
 ### Fixed
@@ -2222,7 +2232,8 @@ The first attempt: a renderer of its own in Rust and OpenGL, reading
 Wallpaper Engine's `.tex` and scene formats and drawing the scenes directly.
 Tagged for the record, and not continued — see 0.2.0.
 
-[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.4...HEAD
+[Unreleased]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.5...HEAD
+[0.50.5]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.4...v0.50.5
 [0.50.4]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.3...v0.50.4
 [0.50.3]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.2...v0.50.3
 [0.50.2]: https://github.com/invisigoth-cz/WallFlux/compare/v0.50.1...v0.50.2
